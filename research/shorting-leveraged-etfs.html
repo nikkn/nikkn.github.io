@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="max-image-preview:large">
+<title>Shorting leveraged ETFs like SQQQ and UVXY: what followed</title>
+<meta name="description" content="Every close of SQQQ, SOXS, UVXY, BOIL, SPXU and TZA as a short: what followed a week later, how fast losing shorts came back, and the 2000 and 2008 crashes.">
+<link rel="canonical" href="https://nikolai-alexander.com/research/shorting-leveraged-etfs.html">
+<link rel="alternate" type="application/rss+xml" title="Research | Nikolai Alexander" href="https://nikolai-alexander.com/research/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Shorting leveraged ETFs: the decay is built in, so how often does the short still go against you?">
+<meta property="og:description" content="Every daily close of SQQQ, SOXS, UVXY, BOIL, SPXU and TZA as a short entry: what followed a week later, how long losing entries took to come back, and what the crashes of 2000 and 2008 did.">
+<meta property="og:url" content="https://nikolai-alexander.com/research/shorting-leveraged-etfs.html">
+<meta property="og:image" content="https://nikolai-alexander.com/research/img/shorting-leveraged-etfs.png">
+<meta property="og:image:width" content="1800">
+<meta property="og:image:height" content="945">
+<meta property="og:image:alt" content="Yearly return of SQQQ since its launch in 2010: a loss in every year except 2022.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css?v=5">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Shorting leveraged ETFs: the decay is built in, so how often does the short still go against you?",
+  "description": "Every daily close of six leveraged and inverse ETFs (SQQQ, SOXS, UVXY, BOIL, SPXU, TZA) treated as a short entry: how often the fund was higher a week later, how often it traded above the entry during the week, how long losing entries took to come back, and what the crashes of 2000 and 2008 did, with simulations of SQQQ, SPXU and UVXY back to before their launch.",
+  "datePublished": "2026-11-29",
+  "dateModified": "2026-11-29",
+  "author": {"@type": "Person", "name": "Nikolai Alexander", "url": "https://nikolai-alexander.com/#about",
+             "description": "I studied business and econometrics, worked in biotech as product lead and later associate commercial director, and have done quantitative research on financial markets for more than ten years. Today I advise on data analytics and teach statistical methods up to PhD level, and I build research tools for market analysis.",
+             "sameAs": ["https://x.com/nikkn_alexander"]},
+  "about": ["leveraged ETF decay", "short selling", "SQQQ", "UVXY", "inverse ETF", "volatility drag"],
+  "mainEntityOfPage": "https://nikolai-alexander.com/research/shorting-leveraged-etfs.html"
+}
+</script>
+<script data-goatcounter="https://optionscone.goatcounter.com/count" async src="/count.js"></script>
+<style>
+.brand-text { font: 600 17px var(--sans); color: var(--ink); letter-spacing: -0.01em; }
+.article { max-width: 760px; padding: 48px 0 24px; }
+.article h1 { font-size: clamp(30px, 4.4vw, 42px); line-height: 1.15; margin: 0 0 16px; letter-spacing: -0.015em; }
+.article h2 { margin-top: 48px; }
+.article .lede { font-size: 19px; color: var(--ink-2); }
+.byline { font-size: 14px; color: var(--ink-3); margin: 0 0 22px; }
+.findings { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 18px 22px; margin: 26px 0 8px; }
+.findings p { font: 600 12.5px var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); margin: 0 0 10px; }
+.findings ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; }
+.findings p.sub { margin-top: 16px; }
+.part { font: 600 12.5px var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); margin: 56px 0 -32px; padding-top: 14px; border-top: 1px solid var(--line); }
+.article table { font-size: 14.5px; }
+.article td, .article th { white-space: nowrap; padding-right: 14px; }
+.article td.num, .article th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.table-scroll { overflow-x: auto; }
+.small { font-size: 14px; color: var(--ink-3); }
+
+/* charts */
+.viz { --c-dn: #2a78d6; --c-up: #eb6834; --c-3: #8a5cc2; --c-ref: var(--ink-3); --c-grid: var(--line);
+       position: relative; margin: 22px 0 6px; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .viz { --c-dn: #3987e5; --c-up: #d95926; --c-3: #9670d6; }
+}
+:root[data-theme="dark"] .viz { --c-dn: #3987e5; --c-up: #d95926; --c-3: #9670d6; }
+.viz-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13.5px; color: var(--ink-2); margin-bottom: 6px; }
+.viz-legend span { display: inline-flex; align-items: center; gap: 7px; }
+.viz-legend i { display: inline-block; width: 18px; height: 3px; border-radius: 2px; }
+.viz-legend i.box { width: 12px; height: 12px; border-radius: 2px; }
+.viz svg { width: 100%; height: auto; display: block; overflow: visible; }
+.viz text { font-family: var(--sans); fill: var(--ink-2); }
+.viz .tick { font-size: 11px; fill: var(--ink-3); }
+.viz .lab { font-size: 12px; font-weight: 600; fill: var(--ink-2); }
+.viz .halo { stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; paint-order: stroke; }
+.viz-tip { position: absolute; pointer-events: none; opacity: 0; transition: opacity .08s; background: var(--ink); color: var(--bg);
+           font-size: 12.5px; line-height: 1.45; padding: 7px 10px; border-radius: 4px; white-space: nowrap; z-index: 5; }
+.viz + .table-scroll, .viz + p { margin-top: 18px; }
+/* week chart: one row per fund, HTML so the text keeps its size on phones */
+.wk { margin-top: 8px; font-size: 13.5px; }
+.wk .r { display: grid; grid-template-columns: 52px 1fr; align-items: center; gap: 10px; height: 34px; }
+.wk .r:hover { background: var(--panel); }
+.wk .t { font-weight: 600; color: var(--ink); }
+.wk .bar { position: relative; height: 18px; }
+.wk .bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; }
+.wk .bar i.touch { background: var(--c-up); opacity: .28; }
+.wk .bar i.close { background: var(--c-up); top: 4px; bottom: 4px; }
+.wk .bar b { position: absolute; top: 50%; transform: translateY(-50%); font-weight: 400; font-size: 12px; color: var(--ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.wk .bar b.cl { color: var(--ink); font-weight: 600; }
+.wk .axis { display: grid; grid-template-columns: 52px 1fr; gap: 10px; font-size: 11px; color: var(--ink-3); margin-top: 4px; }
+.wk .axis div { position: relative; height: 14px; }
+.wk .axis span { position: absolute; transform: translateX(-50%); }
+/* small multiples */
+.sm { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px 22px; margin-top: 10px; }
+.sm-t { font-size: 13.5px; margin: 0 0 2px; color: var(--ink); font-weight: 600; }
+.sm-t span { color: var(--ink-3); font-weight: 400; }
+@media (max-width: 560px) { .sm { grid-template-columns: 1fr 1fr; gap: 14px 12px; } }
+/* crash rows */
+.cr { margin-top: 8px; font-size: 13px; }
+.cr h3 { font-size: 15px; margin: 16px 0 4px; }
+.cr .hd, .cr .rw { display: grid; grid-template-columns: minmax(150px, 1.3fr) 1fr 1fr 1fr; gap: 10px; align-items: center; }
+.cr .hd { font-size: 12px; color: var(--ink-3); padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+.cr .rw { min-height: 26px; }
+.cr .rw:hover { background: var(--panel); }
+.cr .p { color: var(--ink-2); line-height: 1.25; }
+.cr .p em { font-style: normal; color: var(--ink-3); font-size: 11.5px; }
+.cr .c { display: flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+.cr .c i { display: block; height: 11px; border-radius: 0 3px 3px 0; background: var(--c-up); flex: none; }
+.cr .c i.base { background: var(--ink-3); opacity: .55; }
+.cr .rw.base .p { color: var(--ink); font-weight: 600; }
+@media (max-width: 560px) { .cr .hd, .cr .rw { grid-template-columns: 1fr 1fr 1fr; } .cr .p { grid-column: 1 / -1; padding-top: 6px; } .cr .hd span:first-child { display: none; } }
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="brand-text">nikolai-alexander.com</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/research/" aria-current="page">Research</a>
+      <a href="/OptionsCone/">Tools</a>
+      <a href="/#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<article class="article">
+  <p class="eyebrow">Market research</p>
+  <h1>Shorting leveraged ETFs: the decay is built in, so how often does the short still go against you?</h1>
+  <p class="byline">By <a href="/#about">Nikolai Alexander</a> &middot; 29 November 2026 &middot; data through 25 November 2026</p>
+  <p class="lede">Leveraged and inverse ETFs lose value by design. They reset their leverage every day, and in a market that moves up and down, this daily reset eats into the fund. Funds that hold futures, like UVXY, also pay to roll their contracts. That is why they fall most of the time and rise mainly in corrections and crashes, often very quickly. SQQQ, the triple-inverse Nasdaq-100 fund, lost 52% a year on average since its launch in 2010, UVXY 79%.</p>
+  <p>A short seller can try to collect that decay, but strict risk management is key, for reasons that become clear further down. Selling calls on these funds adds a second advantage. Their options are priced with a high implied volatility, so the premium is large, and option prices do not include the decay, which works for the seller on top of the premium. I treated every daily close of six of these funds as the price at which you short, or as the strike of a call you sell, and followed what came next. The real funds were launched between 2008 and 2011, so their history covers the 2020 Covid crash and the 2022 bear market. For the crashes of 2000 and 2008, I calculated what the funds would have done from the index data, and that part is <a href="#simulated">clearly separated</a> further down, with a check of how closely the calculation matches the real funds.</p>
+
+
+  <div class="findings">
+    <p>Key findings, real funds</p>
+    <ul>
+      <li>In the last five years the Nasdaq-100 rose 63% and SQQQ lost 94% of its value, a loss built into how the fund works. A simple rule of thumb from the index alone explains most of that loss.</li>
+      <li>Over a single week, the picture changes: a week after any close, the six funds were higher 35% to 45% of the time, and at some point during the week they traded above the entry 86% to 90% of the time.</li>
+      <li>When the week went wrong, the price came back in most cases within a few weeks: about half of those entries were back at or below the entry within 10 trading days, two thirds to four fifths within 20. Apart from entries in the last few months of the data, all of them came back eventually. The slowest 5% took 68 to 160 trading days, and before coming back the fund rose by a median of 9% to 20%, in the worst 5% of cases by 49% to 171%.</li>
+    </ul>
+    <p class="sub">Key findings, simulated crashes of 2000 and 2008</p>
+    <ul>
+      <li>In the crashes, more than half of all entries were higher a week later and only about half were back within 20 days. From the index top to the low, SQQQ rose 3.1 times in the dot-com crash and 4.1 times in the financial crisis, UVXY up to 6.8 times.</li>
+      <li>After the crash, the decay came back fast: from the November 2008 peak, the three funds lost 84% to 88% in the first year and 94% to 99% within three years.</li>
+    </ul>
+  </div>
+
+  <h2>The six funds in the study</h2>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>Fund</th><th>What it tracks</th><th>Leverage</th><th>Since</th><th class="num">Change per year</th></tr></thead>
+    <tbody>
+      <tr><td>SQQQ</td><td>Nasdaq-100</td><td>&minus;3x</td><td>Feb 2010</td><td class="num">&minus;52%</td></tr>
+      <tr><td>SOXS</td><td>Semiconductor stocks</td><td>&minus;3x</td><td>Mar 2010</td><td class="num">&minus;70%</td></tr>
+      <tr><td>SPXU</td><td>S&amp;P 500</td><td>&minus;3x</td><td>Jun 2009</td><td class="num">&minus;42%</td></tr>
+      <tr><td>TZA</td><td>Russell 2000 small caps</td><td>&minus;3x</td><td>Nov 2008</td><td class="num">&minus;50%</td></tr>
+      <tr><td>UVXY</td><td>VIX futures, next two months</td><td>2x, 1.5x since 2018</td><td>Oct 2011</td><td class="num">&minus;79%</td></tr>
+      <tr><td>BOIL</td><td>Natural gas futures</td><td>2x</td><td>Oct 2011</td><td class="num">&minus;57%</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small">Change per year: average price change per year from the launch to 25 November 2026. UVXY and BOIL are leveraged long funds. They rise with volatility and with the gas price, and they lose value for the same reasons as the inverse funds.</p>
+  <p>Every trading day&rsquo;s close since each fund&rsquo;s launch counts as one entry, more than 24,000 in total. For each entry I looked at three things: was the fund higher a week later, did it trade above the entry at some point during that week, and if it was higher, how long did it take to come back to the entry and how far did it rise in between.</p>
+
+  <p class="part">Part 1 &middot; The real funds, since their launch</p>
+  <h2>Why these funds lose value</h2>
+  <p>A leveraged ETF resets its leverage every day. SQQQ aims for three times the opposite of the Nasdaq-100&rsquo;s move on each single day. Over a week or a year it can end far from three times the opposite. The reason is easiest to see in a market that goes up and comes back down.</p>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th rowspan="2"></th><th class="num" colspan="2">Nasdaq-100</th><th class="num" colspan="2">SQQQ (&minus;3x)</th></tr>
+    <tr><th class="num">Move</th><th class="num">Value</th><th class="num">Move</th><th class="num">Value</th></tr></thead>
+    <tbody>
+      <tr><td>Start</td><td class="num"></td><td class="num">100.0</td><td class="num"></td><td class="num">100.0</td></tr>
+      <tr><td>Day 1</td><td class="num">+5.0%</td><td class="num">105.0</td><td class="num">&minus;15.0%</td><td class="num">85.0</td></tr>
+      <tr><td>Day 2</td><td class="num">&minus;4.8%</td><td class="num">100.0</td><td class="num">+14.3%</td><td class="num">97.1</td></tr>
+      <tr><td>Ten such ups and downs</td><td class="num">0.0%</td><td class="num">100.0</td><td class="num">&minus;25.2%</td><td class="num">74.8</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small">Before fees and interest. Ten ups and downs: the two days repeated ten times, 20 trading days in total.</p>
+  <p>This loss is called the volatility drag, and in the example it has two causes. First, the index needs only a 4.8% fall to get from 105 back to 100, so the fund gains three times 4.8%, which is 14.3%. Second, that gain applies to the smaller amount of 85: 14.3% of 85 is 12.1 points, while the loss was 15 points. Even a full 15% gain would only bring the fund back to 97.75. After two days the index is where it started and SQQQ is down 2.9%. Repeat it ten times and SQQQ is down a quarter, with the index unchanged.</p>
+  <p>The drag grows with the square of the daily moves. With 10% up and down instead of 5%, SQQQ loses 10.9% in two days, almost four times as much. It comes from the daily reset alone, so it hits the fund in any market that moves, even one that ends where it started.</p>
+  <p>Two forces therefore decide where such a fund ends: the index&rsquo;s path, raised to the power of minus three, and the drag. As a rule of thumb, a &minus;3x fund ends at about (index end / index start)<sup>&minus;3</sup> &times; e<sup>&minus;6&sigma;&sup2;T</sup> of its initial value, with &sigma; the index&rsquo;s yearly volatility and T the years. In the last five years, from 26 November 2021 to 25 November 2026, the Nasdaq-100 rose 63%. Raised to the power of minus three, that alone leaves 23% of SQQQ&rsquo;s initial value. The drag at 24% volatility cuts that to about 4%. The real fund kept 6% of its initial value, a little more than the rule, because it earns interest on its cash.</p>
+  <p>In 2026 so far, the Nasdaq-100 is up only 3%, and SQQQ is still down 28%. That is the drag at work in a market that moved a lot without getting far.</p>
+  <figure class="viz" id="viz1" aria-label="Chart: calendar-year return of SQQQ from its launch in February 2010 to November 2026.">
+    <div class="viz-legend">
+      <span><i class="box" style="background:var(--c-dn)"></i>Year the fund fell (the short gained)</span>
+      <span><i class="box" style="background:var(--c-up)"></i>Year the fund rose</span>
+    </div>
+    <svg id="viz1-s" viewBox="0 0 760 340" role="img"></svg>
+    <div class="viz-tip"></div>
+    <figcaption class="small">SQQQ price change per calendar year, the real fund. *2010 from the launch on 11 February, 2026 through 25 November. Hover for the values.</figcaption>
+  </figure>
+
+  <p>UVXY carries the same two forces, with the VIX futures index in place of the Nasdaq-100, and a third one on top. VIX futures usually cost more for later months than for the next one: in 82% of all days since 2006 the second month traded above the first, by a median of 6.3%. Every day the fund sells part of its cheaper near-month contracts and buys the pricier next month. In calm markets this costs money all the time, even when the VIX itself stays flat, and it is the main reason the futures index falls in the first place. BOIL, which holds natural gas futures, faces similar rolling costs on top of its own drag.</p>
+
+  <h2>One week after the short</h2>
+  <p>Over the full history the funds were higher a week later in 35% (UVXY) to 45% (BOIL) of all entries, so the short was ahead at the end of the week in about six cases out of ten.</p>
+  <p>During the week, though, the fund traded above the entry price at some point in 86% to 90% of all entries, measured with the intraday highs. A stop placed just above the entry would have been hit in almost every week, and a call sold at that price would usually have been in the money at some point before the week was over. This gap between touching a price and finishing beyond it is the same one that separates the touch and the expiry probability of an option. <a href="/OptionsCone/" target="_blank" rel="noopener">OptionsCone</a> shows both for every strike of a stock&rsquo;s option chain.</p>
+
+  <figure class="viz" id="viz2" aria-label="Chart: for six leveraged ETFs, the share of entries in which the fund closed above the entry five trading days later, and the share in which it traded above the entry at some point during the week.">
+    <div class="viz-legend">
+      <span><i class="box" style="background:var(--c-up)"></i>Higher at the close five trading days later</span>
+      <span><i class="box" style="background:var(--c-up);opacity:.28"></i>Traded above the entry at some point during the week</span>
+    </div>
+    <div class="wk" id="wk"></div>
+    <figcaption class="small">Every trading day&rsquo;s close as the entry, from each fund&rsquo;s launch to November 2026. Hover a row for the last five years.</figcaption>
+  </figure>
+  <p>In the last five years the inverse stock funds were higher a week later a little more often, mostly because of the 2022 bear market: SQQQ, SOXS and SPXU in 42% of entries, TZA in 47%. UVXY stayed about the same at 37%, and BOIL was a little lower at 43%. The entries overlap, as each day&rsquo;s week shares four days with the next one, so there are far fewer independent weeks than entries. The rates are stable across funds and periods, though.</p>
+
+  <h2>When the week goes against you</h2>
+  <p>The entries that were higher after five days are the ones that cost a short seller money. I followed each of them until the fund closed at or below the entry again, without any time limit.</p>
+
+  <figure class="viz" id="viz3" aria-label="Chart: for six leveraged ETFs, the share of losing entries that were back at or below the entry within a given number of trading days, full history and the last five years.">
+    <div class="viz-legend">
+      <span><i style="background:var(--c-dn)"></i>Full history</span>
+      <span><i style="background:var(--c-up)"></i>Entries in the last five years</span>
+    </div>
+    <div class="sm" id="sm3"></div>
+    <div class="viz-tip"></div>
+    <figcaption class="small">Entries that were above the entry five trading days later. Share back at or below the entry by the given trading day after the entry (log scale). Entries not back by 25 November 2026 count as not back. Hover for the values.</figcaption>
+  </figure>
+
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th rowspan="2">Fund</th><th class="num" colspan="3">Back within</th><th class="num" colspan="2">Days until back</th><th class="num" colspan="3">Rise before back</th></tr>
+    <tr><th class="num">10 d</th><th class="num">20 d</th><th class="num">60 d</th><th class="num">Median</th><th class="num">Slowest 5%</th><th class="num">Median</th><th class="num">Worst 5%</th><th class="num">Max</th></tr></thead>
+    <tbody id="tb3"></tbody>
+  </table>
+  </div>
+  <p class="small">Trading days counted from the entry. Rise before back: the highest close above the entry before the fund was back at or below it.</p>
+  <p>The median losing entry was back after 10 to 12 trading days, about two weeks. Its cost was the rise in between: a median of 9% (SPXU) to 20% (UVXY) above the entry, at the highest close, with a long tail of much larger rises. The largest was +946% for UVXY, for entries in January and February 2020 before the Covid crash, and +622% for BOIL in the 2021&ndash;22 natural gas rally, when some entries stayed above for almost 500 trading days. Entries from October and November 2026 in SOXS, the inverse chip fund, rose up to 181% and were not back by the end of the data.</p>
+  <p>The last five years show the 2022 bear market: for SQQQ the slowest 5% of losing entries took 326 trading days to come back, against 78 over the full history. Entries late in 2021 saw SQQQ rise up to 132% before it fell back below them more than a year later.</p>
+
+  <p class="part" id="simulated">Part 2 &middot; Simulated funds, back to 1999</p>
+  <h2>Why the crashes had to be simulated</h2>
+  <p>A short seller&rsquo;s biggest risk is a long, deep crash, and the real funds have seen only two hard declines: the short Covid crash of 2020 and the 2022 bear market. The dot-com crash and the financial crisis happened before most of them existed. So I rebuilt SQQQ and SPXU from the daily total return of the Nasdaq-100 and the S&amp;P 500, times minus three, adjusted for the interest and costs the real funds show, and UVXY from the daily settlements of VIX futures. That adjustment comes from a model fitted on the real funds, so these are simulations.</p>
+  <p>I checked them against the real funds where both exist. The daily moves correlate at 0.997 to 0.998 for SQQQ and SPXU. In every calendar year since 2011, the simulated SQQQ ended within 3 percentage points of the real fund, and in 2022 it gave the same week results to the decimal. Real &minus;2x funds that already traded in 2000 and 2008 matched the same model at 0.986 to 0.997. The rebuilt UVXY correlates with the real fund at 0.986.</p>
+
+  <h2>In a crash</h2>
+  <figure class="viz" id="viz4" aria-label="Chart: SQQQ, SPXU and UVXY in normal times and in crashes: share of entries higher a week later, share of losing entries back within 20 days, and the median rise before it was back.">
+    <div class="cr" id="cr4"></div>
+    <figcaption class="small">Crash windows: entries from the index top to the index low (S&amp;P 500 for UVXY). Labeled per row: simulated, or the real fund where it existed. Gray: normal times. Orange: the crash windows, all of them worse for a short seller.</figcaption>
+  </figure>
+
+  <p>Inside a crash, more than half of all entries were higher a week later, only about half of the losing ones were back within 20 trading days, and for SQQQ and SPXU the typical rise before that was two to five times as large as in normal times. For UVXY in the autumn of 2008 and in 2020 it was more than ten times as large. Over the whole decline, from the index top to its low, the simulated SQQQ rose 3.1 times from March 2000 to October 2002 and 4.1 times from October 2007 to November 2008, SPXU 3.5 and 3.3 times. Simulated UVXY rose 4.5 times over the financial crisis and 6.8 times to its peak on 20 November 2008.</p>
+  <p>From the top on 31 October 2007 to the low on 20 November 2008, the Nasdaq-100 fell 54% and the simulated SQQQ rose 311%, far more than three times the fall, because the daily reset compounds in a steady trend: each day&rsquo;s gain is reinvested at three times the leverage on a larger amount. These multiples were reached inside the crash and did not last to the end of the year. In the last six weeks of 2008 the Nasdaq-100 rebounded 17% and SQQQ lost 46% of its value, so the calendar year 2008 ended at +92%. Likewise, 2002 ended at +43%. The same reset works against the fund in a choppy decline. In 2000 and 2001 the simulated SQQQ lost 47% and 43%, although the Nasdaq-100 fell 37% and 33% in those years, and it peaked in April 2001, 18 months before the market&rsquo;s low.</p>
+  <p>The single worst entry in the data: a short in UVXY at the close of 22 February 2007, simulated, saw the fund rise 1,009% by 20 November 2008 and was back at the entry price only on 6 January 2010, 724 trading days later.</p>
+
+  <h2>After the crash</h2>
+  <p>After the crash, the decay came back quickly.</p>
+  <figure class="viz" id="viz5" aria-label="Chart: value of simulated UVXY, SQQQ and SPXU from their peak on 20 November 2008, start = 100, over the following 36 months, log scale.">
+    <div class="viz-legend">
+      <span><i style="background:var(--c-3)"></i>UVXY</span>
+      <span><i style="background:var(--c-up)"></i>SQQQ</span>
+      <span><i style="background:var(--c-dn)"></i>SPXU</span>
+    </div>
+    <svg id="viz5-s" viewBox="0 0 760 340" role="img"></svg>
+    <div class="viz-tip"></div>
+    <figcaption class="small">Simulated funds, weekly closes, 20 November 2008 = 100, log scale. Hover for the values.</figcaption>
+  </figure>
+  <p>From the November 2008 peak, all three lost 84% to 88% within a year. After that they parted ways: UVXY kept losing in every calm market through the futures roll. By July 2011 it was down 99.5%, before the August 2011 sell-off more than tripled it, and it ended the three years down 98.5%, while SQQQ and SPXU needed the market to keep rising and were down 97% and 94%. In calendar years, the simulated SQQQ lost 82% in 2009, 54% in 2010 and 36% in 2011, UVXY 81%, 87% and 25%.</p>
+
+  <h2>What this means in practice</h2>
+  <ul>
+    <li><strong>The decay works over months.</strong> Over a single week the short was ahead in about six of ten entries, and the price traded above the entry in almost every week.</li>
+    <li><strong>Most losing weeks came back, but some took a year or more.</strong> Two thirds to four fifths were back within 20 trading days. The rest is where the risk sits: rises of 50% to 170% in the worst 5% of cases, and several times the entry in a crash.</li>
+    <li><strong>Selling calls adds the premium.</strong> Options on these funds carry a high implied volatility, so a call sold at the entry price brings in a large premium. The decay comes on top, because option prices do not include it.</li>
+    <li><strong>Costs are not in these numbers.</strong> Shorting these funds means paying a borrow fee, which can be high for them, and the distributions they pay while you are short. The broker can also recall the shares.</li>
+    <li><strong>A base rate for the past.</strong> These numbers describe what happened in 2008 to 2026 for the real funds and back to 1999 in the simulations. They are no forecast and no advice.</li>
+  </ul>
+
+  <h2>Data and notes</h2>
+  <ul class="small">
+    <li>Funds and launch dates as in the table at the top. UVXY was 2x until 27 February 2018 and has been 1.5x since. SPXS gave the same results as SPXU and is left out.</li>
+    <li>Daily prices from public market data, adjusted for the many reverse splits of these funds, not adjusted for distributions. Data through 25 November 2026.</li>
+    <li>Entry: every trading day&rsquo;s close. Higher a week later: the close five trading days later above the entry. Traded above: the highest intraday high of those five days above the entry. Back: the first close at or below the entry after day five, counted in trading days from the entry. Rise before back: the highest close from day one until the day before it was back. Entries overlap, so there are far fewer independent episodes than entries.</li>
+    <li>Simulations: SQQQ and SPXU as minus three times the daily total return of the Nasdaq-100 (from March 1999) and the S&amp;P 500 (from 1988), plus a financing term fitted on the real funds (a fixed part and a part proportional to the 3-month Treasury bill rate). Correlation with the real funds 0.997 to 0.998 daily and 0.999 over five days. Checked in the crash years against real &minus;2x funds of the time (0.986 to 0.997 daily). UVXY: the VIX short-term futures index rebuilt from the daily settlements of 276 monthly VIX futures contracts at the CBOE futures exchange since 2006, with the fund&rsquo;s leverage and a fitted financing term. Correlation with the real fund 0.986 daily in the 1.5x era. The UVXY simulation uses closes only.</li>
+    <li>Crash windows run from the index top to its low (Nasdaq-100: 27 March 2000 to 7 October 2002, 31 October 2007 to 20 November 2008, S&amp;P 500: 24 March 2000 to 9 October 2002, 9 October 2007 to 9 March 2009), which is only known in hindsight. The simulations leave out the large capital-gains distributions some inverse funds paid in December 2008.</li>
+    <li>All numbers count what happened in the past. They are not probabilities for the future, not forecasts and not financial advice.</li>
+  </ul>
+  <aside class="signup" aria-label="Newsletter">
+    <p class="signup-title">New studies by email</p>
+    <p class="signup-text">One email when a new study is out. No spam, unsubscribe anytime.</p>
+    <form class="signup-form" action="https://app.kit.com/forms/10127955/subscriptions" method="post">
+      <input type="email" name="email_address" required placeholder="Your email address" aria-label="Email address" autocomplete="email">
+      <button type="submit">Subscribe</button>
+    </form>
+    <p class="signup-msg" role="status" aria-live="polite"></p>
+    <p class="signup-note">Also available as an <a href="/research/feed.xml">RSS feed</a> &middot; <a href="/OptionsCone/legal.html#privacy" rel="nofollow">Privacy</a></p>
+  </aside>
+  <section class="more" hidden>
+    <h2>More research</h2>
+    <div class="more-list"></div>
+  </section>
+</article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="about-row">
+      <img class="about-pic" src="/img/nikolai-alexander.jpg" width="114" height="170" alt="Nikolai Alexander">
+      <div class="about-text">
+        <p class="about"><strong>About.</strong> Nikolai Alexander. I studied business and econometrics, worked in biotech as product lead and later associate commercial director, and have done quantitative research on financial markets for more than ten years. Today I advise on data analytics and teach statistical methods up to PhD level, and I&nbsp;build research tools for market analysis.</p>
+        <div class="about-links">
+          <p><a href="/research/">Research</a> &middot; <a href="/OptionsCone/">OptionsCone</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const D = {"asof":"2026-11-25","years":[{"y":2010,"r":-59.5,"sim":false,"part":true},{"y":2011,"r":-36.9,"sim":false,"part":false},{"y":2012,"r":-48.5,"sim":false,"part":false},{"y":2013,"r":-64.6,"sim":false,"part":false},{"y":2014,"r":-48.0,"sim":false,"part":false},{"y":2015,"r":-37.5,"sim":false,"part":false},{"y":2016,"r":-30.1,"sim":false,"part":false},{"y":2017,"r":-58.7,"sim":false,"part":false},{"y":2018,"r":-22.1,"sim":false,"part":false},{"y":2019,"r":-66.6,"sim":false,"part":false},{"y":2020,"r":-86.4,"sim":false,"part":false},{"y":2021,"r":-60.9,"sim":false,"part":false},{"y":2022,"r":81.9,"sim":false,"part":false},{"y":2023,"r":-75.1,"sim":false,"part":false},{"y":2024,"r":-53.7,"sim":false,"part":false},{"y":2025,"r":-56.0,"sim":false,"part":false},{"y":2026,"r":-27.6,"sim":false,"part":true}],"week":[{"t":"SQQQ","above":38.2,"touch":87.5,"above5":42.2,"touch5":88.6,"n":4219,"since":"2010-02-11"},{"t":"SOXS","above":39.2,"touch":87.0,"above5":42.0,"touch5":87.7,"n":4200,"since":"2010-03-11"},{"t":"UVXY","above":34.9,"touch":87.8,"above5":36.5,"touch5":88.7,"n":3804,"since":"2011-10-04"},{"t":"BOIL","above":45.4,"touch":85.6,"above5":42.8,"touch5":84.3,"n":3802,"since":"2011-10-06"},{"t":"SPXU","above":37.9,"touch":87.5,"above5":41.7,"touch5":88.8,"n":4378,"since":"2009-06-25"},{"t":"TZA","above":42.3,"touch":90.0,"above5":47.4,"touch5":91.2,"n":4527,"since":"2008-11-19"}],"ns":[6,7,8,10,12,15,20,25,30,40,50,60,80,100,125,150,200,250,300,400,500],"back":[{"t":"SQQQ","full":[17.3,28.9,38.4,50.0,57.6,65.8,74.7,79.3,82.8,88.0,90.6,93.3,95.2,96.7,98.0,98.0,98.0,98.1,98.2,98.6,98.6],"full_n":1610,"l5":[13.8,23.9,33.9,46.2,53.2,60.0,68.2,74.1,76.7,80.3,83.7,88.4,90.5,92.0,93.9,93.9,93.9,94.3,94.5,95.8,95.8],"l5_n":528,"med":10.5,"p95":78,"pk_med":10.9,"pk_p95":58,"pk_max":132},{"t":"SOXS","full":[18.8,29.8,38.5,50.5,57.4,65.2,73.4,78.9,82.7,87.5,89.9,92.3,95.9,97.1,97.9,98.4,98.9,99.0,99.0,99.0,99.0],"full_n":1646,"l5":[19.0,28.6,36.2,48.6,55.2,63.4,71.2,78.3,81.1,84.6,88.4,92.4,95.6,96.8,96.8,96.8,97.0,97.0,97.0,97.0,97.0],"l5_n":525,"med":10.0,"p95":74,"pk_med":15.8,"pk_p95":91,"pk_max":181},{"t":"UVXY","full":[19.0,31.2,40.0,53.0,62.2,69.8,78.2,82.2,85.3,90.1,92.0,93.6,94.9,96.4,97.3,98.2,98.6,99.1,99.1,99.1,99.1],"full_n":1329,"l5":[19.3,30.5,40.1,53.1,62.1,67.8,74.1,78.7,83.6,88.2,90.1,91.7,93.9,96.9,96.9,97.4,97.4,97.4,97.4,97.4,97.4],"l5_n":456,"med":10.0,"p95":82,"pk_med":20.0,"pk_p95":141,"pk_max":946},{"t":"BOIL","full":[15.2,25.7,33.2,43.6,50.1,56.3,65.2,70.6,74.6,79.0,82.3,84.7,89.8,90.8,93.1,94.1,95.9,97.6,97.9,98.5,99.5],"full_n":1725,"l5":[13.6,26.2,33.5,43.0,49.5,56.8,67.3,71.2,74.0,77.6,82.4,85.2,90.7,90.8,91.8,93.1,96.3,98.3,98.5,98.5,98.5],"l5_n":535,"med":12.0,"p95":160,"pk_med":16.6,"pk_p95":171,"pk_max":622},{"t":"SPXU","full":[18.0,30.4,39.2,50.7,58.6,67.0,75.2,79.9,83.8,88.9,91.4,93.7,95.8,97.1,98.1,98.1,98.1,98.3,98.5,98.8,98.8],"full_n":1660,"l5":[15.4,27.6,35.1,45.5,53.0,60.1,66.2,70.1,74.9,80.6,84.5,88.7,91.2,92.9,94.0,94.0,94.0,94.6,95.2,96.2,96.2],"l5_n":521,"med":10.0,"p95":68,"pk_med":8.6,"pk_p95":49,"pk_max":142},{"t":"TZA","full":[16.2,26.8,34.3,46.0,53.8,61.1,67.6,73.0,78.3,83.6,86.0,88.8,91.6,94.4,95.0,95.7,96.1,96.8,97.6,98.1,98.5],"full_n":1913,"l5":[16.6,25.7,32.9,44.3,50.2,55.7,61.8,66.7,70.4,75.8,76.9,81.4,85.1,90.2,91.9,93.2,94.4,94.4,95.3,95.3,95.3],"l5_n":592,"med":12.0,"p95":116,"pk_med":12.2,"pk_p95":97,"pk_max":221}],"crash":[{"t":"SQQQ","rows":[{"p":"Normal times, 2010\u20132026","above":38.2,"b20":74.7,"pk":10.9,"kind":"real"},{"p":"Dot-com crash, 2000\u201302","above":53.7,"b20":53.7,"pk":53.0,"kind":"sim"},{"p":"Financial crisis, 2007\u201308","above":51.5,"b20":47.8,"pk":32.0,"kind":"sim"},{"p":"2022 bear market","above":53.2,"b20":52.7,"pk":24.9,"kind":"real"}]},{"t":"SPXU","rows":[{"p":"Normal times, 2009\u20132026","above":37.9,"b20":75.2,"pk":8.6,"kind":"real"},{"p":"Dot-com crash, 2000\u201302","above":55.6,"b20":52.1,"pk":22.5,"kind":"sim"},{"p":"Financial crisis, 2007\u201309","above":53.7,"b20":61.8,"pk":25.4,"kind":"sim"},{"p":"2022 bear market","above":53.1,"b20":43.3,"pk":24.3,"kind":"real"}]},{"t":"UVXY","rows":[{"p":"Normal times, 2018\u20132026 (1.5x)","above":35.6,"b20":75.5,"pk":19.5,"kind":"real"},{"p":"Financial crisis, 2007\u201309","above":51.7,"b20":48.4,"pk":26.8,"kind":"sim"},{"p":"September to November 2008","above":87.9,"b20":7.8,"pk":255.9,"kind":"sim"},{"p":"Covid crash, 2020","above":75.0,"b20":11.1,"pk":379.3,"kind":"real"}]}],"after":{"UVXY":{"d":["2008-11-21","2008-11-28","2008-12-05","2008-12-12","2008-12-19","2008-12-26","2009-01-02","2009-01-09","2009-01-16","2009-01-23","2009-01-30","2009-02-06","2009-02-13","2009-02-20","2009-02-27","2009-03-06","2009-03-13","2009-03-20","2009-03-27","2009-04-03","2009-04-10","2009-04-17","2009-04-24","2009-05-01","2009-05-08","2009-05-15","2009-05-22","2009-05-29","2009-06-05","2009-06-12","2009-06-19","2009-06-26","2009-07-03","2009-07-10","2009-07-17","2009-07-24","2009-07-31","2009-08-07","2009-08-14","2009-08-21","2009-08-28","2009-09-04","2009-09-11","2009-09-18","2009-09-25","2009-10-02","2009-10-09","2009-10-16","2009-10-23","2009-10-30","2009-11-06","2009-11-13","2009-11-20","2009-11-27","2009-12-04","2009-12-11","2009-12-18","2009-12-25","2010-01-01","2010-01-08","2010-01-15","2010-01-22","2010-01-29","2010-02-05","2010-02-12","2010-02-19","2010-02-26","2010-03-05","2010-03-12","2010-03-19","2010-03-26","2010-04-02","2010-04-09","2010-04-16","2010-04-23","2010-04-30","2010-05-07","2010-05-14","2010-05-21","2010-05-28","2010-06-04","2010-06-11","2010-06-18","2010-06-25","2010-07-02","2010-07-09","2010-07-16","2010-07-23","2010-07-30","2010-08-06","2010-08-13","2010-08-20","2010-08-27","2010-09-03","2010-09-10","2010-09-17","2010-09-24","2010-10-01","2010-10-08","2010-10-15","2010-10-22","2010-10-29","2010-11-05","2010-11-12","2010-11-19","2010-11-26","2010-12-03","2010-12-10","2010-12-17","2010-12-24","2010-12-31","2011-01-07","2011-01-14","2011-01-21","2011-01-28","2011-02-04","2011-02-11","2011-02-18","2011-02-25","2011-03-04","2011-03-11","2011-03-18","2011-03-25","2011-04-01","2011-04-08","2011-04-15","2011-04-22","2011-04-29","2011-05-06","2011-05-13","2011-05-20","2011-05-27","2011-06-03","2011-06-10","2011-06-17","2011-06-24","2011-07-01","2011-07-08","2011-07-15","2011-07-22","2011-07-29","2011-08-05","2011-08-12","2011-08-19","2011-08-26","2011-09-02","2011-09-09","2011-09-16","2011-09-23","2011-09-30","2011-10-07","2011-10-14","2011-10-21","2011-10-28","2011-11-04","2011-11-11","2011-11-18"],"v":[92.243,72.798,84.698,78.609,63.762,59.734,47.775,57.034,65.764,68.892,57.848,53.413,57.309,66.542,62.004,64.545,57.781,68.781,60.137,59.126,54.421,47.64,49.884,47.26,39.796,40.559,39.276,35.304,36.011,32.103,34.563,30.407,31.536,33.134,28.072,23.814,25.477,23.265,23.383,22.298,23.158,22.905,19.757,18.653,18.858,19.381,16.641,15.354,14.192,17.112,15.268,14.672,13.238,13.049,12.099,11.973,10.644,9.408,9.971,8.092,8.047,9.111,9.06,9.419,8.82,6.986,6.644,5.814,5.761,5.239,5.134,4.796,4.269,4.384,3.898,4.789,7.96,6.848,9.424,7.438,8.2,7.304,5.879,6.806,7.715,6.05,6.536,5.26,4.937,4.576,5.335,5.035,4.568,3.779,3.619,3.231,3.078,3.189,2.762,2.513,2.064,2.147,1.7,1.875,1.662,1.731,1.482,1.307,1.321,1.277,1.274,1.198,0.975,1.01,1.022,0.872,0.819,0.858,0.962,0.958,1.028,1.125,0.885,0.844,0.837,0.769,0.666,0.596,0.665,0.616,0.588,0.544,0.571,0.585,0.668,0.645,0.475,0.484,0.575,0.491,0.591,0.865,0.982,1.373,1.295,1.324,1.504,1.285,1.736,1.908,1.681,1.212,1.348,1.016,1.304,1.304,1.446]},"SQQQ":{"d":["2008-11-21","2008-11-28","2008-12-05","2008-12-12","2008-12-19","2008-12-26","2009-01-02","2009-01-09","2009-01-16","2009-01-23","2009-01-30","2009-02-06","2009-02-13","2009-02-20","2009-02-27","2009-03-06","2009-03-13","2009-03-20","2009-03-27","2009-04-03","2009-04-10","2009-04-17","2009-04-24","2009-05-01","2009-05-08","2009-05-15","2009-05-22","2009-05-29","2009-06-05","2009-06-12","2009-06-19","2009-06-26","2009-07-03","2009-07-10","2009-07-17","2009-07-24","2009-07-31","2009-08-07","2009-08-14","2009-08-21","2009-08-28","2009-09-04","2009-09-11","2009-09-18","2009-09-25","2009-10-02","2009-10-09","2009-10-16","2009-10-23","2009-10-30","2009-11-06","2009-11-13","2009-11-20","2009-11-27","2009-12-04","2009-12-11","2009-12-18","2009-12-25","2010-01-01","2010-01-08","2010-01-15","2010-01-22","2010-01-29","2010-02-05","2010-02-12","2010-02-19","2010-02-26","2010-03-05","2010-03-12","2010-03-19","2010-03-26","2010-04-02","2010-04-09","2010-04-16","2010-04-23","2010-04-30","2010-05-07","2010-05-14","2010-05-21","2010-05-28","2010-06-04","2010-06-11","2010-06-18","2010-06-25","2010-07-02","2010-07-09","2010-07-16","2010-07-23","2010-07-30","2010-08-06","2010-08-13","2010-08-20","2010-08-27","2010-09-03","2010-09-10","2010-09-17","2010-09-24","2010-10-01","2010-10-08","2010-10-15","2010-10-22","2010-10-29","2010-11-05","2010-11-12","2010-11-19","2010-11-26","2010-12-03","2010-12-10","2010-12-17","2010-12-24","2010-12-31","2011-01-07","2011-01-14","2011-01-21","2011-01-28","2011-02-04","2011-02-11","2011-02-18","2011-02-25","2011-03-04","2011-03-11","2011-03-18","2011-03-25","2011-04-01","2011-04-08","2011-04-15","2011-04-22","2011-04-29","2011-05-06","2011-05-13","2011-05-20","2011-05-27","2011-06-03","2011-06-10","2011-06-17","2011-06-24","2011-07-01","2011-07-08","2011-07-15","2011-07-22","2011-07-29","2011-08-05","2011-08-12","2011-08-19","2011-08-26","2011-09-02","2011-09-09","2011-09-16","2011-09-23","2011-09-30","2011-10-07","2011-10-14","2011-10-21","2011-10-28","2011-11-04","2011-11-11","2011-11-18"],"v":[86.969,64.421,61.902,56.417,54.075,58.06,47.286,51.493,54.442,55.914,54.225,42.688,46.342,53.698,60.744,68.557,50.664,47.537,39.033,33.28,31.149,29.964,28.679,26.948,27.124,29.1,28.471,23.992,21.225,21.436,22.14,21.553,22.914,24.177,19.224,17.025,16.491,15.911,16.16,15.25,15.077,15.077,13.825,12.887,13.567,14.297,12.706,12.42,12.108,13.99,12.381,11.185,11.601,11.507,11.024,11.001,10.668,9.625,9.761,9.247,9.649,10.708,11.697,11.464,10.834,10.06,10.089,9.006,8.484,8.382,8.109,8.024,7.597,7.354,6.924,7.427,9.312,8.24,9.35,8.8,8.998,8.686,7.798,8.655,10.376,8.882,8.999,7.974,8.095,7.588,8.624,8.487,8.942,7.789,7.485,6.793,6.102,6.346,6.034,5.423,5.369,5.202,4.771,5.083,5.077,4.967,4.648,4.489,4.452,4.397,4.463,4.125,3.881,4.157,4.123,3.768,3.563,3.509,3.685,3.608,3.887,4.299,3.761,3.637,3.734,3.79,3.455,3.325,3.428,3.431,3.537,3.592,3.78,4.137,4.292,4.13,3.401,3.206,3.391,3.087,3.335,4.101,3.927,4.737,3.889,3.822,3.816,3.132,3.543,3.861,3.487,2.769,2.882,2.622,2.755,2.719,3.076]},"SPXU":{"d":["2008-11-21","2008-11-28","2008-12-05","2008-12-12","2008-12-19","2008-12-26","2009-01-02","2009-01-09","2009-01-16","2009-01-23","2009-01-30","2009-02-06","2009-02-13","2009-02-20","2009-02-27","2009-03-06","2009-03-13","2009-03-20","2009-03-27","2009-04-03","2009-04-10","2009-04-17","2009-04-24","2009-05-01","2009-05-08","2009-05-15","2009-05-22","2009-05-29","2009-06-05","2009-06-12","2009-06-19","2009-06-26","2009-07-03","2009-07-10","2009-07-17","2009-07-24","2009-07-31","2009-08-07","2009-08-14","2009-08-21","2009-08-28","2009-09-04","2009-09-11","2009-09-18","2009-09-25","2009-10-02","2009-10-09","2009-10-16","2009-10-23","2009-10-30","2009-11-06","2009-11-13","2009-11-20","2009-11-27","2009-12-04","2009-12-11","2009-12-18","2009-12-25","2010-01-01","2010-01-08","2010-01-15","2010-01-22","2010-01-29","2010-02-05","2010-02-12","2010-02-19","2010-02-26","2010-03-05","2010-03-12","2010-03-19","2010-03-26","2010-04-02","2010-04-09","2010-04-16","2010-04-23","2010-04-30","2010-05-07","2010-05-14","2010-05-21","2010-05-28","2010-06-04","2010-06-11","2010-06-18","2010-06-25","2010-07-02","2010-07-09","2010-07-16","2010-07-23","2010-07-30","2010-08-06","2010-08-13","2010-08-20","2010-08-27","2010-09-03","2010-09-10","2010-09-17","2010-09-24","2010-10-01","2010-10-08","2010-10-15","2010-10-22","2010-10-29","2010-11-05","2010-11-12","2010-11-19","2010-11-26","2010-12-03","2010-12-10","2010-12-17","2010-12-24","2010-12-31","2011-01-07","2011-01-14","2011-01-21","2011-01-28","2011-02-04","2011-02-11","2011-02-18","2011-02-25","2011-03-04","2011-03-11","2011-03-18","2011-03-25","2011-04-01","2011-04-08","2011-04-15","2011-04-22","2011-04-29","2011-05-06","2011-05-13","2011-05-20","2011-05-27","2011-06-03","2011-06-10","2011-06-17","2011-06-24","2011-07-01","2011-07-08","2011-07-15","2011-07-22","2011-07-29","2011-08-05","2011-08-12","2011-08-19","2011-08-26","2011-09-02","2011-09-09","2011-09-16","2011-09-23","2011-09-30","2011-10-07","2011-10-14","2011-10-21","2011-10-28","2011-11-04","2011-11-11","2011-11-18"],"v":[80.954,55.392,55.099,53.314,50.73,53.115,43.049,48.832,55.505,57.443,57.657,48.969,55.79,67.89,76.177,92.119,65.169,61.359,49.069,43.836,41.049,39.006,38.803,37.147,30.797,35.492,34.657,30.827,28.586,27.966,30.138,30.065,32.161,33.939,27.431,24.166,23.519,21.848,22.155,20.556,20.359,20.984,19.375,17.968,19.184,20.131,17.543,16.718,17.032,19.038,17.241,16.021,16.039,15.958,15.296,15.241,15.368,14.374,14.788,13.608,13.898,15.544,16.292,16.49,15.979,14.505,14.642,13.323,12.9,12.558,12.325,11.945,11.432,11.464,10.753,11.522,13.854,12.725,14.293,14.069,14.856,13.658,12.675,14.11,16.344,13.825,14.241,12.745,12.755,12.019,13.391,13.616,13.82,12.252,12.056,11.515,10.775,10.824,10.251,9.954,9.748,9.733,8.715,9.273,9.215,9.417,8.573,8.237,8.156,7.895,7.871,7.593,7.205,7.362,7.463,6.865,6.566,6.349,6.653,6.602,6.823,7.196,6.624,6.337,6.384,6.5,6.228,5.864,6.163,6.17,6.214,6.225,6.645,7.089,7.046,7.074,5.971,5.9,6.26,5.84,6.56,8.055,7.937,9.002,7.736,7.7,8.009,6.807,8.235,8.247,7.626,6.337,6.074,5.369,5.712,5.488,6.128]},"d0":"2008-11-20"}};
+const NS = 'http://www.w3.org/2000/svg';
+const sg = (v, d) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(d == null ? 1 : d) + '%';
+function el(tag, attrs, parent, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) if (attrs[k] != null) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function tipFor(fig) {
+  const tip = fig.querySelector('.viz-tip');
+  return {
+    show(html, evt) {
+      tip.innerHTML = html; tip.style.opacity = 1;
+      const r = fig.getBoundingClientRect();
+      let x = evt.clientX - r.left + 14, y = evt.clientY - r.top - 12;
+      if (x + tip.offsetWidth > r.width) x = evt.clientX - r.left - tip.offsetWidth - 14;
+      tip.style.left = Math.max(0, x) + 'px'; tip.style.top = Math.max(0, y - tip.offsetHeight) + 'px';
+    },
+    hide() { tip.style.opacity = 0; }
+  };
+}
+const svgX = (s, e) => { const p = s.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(s.getScreenCTM().inverse()); };
+
+// Chart 1: SQQQ calendar-year returns
+(function () {
+  const fig = document.getElementById('viz1'), tip = tipFor(fig), s = document.getElementById('viz1-s');
+  const W = Math.round(Math.max(340, Math.min(760, fig.clientWidth || 760))), H = 340, L = 46, R = 8, T = 16, B = 30;
+  s.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  const ys = D.years, n = ys.length, y0 = -100, y1 = 100;
+  const bw = (W - L - R) / n, xs = i => L + i * bw;
+  const yv = v => T + (y1 - v) / (y1 - y0) * (H - T - B);
+  for (let v = y0; v <= y1; v += 50) {
+    el('line', { x1: L, x2: W - R, y1: yv(v), y2: yv(v), stroke: v === 0 ? 'var(--c-ref)' : 'var(--c-grid)', 'stroke-width': 1 }, s);
+    el('text', { x: L - 8, y: yv(v) + 4, 'text-anchor': 'end', class: 'tick' }, s, sg(v, 0));
+  }
+  ys.forEach((r, i) => {
+    const x = xs(i) + 1, w = Math.max(2, bw - 2), top = r.r >= 0 ? yv(r.r) : yv(0), h = Math.abs(yv(r.r) - yv(0));
+    const rad = Math.min(4, w / 2);
+    const d = r.r >= 0
+      ? `M${x},${top + h}V${top + rad}Q${x},${top} ${x + rad},${top}H${x + w - rad}Q${x + w},${top} ${x + w},${top + rad}V${top + h}Z`
+      : `M${x},${top}V${top + h - rad}Q${x},${top + h} ${x + rad},${top + h}H${x + w - rad}Q${x + w},${top + h} ${x + w},${top + h - rad}V${top}Z`;
+    el('path', { d, fill: r.r >= 0 ? 'var(--c-up)' : 'var(--c-dn)', 'fill-opacity': r.sim ? 0.45 : 1 }, s);
+    if (r.r > 0) el('text', { x: x + w / 2, y: top - 5, 'text-anchor': 'middle', class: 'lab halo' }, s, sg(r.r, 0));
+    const step = W < 560 ? 5 : 2;
+    if (i % step === 0 || (i === n - 1 && (n - 1) % step >= 3)) el('text', { x: x + w / 2, y: H - B + 16, 'text-anchor': 'middle', class: 'tick' }, s, r.part ? r.y + '*' : String(r.y));
+    const hit = el('rect', { x: xs(i), y: T, width: bw, height: H - T - B, fill: 'transparent' }, s);
+    hit.addEventListener('mousemove', e => tip.show('<b>' + r.y + (r.y === 2026 ? ' through 25 Nov' : r.y === 2010 ? ' from 11 Feb' : '') + '</b><br>SQQQ ' + sg(r.r), e));
+    hit.addEventListener('mouseleave', () => tip.hide());
+  });
+})();
+
+// Chart 2: a week later, one row per fund
+(function () {
+  const box = document.getElementById('wk'), fig = document.getElementById('viz2');
+  const X = 100;
+  D.week.slice().sort((a, b) => a.above - b.above).forEach(r => {
+    const row = document.createElement('div'); row.className = 'r';
+    row.innerHTML = '<span class="t">' + r.t + '</span><div class="bar">'
+      + '<i class="touch" style="width:' + (r.touch / X * 100) + '%"></i>'
+      + '<i class="close" style="width:' + (r.above / X * 100) + '%"></i>'
+      + '<b class="cl" style="left:calc(' + (r.above / X * 100) + '% + 6px)">' + r.above.toFixed(0) + '%</b>'
+      + '<b style="left:calc(' + (r.touch / X * 100) + '% + 6px)">' + r.touch.toFixed(0) + '%</b></div>';
+    row.title = r.t + ', entries in the last five years: higher a week later ' + r.above5.toFixed(0) + '%, traded above the entry ' + r.touch5.toFixed(0) + '%';
+    box.appendChild(row);
+  });
+  const ax = document.createElement('div'); ax.className = 'axis';
+  ax.innerHTML = '<div></div><div>' + [0, 25, 50, 75, 100].map(v => '<span style="left:' + v + '%">' + v + '%</span>').join('') + '</div>';
+  box.appendChild(ax);
+})();
+
+// Chart 3: back at or below the entry, small multiples
+(function () {
+  const fig = document.getElementById('viz3'), tip = tipFor(fig), box = document.getElementById('sm3');
+  const N = D.ns, lx = Math.log;
+  D.back.forEach(r => {
+    const d = document.createElement('div');
+    d.innerHTML = '<p class="sm-t">' + r.t + ' <span>median ' + r.med.toFixed(0) + ' days</span></p>';
+    box.appendChild(d);
+    const W = 240, H = 150, L = 30, R = 6, T = 6, B = 20;
+    const s = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': r.t + ': share of losing entries back by trading day' }, d);
+    const xs = n => L + (lx(n) - lx(N[0])) / (lx(N[N.length - 1]) - lx(N[0])) * (W - L - R);
+    const ys = v => T + (100 - v) / 100 * (H - T - B);
+    [0, 50, 100].forEach(v => {
+      el('line', { x1: L, x2: W - R, y1: ys(v), y2: ys(v), stroke: 'var(--c-grid)', 'stroke-width': 1 }, s);
+      el('text', { x: L - 5, y: ys(v) + 4, 'text-anchor': 'end', class: 'tick' }, s, v + '%');
+    });
+    [10, 20, 60, 250].forEach(n => {
+      el('line', { x1: xs(n), x2: xs(n), y1: T, y2: H - B, stroke: 'var(--c-grid)', 'stroke-width': 1, 'stroke-dasharray': '2 3' }, s);
+      el('text', { x: xs(n), y: H - B + 14, 'text-anchor': 'middle', class: 'tick' }, s, n + 'd');
+    });
+    const path = a => a.map((v, i) => (i ? 'L' : 'M') + xs(N[i]).toFixed(1) + ',' + ys(v).toFixed(1)).join('');
+    el('path', { d: path(r.l5), fill: 'none', stroke: 'var(--c-up)', 'stroke-width': 2 }, s);
+    el('path', { d: path(r.full), fill: 'none', stroke: 'var(--c-dn)', 'stroke-width': 2 }, s);
+    const cross = el('line', { x1: 0, x2: 0, y1: T, y2: H - B, stroke: 'var(--ink-3)', 'stroke-width': 1, opacity: 0 }, s);
+    const hit = el('rect', { x: L, y: T, width: W - L - R, height: H - T - B, fill: 'transparent' }, s);
+    hit.addEventListener('mousemove', e => {
+      const q = svgX(s, e);
+      let i = 0, best = 1e9;
+      N.forEach((n, j) => { const dd = Math.abs(xs(n) - q.x); if (dd < best) { best = dd; i = j; } });
+      cross.setAttribute('x1', xs(N[i])); cross.setAttribute('x2', xs(N[i])); cross.setAttribute('opacity', 1);
+      tip.show('<b>' + r.t + ', within ' + N[i] + ' trading days</b><br>full history: ' + r.full[i].toFixed(0) + '% back<br>last five years: ' + r.l5[i].toFixed(0) + '% back', e);
+    });
+    hit.addEventListener('mouseleave', () => { tip.hide(); cross.setAttribute('opacity', 0); });
+  });
+  const tb = document.getElementById('tb3'), at = n => D.ns.indexOf(n);
+  tb.innerHTML = D.back.map(r => '<tr><td>' + r.t + '</td><td class="num">' + r.full[at(10)].toFixed(0) + '%</td><td class="num">' + r.full[at(20)].toFixed(0)
+    + '%</td><td class="num">' + r.full[at(60)].toFixed(0) + '%</td><td class="num">' + r.med.toFixed(0) + '</td><td class="num">' + r.p95
+    + '</td><td class="num">+' + r.pk_med.toFixed(0) + '%</td><td class="num">+' + r.pk_p95 + '%</td><td class="num">+' + r.pk_max + '%</td></tr>').join('');
+})();
+
+// Chart 4: normal times vs crashes
+(function () {
+  const box = document.getElementById('cr4');
+  const bar = (v, max, base) => '<i class="' + (base ? 'base' : '') + '" style="width:' + Math.max(2, v / max * 70).toFixed(1) + '%"></i>';
+  box.innerHTML = D.crash.map(g => {
+    const base = g.rows[0];
+    return '<h3>' + g.t + '</h3><div class="hd"><span></span><span>Higher a week later</span><span>Losing entries back within 20 days</span><span>Median rise before back</span></div>'
+      + g.rows.map((r, i) => '<div class="rw' + (i ? '' : ' base') + '"><span class="p">' + r.p + ' <em>' + (r.kind === 'sim' ? 'simulated' : 'real fund') + '</em></span>'
+        + '<span class="c">' + bar(r.above, 100, !i) + r.above.toFixed(0) + '%</span>'
+        + '<span class="c">' + bar(r.b20, 100, !i) + r.b20.toFixed(0) + '%</span>'
+        + '<span class="c">' + bar(Math.min(r.pk, 100), 100, !i) + '+' + r.pk.toFixed(0) + '%</span></div>').join('');
+  }).join('');
+})();
+
+// Chart 5: after the 2008 peak
+(function () {
+  const fig = document.getElementById('viz5'), tip = tipFor(fig), s = document.getElementById('viz5-s');
+  const W = Math.round(Math.max(340, Math.min(760, fig.clientWidth || 760))), H = 340, L = 40, R = W < 560 ? 54 : 70, T = 12, B = 30;
+  s.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  const A = D.after, keys = ['UVXY', 'SQQQ', 'SPXU'], col = { UVXY: 'var(--c-3)', SQQQ: 'var(--c-up)', SPXU: 'var(--c-dn)' };
+  const d0 = new Date(A.d0 + 'T00:00:00Z');
+  const mo = s2 => (new Date(s2 + 'T00:00:00Z') - d0) / (30.44 * 864e5);
+  const xs = m => L + m / 36 * (W - L - R), ly = Math.log10;
+  const ys = v => T + (ly(100) - ly(v)) / (ly(100) - ly(0.3)) * (H - T - B);
+  [100, 30, 10, 3, 1, 0.3].forEach(v => {
+    el('line', { x1: L, x2: W - R, y1: ys(v), y2: ys(v), stroke: 'var(--c-grid)', 'stroke-width': 1 }, s);
+    el('text', { x: L - 8, y: ys(v) + 4, 'text-anchor': 'end', class: 'tick' }, s, String(v));
+  });
+  [0, 12, 24, 36].forEach(m => el('text', { x: xs(m), y: H - B + 18, 'text-anchor': m ? 'middle' : 'start', class: 'tick' }, s, m ? m + (W < 560 ? ' mo' : ' months') : (W < 560 ? 'Peak' : 'Nov 2008 peak')));
+  const ends = [];
+  keys.forEach(k => {
+    const p = A[k].d.map((dd, i) => (i ? 'L' : 'M') + xs(mo(dd)).toFixed(1) + ',' + ys(Math.max(0.3, A[k].v[i])).toFixed(1)).join('');
+    el('path', { d: p, fill: 'none', stroke: 'var(--bg)', 'stroke-width': 4 }, s);
+    el('path', { d: p, fill: 'none', stroke: col[k], 'stroke-width': 2 }, s);
+    const v = A[k].v[A[k].v.length - 1];
+    ends.push({ k, v, py: ys(Math.max(0.3, v)) });
+  });
+  ends.sort((a, b) => a.py - b.py);
+  for (let i = 1; i < ends.length; i++) if (ends[i].py - ends[i - 1].py < 14) ends[i].py = ends[i - 1].py + 14;
+  ends.forEach(e => el('text', { x: W - R + 6, y: e.py + 4, class: 'lab' }, s, e.k + ' ' + e.v.toFixed(1)));
+  const cross = el('line', { x1: 0, x2: 0, y1: T, y2: H - B, stroke: 'var(--ink-3)', 'stroke-width': 1, opacity: 0 }, s);
+  const hit = el('rect', { x: L, y: T, width: W - L - R, height: H - T - B, fill: 'transparent' }, s);
+  hit.addEventListener('mousemove', e => {
+    const q = svgX(s, e), m = (q.x - L) / (W - L - R) * 36;
+    let i = 0, best = 1e9;
+    A.SQQQ.d.forEach((dd, j) => { const t = Math.abs(mo(dd) - m); if (t < best) { best = t; i = j; } });
+    cross.setAttribute('x1', xs(mo(A.SQQQ.d[i]))); cross.setAttribute('x2', xs(mo(A.SQQQ.d[i]))); cross.setAttribute('opacity', 1);
+    const dt = new Date(A.SQQQ.d[i] + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+    tip.show('<b>' + dt + '</b>' + keys.map(k => '<br>' + k + ': ' + (A[k].v[i] != null ? A[k].v[i].toFixed(1) : 'n/a')).join(''), e);
+  });
+  hit.addEventListener('mouseleave', () => { tip.hide(); cross.setAttribute('opacity', 0); });
+})();
+</script>
+<script src="/signup.js?v=2" defer></script>
+<script src="/related.js?v=2" defer></script>
+</body>
+</html>

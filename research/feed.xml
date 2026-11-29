@@ -6,7 +6,16 @@
     <atom:link href="https://nikolai-alexander.com/research/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Quantitative studies of financial markets and options, with the data and the numbers behind each result.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 21 Nov 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 12:00:00 GMT</lastBuildDate>
+
+    <item>
+      <title>Shorting leveraged ETFs: the decay is built in, so how often does the short still go against you?</title>
+      <link>https://nikolai-alexander.com/research/shorting-leveraged-etfs.html</link>
+      <guid isPermaLink="true">https://nikolai-alexander.com/research/shorting-leveraged-etfs.html</guid>
+      <pubDate>Sun, 29 Nov 2026 12:00:00 GMT</pubDate>
+      <category>Market research</category>
+      <description>Every daily close of SQQQ, SOXS, UVXY, BOIL, SPXU and TZA as a short entry: what followed a week later, how fast losing entries came back, and what the crashes of 2000 and 2008 did.</description>
+    </item>
 
     <item>
       <title>Is the stock market crashing? The cycle&apos;s most reliable stretch just had its worst start since 1974</title>
