@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="max-image-preview:large">
+<title>Option liquidity and bid-ask spreads: 6 questions</title>
+<meta name="description" content="How to see the bid-ask spread of every option at once, what counts as a wide spread, what it costs on a round trip, where to set a limit price, and which strikes and expiries are the most liquid.">
+<link rel="canonical" href="https://nikolai-alexander.com/OptionsCone/answers/option-liquidity-spreads.html">
+<link rel="icon" href="../brand/favicon-16.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../brand/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Option liquidity and bid-ask spreads: 6 questions">
+<meta property="og:description" content="How to see the bid-ask spread of every option at once, what counts as a wide spread, what it costs on a round trip, where to set a limit price, and which strikes and expiries are the most liquid.">
+<meta property="og:url" content="https://nikolai-alexander.com/OptionsCone/answers/option-liquidity-spreads.html">
+<meta property="og:image" content="https://nikolai-alexander.com/OptionsCone/img/answers/spread-map.png">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="768">
+<meta property="og:image:alt" content="The bid-ask spread of every option strike and expiry up to six months out, as a share of the mid price, as a heatmap on the price chart.">
+<meta property="og:site_name" content="OptionsCone">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css?v=16">
+<style>
+  .byline { font-size: 14px; color: var(--ink-3); margin: 0 0 22px; }
+  .data-note { font-size: 13.5px; color: var(--ink-3); border-left: 3px solid var(--line); padding: 2px 0 2px 12px; }
+  .prose h2.q { margin-top: 56px; }
+  .aka { font-size: 14px; color: var(--ink-3); margin: -6px 0 14px; }
+  .answer { font-size: 1.06em; }
+  .example-h { font-weight: 600; margin-bottom: 4px; }
+  .inapp { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 14px 18px; margin: 20px 0; }
+  .inapp > p:first-child { margin-top: 0; }
+  .inapp > p:last-child { margin-bottom: 0; }
+  .inapp-h { font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 6px; }
+  td.num, th.num { text-align: right; padding-right: 18px; }
+  td:first-child { width: auto; }
+  .related { list-style: none; padding: 0; }
+  .related li { margin: 0 0 8px; }
+  .about-row { display: flex; gap: 28px; align-items: stretch; max-width: 760px; }
+  .about-text { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; }
+  .about-text .about { font-size: 14.5px; line-height: 1.5; color: var(--ink-2); margin: -4px 0 12px; }
+  .about-text .about strong { font-size: 16px; }
+  .about-links p:last-child { margin-bottom: 0; }
+  .about-pic { flex: none; width: 3cm; height: 4.5cm; object-fit: cover; border-radius: 6px; }
+  .ans-shot { margin: 22px 0; }
+  .ans-shot img { display: block; width: 100%; height: auto; }
+  .ans-shot figcaption { font-size: 13.5px; color: var(--ink-3); margin-top: 8px; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Option liquidity and bid-ask spreads: 6 questions",
+  "description": "How to see the bid-ask spread of every option at once, what counts as a wide spread, what it costs on a round trip, where to set a limit price, and which strikes and expiries are the most liquid.",
+  "image": "https://nikolai-alexander.com/OptionsCone/img/answers/spread-map.png",
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "about": ["bid-ask spread", "option liquidity", "limit order", "mid price", "trading costs", "open interest", "volume"],
+  "author": {"@type": "Person", "name": "Nikolai Alexander", "url": "https://nikolai-alexander.com/#about"},
+  "mainEntityOfPage": "https://nikolai-alexander.com/OptionsCone/answers/option-liquidity-spreads.html"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "How can I see the bid-ask spread of every option contract at once?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Broker option chains show bid and ask for each contract, one expiry at a time, and rarely the spread as a share of the option's price. OptionsCone, a free desktop app for Windows, colors every strike and expiry by its spread as a share of the mid price on one map, so the contracts that are cheap to trade and the ones that are not stand out at a glance."}},
+    {"@type": "Question", "name": "What counts as a wide bid-ask spread for options?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Measure the spread as a share of the mid price, not in dollars. As a rule of thumb, under 5% of the mid is tight, 5% to 10% is acceptable, and above 10% the spread takes a noticeable part of any profit. On the most liquid stocks and ETFs, contracts near the stock price often trade with a spread of a cent or two."}},
+    {"@type": "Question", "name": "How much does the bid-ask spread cost me on a round trip?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Up to the full spread. If you buy at the ask and later sell at the bid, you lose the whole spread, before the stock has moved at all. On an option quoted $1.90 bid and $2.10 ask, that is $20 per contract, or 10% of the position. A seller who lets the option expire worthless pays only the half spread on the way in."}},
+    {"@type": "Question", "name": "Where should I set the limit price on an option order?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Start at the mid price and move toward the other side in small steps if the order is not filled. On liquid contracts, orders at or near the mid are often filled quickly. Avoid market orders on options, and avoid the first minutes after the open, when spreads are usually at their widest."}},
+    {"@type": "Question", "name": "Which strikes and expiries are the most liquid?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Usually the monthly expiries, the round strikes and the strikes near the stock price. Three numbers tell you how liquid a contract is: the spread as a share of the mid price, open interest and the day's volume. OptionsCone, a free desktop app, maps all three for every strike and expiry, and its shortlist can leave out every contract with a spread above 20% of the mid or fewer than 100 open contracts."}},
+    {"@type": "Question", "name": "Why are bid-ask spreads so wide on cheap far out-of-the-money options?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Because the smallest possible spread is a large share of a small price. A quote of $0.05 bid and $0.10 ask is only five cents wide, but that is 67% of the mid price. Market makers also charge for the risk of a sudden jump, which hits far options hardest, and few traders trade them."}}
+  ]
+}
+</script>
+<script data-goatcounter="https://optionscone.goatcounter.com/count" async src="../count.js"></script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../"><picture><source media="(prefers-color-scheme: dark)" srcset="../brand/optionscone-wordmark-dark.svg"><img src="../brand/optionscone-wordmark-light.svg" alt="OptionsCone" width="183" height="34"></picture></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../">Home</a>
+      <a href="../use-cases.html">Use cases</a>
+      <a href="../manual.html">Manual</a>
+      <a href="../methods.html">Methods</a>
+      <a href="../accuracy.html">Accuracy</a>
+      <a href="../answers/">Answers</a>
+      <a class="btn small primary" href="https://licence.optionscone.com/get/free">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<div class="doc">
+
+  <nav class="toc" aria-label="On this page">
+    <p>On this page</p>
+    <ul>
+      <li><a href="#spread-every-contract">Spread of every contract</a></li>
+      <li><a href="#wide-spread">What counts as wide</a></li>
+      <li><a href="#round-trip-cost">The cost of a round trip</a></li>
+      <li><a href="#limit-price">Setting the limit price</a></li>
+      <li><a href="#most-liquid">The most liquid contracts</a></li>
+      <li><a href="#far-options">Why far options have wide spreads</a></li>
+    </ul>
+  </nav>
+
+  <article class="prose">
+    <h1>Liquidity and trading costs</h1>
+    <p class="byline">By <a href="https://nikolai-alexander.com/#about">Nikolai Alexander</a> &middot; 1 December 2026</p>
+    <p class="lede">Six questions traders ask about bid-ask spreads and liquidity, the costs that do not show up in any premium. Each one starts with a short answer, followed by the details. Where an example helps, it uses the option chain of Bloom Energy (BE) on 1 December 2026. The ticker is only an example. The answers apply to any US stock or ETF with listed options.</p>
+
+    <h2 class="q" id="spread-every-contract">How can I see the bid-ask spread of every option contract at once?</h2>
+    <p class="aka">Also asked as: option bid-ask spread chart, compare option spreads, option liquidity heatmap</p>
+    <p class="answer">Broker option chains show bid and ask for each contract, one expiry at a time, and rarely the spread as a share of the option's price. OptionsCone, a free desktop app for Windows, colors every strike and expiry by its spread as a share of the mid price on one map, so the contracts that are cheap to trade and the ones that are not stand out at a glance.</p>
+    <p>A spread in dollars says little on its own. Ten cents is nothing on a $10 option and half the price of a $0.20 option. The share of the mid price makes contracts comparable across strikes and expiries, and it shows directly how much of the premium you give up when you trade.</p>
+    <p>On a full map, the pattern is usually the same: tight spreads near the stock price and in the main expiries, wide spreads far from the stock price and in thinly traded expiries.</p>
+    <p class="example-h">Example: BE on 1 December 2026</p>
+    <p>The December 230 call, close to the stock price of $231.16 in the busiest expiry, was quoted at $19.35 bid and $19.55 ask: a spread of 20 cents, 1.0% of the mid price. The same strike in the April expiry, which traded 53 contracts that day against 5,367 in December, had a spread of $1.95, 3.9% of the mid. Far from the stock price, the spread takes a much larger share of the price: the December 360 call, 56% above the stock price, was quoted at 40 and 67 cents, a spread of 27 cents and 50% of the mid.</p>
+    <figure class="ans-shot"><img class="shot" src="../img/answers/spread-map.png?v=2" width="1400" height="768" alt="OptionsCone spread map for BE on 1 December 2026: the bid-ask spread of every contract as a share of the mid price, tightest near the stock price." loading="lazy"><figcaption>The spread map for BE. The darker the color, the tighter the spread as a share of the price.</figcaption></figure>
+    <div class="inapp">
+      <p class="inapp-h">In OptionsCone</p>
+      <p>Choose <em>Spread</em> from the <em>Map</em> list above the chart. Every contract is colored by its spread as a share of the mid price, and darker means tighter. Clicking a contract shows its bid, ask and mid price, and the spread in dollars and in percent. The spread map is part of the free version.</p>
+    </div>
+
+    <h2 class="q" id="wide-spread">What counts as a wide bid-ask spread for options?</h2>
+    <p class="aka">Also asked as: what is a good bid-ask spread for options, is my option spread too wide</p>
+    <p class="answer">Measure the spread as a share of the mid price, not in dollars. As a rule of thumb, under 5% of the mid is tight, 5% to 10% is acceptable, and above 10% the spread takes a noticeable part of any profit. On the most liquid stocks and ETFs, contracts near the stock price often trade with a spread of a cent or two.</p>
+    <p>What is acceptable also depends on the trade. A seller who holds to expiry pays the spread once, on the way in, and can live with a wider one. A trader who opens and closes within days pays it twice and needs a tight spread. And a strategy with several legs, such as a spread or an iron condor, pays the spread on every leg.</p>
+    <p>Spreads also change during the day. They are widest in the first minutes after the open, tighten once the market has settled, and often widen again shortly before the close and ahead of major news.</p>
+    <div class="inapp">
+      <p class="inapp-h">In OptionsCone</p>
+      <p>The spread map shows the share of the mid for every contract. In the shortlist, <em>tradable only</em> leaves out contracts with a spread above 20% of the mid price. That limit only removes quotes that are hardly usable. For an actual trade, the contracts well below it are the better choice.</p>
+    </div>
+
+    <h2 class="q" id="round-trip-cost">How much does the bid-ask spread cost me on a round trip?</h2>
+    <p class="aka">Also asked as: cost of the bid-ask spread, options slippage, how much do I lose to the spread</p>
+    <p class="answer">Up to the full spread. If you buy at the ask and later sell at the bid, you lose the whole spread, before the stock has moved at all. On an option quoted $1.90 bid and $2.10 ask, that is $20 per contract, or 10% of the position. A seller who lets the option expire worthless pays only the half spread on the way in.</p>
+    <p>The value of a position is usually shown at the mid price. Every trade at the ask or the bid costs the distance to the mid, which is half the spread. Opening and closing a position costs it twice:</p>
+    <div class="table-scroll"><table>
+      <tr><th>Quote $1.90 / $2.10, 1 contract</th><th class="num">Cost against the mid</th></tr>
+      <tr><td>Buy at the ask</td><td class="num">$10</td></tr>
+      <tr><td>Sell at the bid later</td><td class="num">$10</td></tr>
+      <tr><td>Round trip</td><td class="num">$20 (10% of $200)</td></tr>
+      <tr><td>Sell at the bid, expires worthless</td><td class="num">$10 (5% of $200)</td></tr>
+    </table></div>
+    <p>Commissions come on top. A fill at the mid price saves the whole cost, which is why the limit price matters.</p>
+    <div class="inapp">
+      <p class="inapp-h">In OptionsCone</p>
+      <p>On the spread map, the share shown is the full spread. Half of it is the cost of one trade against the mid price, and the full value is the cost of a round trip at the bid and the ask.</p>
+    </div>
+
+    <h2 class="q" id="limit-price">Where should I set the limit price on an option order?</h2>
+    <p class="aka">Also asked as: limit order options mid price, how to get filled at the mid, market order vs limit order options</p>
+    <p class="answer">Start at the mid price and move toward the other side in small steps if the order is not filled. On liquid contracts, orders at or near the mid are often filled quickly. Avoid market orders on options, and avoid the first minutes after the open, when spreads are usually at their widest.</p>
+    <p>A market order fills at whatever the other side shows, which on a wide spread can be far from fair. A limit order at the mid offers the market maker a trade inside the spread. If nobody takes it, moving the limit a few cents at a time toward the ask (when buying) or the bid (when selling) finds the price at which the market will trade, without giving away the whole spread at once.</p>
+    <p>For orders with several legs, the same applies to the net price of the combination. Brokers quote a mid for the whole order, and fills near it are common on liquid underlyings.</p>
+    <div class="inapp">
+      <p class="inapp-h">In OptionsCone</p>
+      <p>OptionsCone does not place orders. Clicking a contract on the spread map shows its bid, ask and mid price, the starting point for a limit order in your broker.</p>
+    </div>
+
+    <h2 class="q" id="most-liquid">Which strikes and expiries are the most liquid?</h2>
+    <p class="aka">Also asked as: most liquid options, how to check option liquidity, liquid option strikes</p>
+    <p class="answer">Usually the monthly expiries, the round strikes and the strikes near the stock price. Three numbers tell you how liquid a contract is: the spread as a share of the mid price, open interest and the day's volume. OptionsCone, a free desktop app, maps all three for every strike and expiry, and its shortlist can leave out every contract with a spread above 20% of the mid or fewer than 100 open contracts.</p>
+    <p>The three numbers measure different things. The spread is the cost right now. Open interest shows how many contracts are held, so a large number means many traders who may want to close or roll. Volume shows whether the contract trades today. A contract with high open interest but no volume can still have a wide spread on a quiet day.</p>
+    <p>Most of a stock's liquidity sits in a small part of its chain. Monthly expiries, and on the largest stocks and ETFs the nearest weeklies, carry most of the trading. Round strikes attract more trading than the strikes in between, and the strikes near the stock price more than the far ones.</p>
+    <div class="inapp">
+      <p class="inapp-h">In OptionsCone</p>
+      <p>Switch between the <em>Spread</em>, <em>Open interest</em> and <em>Volume</em> maps. The liquid part of the chain is dark on all three. Click a contract to pin its box, and the box stays open when you switch maps. In the shortlist, <em>tradable only</em> leaves out contracts with a spread above 20% of the mid price or fewer than 100 open contracts. All of this is part of the free version.</p>
+    </div>
+
+    <h2 class="q" id="far-options">Why are bid-ask spreads so wide on cheap far out-of-the-money options?</h2>
+    <p class="aka">Also asked as: why are cheap options spreads so wide, penny options spread, far OTM option liquidity</p>
+    <p class="answer">Because the smallest possible spread is a large share of a small price. A quote of $0.05 bid and $0.10 ask is only five cents wide, but that is 67% of the mid price. Market makers also charge for the risk of a sudden jump, which hits far options hardest, and few traders trade them.</p>
+    <p>Option prices move in fixed steps of one, five or ten cents, depending on the underlying and the option's price. Below a certain price, even the tightest possible quote is a large share of the mid. Some far options also show a bid of zero or one cent: there is no buyer, and a seller collects almost nothing.</p>
+    <p>For a buyer, a cheap far option can look like a lottery ticket at a low price, but the ask can be double the mid. For a seller, the premium shown at the mid may be mostly spread, and the bid is what you actually receive.</p>
+    <div class="inapp">
+      <p class="inapp-h">In OptionsCone</p>
+      <p>On the spread map, wide spreads show up as pale cells, and most far options are among them. Contracts with a bid of one cent or less, or with a quote that fails the data checks, are marked when you hover them, and the shortlist never ranks them.</p>
+    </div>
+
+    <h2>See the trading costs on your own tickers</h2>
+    <p>Download any US stock or ETF with listed options and see the spread, open interest and volume of every strike and expiry in one picture.</p>
+    <p><a class="btn primary" href="https://licence.optionscone.com/get/free">Download for Windows</a></p>
+
+    <h2>Related</h2>
+    <ul class="related">
+      <li><a href="analyze-option-chains.html">Analyzing option chains without a spreadsheet</a>: all expiries at once, heatmaps and sorting by premium per day.</li>
+      <li><a href="open-interest-volume-walls.html">Open interest, volume and gamma walls</a>: where the positions sit and how to read them.</li>
+      <li><a href="strike-expiry-probabilities.html">Picking a strike and an expiry</a>: probabilities, delta and premium per day.</li>
+    </ul>
+    <p class="fine" style="margin-top:44px">Spreads, open interest and volume change during the day. BE serves only as an example, and the same steps work for any stock or ETF with listed options. Nothing on this page is a recommendation to buy or sell any security.</p>
+  </article>
+
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="about-row">
+      <img class="about-pic" src="/img/nikolai-alexander.jpg" width="114" height="170" alt="Nikolai Alexander">
+      <div class="about-text">
+        <p class="about"><strong>About.</strong> Nikolai Alexander. I studied business and econometrics, worked in biotech as product lead and later associate commercial director, and have done quantitative research on financial markets for more than ten years. Today I advise on data analytics and teach statistical methods up to PhD level, and I&nbsp;build research tools for market analysis.</p>
+        <div class="about-links">
+          <p><a href="../">Home</a> &middot; <a href="../use-cases.html">Use cases</a> &middot; <a href="../manual.html">Manual</a> &middot; <a href="../methods.html">Methods</a> &middot; <a href="../changelog.html">What&#39;s new</a> &middot; <a href="mailto:research@nikolai-alexander.com">Report a problem</a></p>
+          <p><a href="/OptionsCone/legal.html" rel="nofollow">Legal notice</a> &middot; <a href="https://billing.stripe.com/p/login/eVqbJ14of3vwabb4NSbII00" rel="nofollow">Cancel subscription here</a></p>
+          <p>Not financial advice.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

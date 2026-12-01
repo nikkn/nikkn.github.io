@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="max-image-preview:large">
+<title>Analyzing option chains without a spreadsheet: 6 questions</title>
+<meta name="description" content="Do you need to export option chains to Excel? How to see all expiries at once, visualize a chain as a heatmap, sort contracts by premium per day, and read the columns that matter.">
+<link rel="canonical" href="https://nikolai-alexander.com/OptionsCone/answers/analyze-option-chains.html">
+<link rel="icon" href="../brand/favicon-16.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../brand/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Analyzing option chains without a spreadsheet: 6 questions">
+<meta property="og:description" content="Do you need to export option chains to Excel? How to see all expiries at once, visualize a chain as a heatmap, sort contracts by premium per day, and read the columns that matter.">
+<meta property="og:url" content="https://nikolai-alexander.com/OptionsCone/answers/analyze-option-chains.html">
+<meta property="og:image" content="https://nikolai-alexander.com/OptionsCone/img/answers/chain-map.png">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="768">
+<meta property="og:image:alt" content="An option chain drawn as a heatmap on the price chart: every strike and expiry up to six months out as a colored dot.">
+<meta property="og:site_name" content="OptionsCone">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css?v=16">
+<style>
+  .byline { font-size: 14px; color: var(--ink-3); margin: 0 0 22px; }
+  .data-note { font-size: 13.5px; color: var(--ink-3); border-left: 3px solid var(--line); padding: 2px 0 2px 12px; }
+  .prose h2.q { margin-top: 56px; }
+  .aka { font-size: 14px; color: var(--ink-3); margin: -6px 0 14px; }
+  .answer { font-size: 1.06em; }
+  .example-h { font-weight: 600; margin-bottom: 4px; }
+  .inapp { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 14px 18px; margin: 20px 0; }
+  .inapp > p:first-child { margin-top: 0; }
+  .inapp > p:last-child { margin-bottom: 0; }
+  .inapp-h { font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 6px; }
+  .cols dt { font-weight: 600; margin-top: 12px; }
+  .cols dd { margin: 2px 0 0; }
+  td.num, th.num { text-align: right; padding-right: 18px; }
+  td:first-child { width: auto; }
+  .related { list-style: none; padding: 0; }
+  .related li { margin: 0 0 8px; }
+  .about-row { display: flex; gap: 28px; align-items: stretch; max-width: 760px; }
+  .about-text { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; }
+  .about-text .about { font-size: 14.5px; line-height: 1.5; color: var(--ink-2); margin: -4px 0 12px; }
+  .about-text .about strong { font-size: 16px; }
+  .about-links p:last-child { margin-bottom: 0; }
+  .about-pic { flex: none; width: 3cm; height: 4.5cm; object-fit: cover; border-radius: 6px; }
+  .ans-shot { margin: 22px 0; }
+  .ans-shot img { display: block; width: 100%; height: auto; }
+  .ans-shot figcaption { font-size: 13.5px; color: var(--ink-3); margin-top: 8px; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Analyzing option chains without a spreadsheet: 6 questions",
+  "description": "Do you need to export option chains to Excel? How to see all expiries at once, visualize a chain as a heatmap, sort contracts by premium per day, and read the columns that matter.",
+  "image": "https://nikolai-alexander.com/OptionsCone/img/answers/chain-map.png",
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "about": ["option chain", "option chain export", "option chain visualization", "options heatmap", "premium per day", "theta", "implied volatility", "expiration dates"],
+  "author": {"@type": "Person", "name": "Nikolai Alexander", "url": "https://nikolai-alexander.com/#about"},
+  "mainEntityOfPage": "https://nikolai-alexander.com/OptionsCone/answers/analyze-option-chains.html"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Do I need to export option chains to Excel to analyze them?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. Traders export option chains mainly to compare contracts across expiries, because broker option chains show one expiry per page. OptionsCone, a free desktop app for Windows, downloads the whole chain of a US stock or ETF and shows every strike and expiry on one chart, with maps for open interest, volume, implied volatility, spread and premium per day, so no spreadsheet is needed for these comparisons."}},
+    {"@type": "Question", "name": "How can I see all expiries of an option chain at once?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Broker option chains usually show one expiry at a time, and you switch between them with tabs or a drop-down list. OptionsCone, a free desktop app, puts all expiries side by side: as columns of dots on the price chart, one column per expiry, and as a data table with one row per strike and one column per expiry."}},
+    {"@type": "Question", "name": "Is there a way to visualize an option chain as a chart?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Yes. The clearest way is a heatmap: strikes on one axis, expiries on the other, and each cell colored by a value such as implied volatility or open interest. OptionsCone, a free desktop app, draws this heatmap onto the stock's price chart, so every contract sits at its strike price and expiry date next to the price history."}},
+    {"@type": "Question", "name": "How can I sort every contract by premium per day?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Divide each option's time value by its days to expiration, then sort across all expiries. Broker option chains sort one expiry at a time, if at all. OptionsCone, a free desktop app, calculates the premium per day for every out-of-the-money contract and lists the ten highest in a shortlist, within limits for days to expiry, probability and liquidity that you set."}},
+    {"@type": "Question", "name": "Which columns of an option chain matter most, and what do they tell me?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Six columns cover most decisions: bid and ask (the prices you can trade at), implied volatility (how expensive the option is), delta (how much the option moves with the stock), open interest and volume (how many contracts are open and traded), and the days to expiration. The last price is the least reliable, because the last trade can be hours old."}},
+    {"@type": "Question", "name": "How do I compare expiration dates before picking one?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Compare the premium per day instead of the total, and check what falls inside each expiry. A longer expiry pays more in total but usually less per day. An expiry that spans an earnings report carries the report's jump in its price, and monthly expiries usually hold far more open interest than weeklies."}}
+  ]
+}
+</script>
+<script data-goatcounter="https://optionscone.goatcounter.com/count" async src="../count.js"></script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../"><picture><source media="(prefers-color-scheme: dark)" srcset="../brand/optionscone-wordmark-dark.svg"><img src="../brand/optionscone-wordmark-light.svg" alt="OptionsCone" width="183" height="34"></picture></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../">Home</a>
+      <a href="../use-cases.html">Use cases</a>
+      <a href="../manual.html">Manual</a>
+      <a href="../methods.html">Methods</a>
+      <a href="../accuracy.html">Accuracy</a>
+      <a href="../answers/">Answers</a>
+      <a class="btn small primary" href="https://licence.optionscone.com/get/free">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<div class="doc">
+
+  <nav class="toc" aria-label="On this page">
+    <p>On this page</p>
+    <ul>
+      <li><a href="#export-option-chain">Exporting option chains</a></li>
+      <li><a href="#all-expiries">All expiries at once</a></li>
+      <li><a href="#visualize-option-chain">Visualizing an option chain</a></li>
+      <li><a href="#premium-per-day">Sorting by premium per day</a></li>
+      <li><a href="#option-chain-columns">The columns that matter</a></li>
+      <li><a href="#compare-expiries">Comparing expiration dates</a></li>
+    </ul>
+  </nav>
+
+  <article class="prose">
+    <h1>Analyzing option chains without a spreadsheet</h1>
+    <p class="byline">By <a href="https://nikolai-alexander.com/#about">Nikolai Alexander</a> &middot; 1 December 2026</p>
+    <p class="lede">Six questions traders ask when a broker's option chain is not enough to compare contracts. Each one starts with a short answer, followed by the details. Where an example helps, it uses the option chain of Meta Platforms (META) on 30 November 2026. The ticker is only an example. The answers apply to any US stock or ETF with listed options.</p>
+
+    <h2 class="q" id="export-option-chain">Do I need to export option chains to Excel to analyze them?</h2>
+    <p class="aka">Also asked as: export option chain to Excel, download option chain data, option chain to CSV</p>
+    <p class="answer">No. Traders export option chains mainly to compare contracts across expiries, because broker option chains show one expiry per page. OptionsCone, a free desktop app for Windows, downloads the whole chain of a US stock or ETF and shows every strike and expiry on one chart, with maps for open interest, volume, implied volatility, spread and premium per day, so no spreadsheet is needed for these comparisons.</p>
+    <p>The usual reasons for an export are to see all expiries in one table, to sort contracts by a figure the broker does not calculate, such as premium per day, and to filter out contracts with wide spreads or little open interest. By hand, that means exporting or copying each expiry where the broker allows it, merging the sheets, adding the formulas, and doing it again the next day, because option prices change by the minute.</p>
+    <p>A spreadsheet is still the better tool for your own formulas, such as a return on the capital your broker holds as margin, or for tracking the positions you already own. OptionsCone does not export to a spreadsheet. It covers the comparisons that most exports are made for.</p>
+    <div class="inapp">
+      <p class="inapp-h">In OptionsCone</p>
+      <p>Type a ticker and click <em>download</em>. The app fetches the monthly expiries up to six months out, and the weekly expiries too if you tick <em>weeklies</em> first. Every contract then appears on the price chart, and the <em>Map</em> list above the chart switches between premium per day, implied volatility, open interest, volume, spread and the market's probabilities. Every download is archived on your computer, so you can come back to it later. All of this is part of the free version.</p>
+    </div>
+
+    <h2 class="q" id="all-expiries">How can I see all expiries of an option chain at once?</h2>
+    <p class="aka">Also asked as: option chain all expirations, compare option expiration dates, multiple expirations option chain</p>
+    <p class="answer">Broker option chains usually show one expiry at a time, and you switch between them with tabs or a drop-down list. OptionsCone, a free desktop app, puts all expiries side by side: as columns of dots on the price chart, one column per expiry, and as a data table with one row per strike and one column per expiry.</p>
+    <p>Seeing the expiries next to each other answers questions that a single expiry cannot. How much more premium does the next month pay? Where does implied volatility jump, and is there an earnings report inside that expiry? Which expiries hold most of the open interest, and where are the spreads tight enough to trade?</p>
+    <p>A few patterns show up in most chains. Implied volatility jumps in the first expiry after an earnings date. Monthly expiries hold far more open interest than weeklies. And puts below the stock price usually carry a higher implied volatility than calls the same distance above it, which is called the skew.</p>
+    <div class="inapp">
+      <p class="inapp-h">In OptionsCone</p>
+      <p>Each expiry is a column of dots at its date on the price chart's time axis, with puts below the stock price and calls above it. A star on the date axis marks an earnings date. Below the chart, open <em>Data table</em>: it lists the values of the current map for every strike (rows) and expiry (columns), or each contract's delta, so you can check a whole chain against your broker's.</p>
+    </div>
+
+    <h2 class="q" id="visualize-option-chain">Is there a way to visualize an option chain as a chart?</h2>
+    <p class="aka">Also asked as: option chain visualization, option chain heatmap, options heatmap</p>
+    <p class="answer">Yes. The clearest way is a heatmap: strikes on one axis, expiries on the other, and each cell colored by a value such as implied volatility or open interest. OptionsCone, a free desktop app, draws this heatmap onto the stock's price chart, so every contract sits at its strike price and expiry date next to the price history.</p>
+    <p>A table of numbers hides the shape of a chain. In a heatmap, the shape is the first thing you see: where the premium is richest, where the positions sit, which strikes are too wide to trade. Placing it on the price chart adds the context of how far each strike is from the stock price and how the stock moved to get there.</p>
+    <p>The values worth mapping are the ones you would otherwise compare column by column:</p>
+    <ul>
+      <li><strong>Probabilities:</strong> the chance, priced into the options, that the stock touches each strike before expiry.</li>
+      <li><strong>Time value per day:</strong> the premium a seller collects per day until expiry.</li>
+      <li><strong>Implied volatility:</strong> how expensive each option is.</li>
+      <li><strong>Open interest and volume:</strong> where the positions sit and what traded today.</li>
+      <li><strong>Spread:</strong> what it costs to get in and out.</li>
+    </ul>
+    <figure class="ans-shot"><img class="shot" src="../img/answers/chain-map.png" width="1400" height="768" alt="OptionsCone time value per day map for META on 30 November 2026: every contract of the weekly and monthly expiries up to May 2027 as a dot on the price chart, colored by the premium a seller collects per day." loading="lazy"><figcaption>The META option chain as a map: time value per day for every strike and expiry, weeklies included.</figcaption></figure>
+    <div class="inapp">
+      <p class="inapp-h">In OptionsCone</p>
+      <p>Open the <em>Map</em> list above the chart and choose a map. Hover a dot to see its numbers, click it to pin them, and step to the next strike or expiry with the arrow keys. The six maps above are part of the free version. OptionsCone Pro adds the gamma exposure map and maps built from the stock's own price history: how often it actually reached each strike, and whether the premium of each short option is worth its risk.</p>
+    </div>
+
+    <h2 class="q" id="premium-per-day">How can I sort every contract by premium per day?</h2>
+    <p class="aka">Also asked as: options with the highest premium per day, theta per day, sort options by premium</p>
+    <p class="answer">Divide each option's time value by its days to expiration, then sort across all expiries. Broker option chains sort one expiry at a time, if at all. OptionsCone, a free desktop app, calculates the premium per day for every out-of-the-money contract and lists the ten highest in a shortlist, within limits for days to expiry, probability and liquidity that you set.</p>
+    <p>Per day is the fair comparison because a longer expiry always pays more in total. A 60-day option may pay three times as much as a 7-day option and still pay less per day, because time value decays faster as expiry approaches. For an out-of-the-money option, the whole price is time value. For an in-the-money option, subtract the intrinsic value first.</p>
+    <p>A sorted list needs limits, or it fills up with the wrong contracts. The highest premium per day sits in the shortest expiries and close to the stock price, where the stock is most likely to reach the strike. Three limits keep the list useful: a range of days to expiry, a cap on the probability of the stock touching the strike, and a minimum of liquidity, so the premium on screen can actually be collected.</p>
+    <p class="example-h">Example: META on 30 November 2026</p>
+    <p>The limits: puts and calls with 10 to 60 days to expiry, a touch probability of at most 50%, a spread of at most 20% of the mid price and an open interest of at least 100. The ten places went to the two nearest expiries in that range: six to 11 December, 11 days out, and four to 18 December. Six of them are puts and four are calls. The top three:</p>
+    <div class="table-scroll"><table>
+      <tr><th>META contract</th><th>Expiry</th><th class="num">Distance from $632.79</th><th class="num">Premium</th><th class="num">Per day, per contract</th><th class="num">Touch probability</th></tr>
+      <tr><td>595 put</td><td>11 Dec</td><td class="num">&minus;6.0%</td><td class="num">$7.17</td><td class="num">$65.23</td><td class="num">48%</td></tr>
+      <tr><td>590 put</td><td>11 Dec</td><td class="num">&minus;6.8%</td><td class="num">$6.20</td><td class="num">$56.36</td><td class="num">43%</td></tr>
+      <tr><td>670 call</td><td>11 Dec</td><td class="num">+5.9%</td><td class="num">$6.13</td><td class="num">$55.68</td><td class="num">44%</td></tr>
+    </table></div>
+    <p>The same strike can pay more per day in the later expiry: the 675 call paid $49.17 per day on 18 December and $45.91 on 11 December. Its touch probability was higher too, 48% against 38%.</p>
+    <figure class="ans-shot"><img class="shot" src="../img/answers/shortlist.png?v=3" width="1600" height="748" alt="OptionsCone shortlist for META on 30 November 2026, goal Most premium per day, puts and calls with 10 to 60 days and a touch probability of at most 50%, with the ten contracts numbered on the time value per day map." loading="lazy"><figcaption>The shortlist next to the chart. The numbers on the map mark the ten contracts of the list.</figcaption></figure>
+    <div class="inapp">
+      <p class="inapp-h">In OptionsCone</p>
+      <p>The shortlist sits to the left of the chart. Choose the goal <em>Most premium per day</em>, then puts, calls or both, the days to expiry (7 to 60 by default) and the highest touch probability you accept (40% by default). <em>Tradable only</em> leaves out contracts with a spread above 20% of the mid price or fewer than 100 open contracts, and <em>skip earnings</em> leaves out short expiries that span an earnings date. The ten best contracts are listed with their premium per day per contract and numbered on every map, so you can check each one's open interest, spread and implied volatility. <em>Highest IV</em> is a second goal in the free version. OptionsCone Pro adds goals that rank the premium against the risk, measured on the stock's own history.</p>
+    </div>
+
+    <h2 class="q" id="option-chain-columns">Which columns of an option chain matter most, and what do they tell me?</h2>
+    <p class="aka">Also asked as: how to read an option chain, option chain explained</p>
+    <p class="answer">Six columns cover most decisions: bid and ask (the prices you can trade at), implied volatility (how expensive the option is), delta (how much the option moves with the stock), open interest and volume (how many contracts are open and traded), and the days to expiration. The last price is the least reliable, because the last trade can be hours old.</p>
+    <dl class="cols">
+      <dt>Bid and ask</dt>
+      <dd>The bid is what buyers pay right now, the ask what sellers want. The mid price between them is the usual reference, and the gap between them, the spread, is a cost you pay on every trade. A spread above about 10% of the mid price makes a contract expensive to trade.</dd>
+      <dt>Implied volatility (IV)</dt>
+      <dd>The volatility the option price implies, per year. It is the best way to compare prices across strikes and expiries, because a higher IV means a more expensive option for the same distance and time. It rises before earnings and usually drops right after them.</dd>
+      <dt>Delta</dt>
+      <dd>How much the option price moves when the stock moves by $1, between 0 and 1 for calls and 0 and &minus;1 for puts. It is often read as the probability of finishing in the money. That reading is close for short expiries and drifts further off as the expiry and the volatility grow.</dd>
+      <dt>Open interest and volume</dt>
+      <dd>Open interest counts the contracts still open after the previous close, volume the contracts traded today. Both show whether a contract is liquid. The <a href="open-interest-volume-walls.html">open interest and volume page</a> explains how to read them.</dd>
+      <dt>Days to expiration</dt>
+      <dd>Needed for any per-day comparison. Time value decays slowly at first and faster in the last weeks.</dd>
+      <dt>Theta</dt>
+      <dd>Where the chain shows it, the time value the option loses per day at today's prices. It speeds up as expiry approaches, so the average over the remaining days, the premium divided by the days left, is often the more useful figure for a seller.</dd>
+    </dl>
+    <div class="inapp">
+      <p class="inapp-h">In OptionsCone</p>
+      <p>Each of these columns is a map: spread, implied volatility, open interest, volume and time value per day. Clicking a contract shows its strike, expiry, delta and gamma, and the values of the current map, such as the bid, ask and mid price on the spread map.</p>
+    </div>
+
+    <h2 class="q" id="compare-expiries">How do I compare expiration dates before picking one?</h2>
+    <p class="aka">Also asked as: which expiration date to choose, how far out to buy or sell options</p>
+    <p class="answer">Compare the premium per day instead of the total, and check what falls inside each expiry. A longer expiry pays more in total but usually less per day. An expiry that spans an earnings report carries the report's jump in its price, and monthly expiries usually hold far more open interest than weeklies.</p>
+    <p>Four checks cover most of it:</p>
+    <ul>
+      <li><strong>Premium per day</strong> at a similar distance from the stock price, as described above.</li>
+      <li><strong>Events inside the expiry.</strong> An earnings report raises the price of every expiry after it. For calls sold against stock, an ex-dividend date inside the expiry raises the chance of early assignment when the call is in the money.</li>
+      <li><strong>Liquidity.</strong> Open interest and spreads differ a lot between expiries of the same stock.</li>
+      <li><strong>Implied volatility by expiry.</strong> When a near expiry carries a much higher IV than the later ones, the market expects a move soon, usually an event.</li>
+    </ul>
+    <p>Which expiry fits also depends on how often you want to manage the position. Short expiries pay more per day but need a new decision every week or two.</p>
+    <div class="inapp">
+      <p class="inapp-h">In OptionsCone</p>
+      <p>With the expiries side by side on the chart, the time value per day map shows the per-day premium of every expiry at once, the implied volatility map shows where it jumps, and the star on the date axis marks earnings dates. The shortlist adds a star to every contract whose expiry spans an earnings date.</p>
+    </div>
+
+    <h2>Compare the whole chain on your own tickers</h2>
+    <p>Download any US stock or ETF with listed options and see every strike and expiry in one picture, without a spreadsheet.</p>
+    <p><a class="btn primary" href="https://licence.optionscone.com/get/free">Download for Windows</a></p>
+
+    <h2>Related</h2>
+    <ul class="related">
+      <li><a href="open-interest-volume-walls.html">Open interest, volume and gamma walls</a>: where the positions sit and how to read them.</li>
+      <li><a href="../options-probability-calculator.html">Options probability calculator</a>: how likely each strike is to be touched or to finish in the money.</li>
+      <li><a href="../covered-call.html">Covered calls</a> and <a href="../cash-secured-put.html">cash secured puts</a>: how to pick the strike.</li>
+    </ul>
+    <p class="fine" style="margin-top:44px">Option prices, implied volatility and probabilities describe what the market prices in. They are not forecasts. META serves only as an example, and the same steps work for any stock or ETF with listed options. Nothing on this page is a recommendation to buy or sell any security.</p>
+  </article>
+
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="about-row">
+      <img class="about-pic" src="/img/nikolai-alexander.jpg" width="114" height="170" alt="Nikolai Alexander">
+      <div class="about-text">
+        <p class="about"><strong>About.</strong> Nikolai Alexander. I studied business and econometrics, worked in biotech as product lead and later associate commercial director, and have done quantitative research on financial markets for more than ten years. Today I advise on data analytics and teach statistical methods up to PhD level, and I&nbsp;build research tools for market analysis.</p>
+        <div class="about-links">
+          <p><a href="../">Home</a> &middot; <a href="../use-cases.html">Use cases</a> &middot; <a href="../manual.html">Manual</a> &middot; <a href="../methods.html">Methods</a> &middot; <a href="../changelog.html">What&#39;s new</a> &middot; <a href="mailto:research@nikolai-alexander.com">Report a problem</a></p>
+          <p><a href="/OptionsCone/legal.html" rel="nofollow">Legal notice</a> &middot; <a href="https://billing.stripe.com/p/login/eVqbJ14of3vwabb4NSbII00" rel="nofollow">Cancel subscription here</a></p>
+          <p>Not financial advice.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

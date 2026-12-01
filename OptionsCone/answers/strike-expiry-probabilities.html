@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="max-image-preview:large">
+<title>Picking a strike and expiry: 7 probability questions</title>
+<meta name="description" content="How to see the chance of every strike being touched, touch vs expiry probability, whether delta is the probability of expiring in the money, weekly vs monthly premium, and how accurate option probabilities are.">
+<link rel="canonical" href="https://nikolai-alexander.com/OptionsCone/answers/strike-expiry-probabilities.html">
+<link rel="icon" href="../brand/favicon-16.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../brand/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Picking a strike and expiry: 7 probability questions">
+<meta property="og:description" content="How to see the chance of every strike being touched, touch vs expiry probability, whether delta is the probability of expiring in the money, weekly vs monthly premium, and how accurate option probabilities are.">
+<meta property="og:url" content="https://nikolai-alexander.com/OptionsCone/answers/strike-expiry-probabilities.html">
+<meta property="og:image" content="https://nikolai-alexander.com/OptionsCone/img/answers/probability-map.png">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="768">
+<meta property="og:image:alt" content="The market's probability of the stock touching every strike before expiry, as a heatmap on the price chart, with dashed lines at a chosen probability through all expiries.">
+<meta property="og:site_name" content="OptionsCone">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css?v=16">
+<style>
+  .byline { font-size: 14px; color: var(--ink-3); margin: 0 0 22px; }
+  .data-note { font-size: 13.5px; color: var(--ink-3); border-left: 3px solid var(--line); padding: 2px 0 2px 12px; }
+  .prose h2.q { margin-top: 56px; }
+  .aka { font-size: 14px; color: var(--ink-3); margin: -6px 0 14px; }
+  .answer { font-size: 1.06em; }
+  .example-h { font-weight: 600; margin-bottom: 4px; }
+  .inapp { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 14px 18px; margin: 20px 0; }
+  .inapp > p:first-child { margin-top: 0; }
+  .inapp > p:last-child { margin-bottom: 0; }
+  .inapp-h { font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 6px; }
+  td.num, th.num { text-align: right; padding-right: 18px; }
+  td:first-child { width: auto; }
+  .related { list-style: none; padding: 0; }
+  .related li { margin: 0 0 8px; }
+  .about-row { display: flex; gap: 28px; align-items: stretch; max-width: 760px; }
+  .about-text { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; }
+  .about-text .about { font-size: 14.5px; line-height: 1.5; color: var(--ink-2); margin: -4px 0 12px; }
+  .about-text .about strong { font-size: 16px; }
+  .about-links p:last-child { margin-bottom: 0; }
+  .about-pic { flex: none; width: 3cm; height: 4.5cm; object-fit: cover; border-radius: 6px; }
+  .ans-shot { margin: 22px 0; }
+  .ans-shot img { display: block; width: 100%; height: auto; }
+  .ans-shot figcaption { font-size: 13.5px; color: var(--ink-3); margin-top: 8px; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Picking a strike and expiry: 7 probability questions",
+  "description": "How to see the chance of every strike being touched, touch vs expiry probability, whether delta is the probability of expiring in the money, weekly vs monthly premium, and how accurate option probabilities are.",
+  "image": "https://nikolai-alexander.com/OptionsCone/img/answers/probability-map.png",
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "about": ["probability of touch", "probability of expiring in the money", "delta", "strike selection", "weekly options", "theta", "expected move"],
+  "author": {"@type": "Person", "name": "Nikolai Alexander", "url": "https://nikolai-alexander.com/#about"},
+  "mainEntityOfPage": "https://nikolai-alexander.com/OptionsCone/answers/strike-expiry-probabilities.html"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "How can I see the chance of every strike being touched before expiration?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Broker platforms show probabilities per contract, if at all, one expiry at a time. OptionsCone, a free desktop app for Windows, colors every strike and expiry by the market's probability of the stock touching that strike before expiry, and draws dashed lines through all expiries at a probability you choose, so the strikes with the same chance can be compared across expiries at a glance."}},
+    {"@type": "Question", "name": "What is the difference between the probability of touching a strike and of expiring beyond it?",
+     "acceptedAnswer": {"@type": "Answer", "text": "The probability of touch counts every path on which the stock reaches the strike at any time before expiry. The probability of expiring beyond the strike counts only the paths on which the stock is still beyond it at expiry. Touch is always the higher of the two, roughly twice as high, because a stock that reaches a strike is about as likely to fall back as to stay beyond it."}},
+    {"@type": "Question", "name": "Is delta the probability of expiring in the money?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Only roughly. Delta is how much the option price moves with the stock. For short expiries and low volatility it is close to the probability of expiring in the money. For longer expiries and higher volatility the two drift apart: delta overstates the probability for calls and understates it for puts."}},
+    {"@type": "Question", "name": "How can I find the strike that pays the most for the risk I accept?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Fix the risk first, then compare the premium. Choose the highest probability of the stock touching the strike that you accept, find that strike in each expiry, and compare their premium per day. OptionsCone, a free desktop app, marks these strikes with a dashed line through all expiries over a map of the premium per day, and its shortlist ranks the contracts within your probability limit by premium per day."}},
+    {"@type": "Question", "name": "Do weekly or monthly options pay more per day?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Weekly options pay more per day. Time value grows with the square root of the time left, so a 7-day at-the-money option pays about twice as much per day as a 28-day one at the same implied volatility. The extra premium per day comes with more frequent decisions, more trading costs, and less time to react when the stock moves against you."}},
+    {"@type": "Question", "name": "How accurate are the probabilities from option prices?",
+     "acceptedAnswer": {"@type": "Answer", "text": "They are the market's prices, which makes them a good starting point and an imperfect forecast. Option prices contain a premium for the risk sellers take on, so on stock indexes they have on average overstated how often far strikes below the stock price were reached. Like broker platforms, most tools also calculate them from each contract's own implied volatility, a simplification that matters most far from the stock price."}},
+    {"@type": "Question", "name": "How big a move does the market expect by expiration?",
+     "acceptedAnswer": {"@type": "Answer", "text": "The usual measure is one standard deviation: the stock price times the at-the-money implied volatility times the square root of the days to expiry divided by 365. The stock is expected to finish inside this range about two times out of three. The at-the-money straddle costs about 0.8 times this move, so the straddle price divided by 0.8 is a quick estimate."}}
+  ]
+}
+</script>
+<script data-goatcounter="https://optionscone.goatcounter.com/count" async src="../count.js"></script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../"><picture><source media="(prefers-color-scheme: dark)" srcset="../brand/optionscone-wordmark-dark.svg"><img src="../brand/optionscone-wordmark-light.svg" alt="OptionsCone" width="183" height="34"></picture></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../">Home</a>
+      <a href="../use-cases.html">Use cases</a>
+      <a href="../manual.html">Manual</a>
+      <a href="../methods.html">Methods</a>
+      <a href="../accuracy.html">Accuracy</a>
+      <a href="../answers/">Answers</a>
+      <a class="btn small primary" href="https://licence.optionscone.com/get/free">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<div class="doc">
+
+  <nav class="toc" aria-label="On this page">
+    <p>On this page</p>
+    <ul>
+      <li><a href="#probability-every-strike">Probability for every strike</a></li>
+      <li><a href="#touch-vs-expiry">Touch vs expiry probability</a></li>
+      <li><a href="#delta-probability">Is delta a probability?</a></li>
+      <li><a href="#premium-for-risk">Most premium for your risk</a></li>
+      <li><a href="#weekly-vs-monthly">Weekly vs monthly</a></li>
+      <li><a href="#accuracy">How accurate are the probabilities?</a></li>
+      <li><a href="#expected-move">The expected move</a></li>
+    </ul>
+  </nav>
+
+  <article class="prose">
+    <h1>Picking a strike and an expiry</h1>
+    <p class="byline">By <a href="https://nikolai-alexander.com/#about">Nikolai Alexander</a> &middot; 1 December 2026</p>
+    <p class="lede">Seven questions traders ask when they choose a strike and an expiry, most of them about probabilities. Each one starts with a short answer, followed by the details. Where an example helps, it uses the option chain of Apple (AAPL) on 30 November 2026. The ticker is only an example. The answers apply to any US stock or ETF with listed options.</p>
+
+    <h2 class="q" id="probability-every-strike">How can I see the chance of every strike being touched before expiration?</h2>
+    <p class="aka">Also asked as: probability of touch for all strikes, options probability chart, probability of a stock reaching a price</p>
+    <p class="answer">Broker platforms show probabilities per contract, if at all, one expiry at a time. OptionsCone, a free desktop app for Windows, colors every strike and expiry by the market's probability of the stock touching that strike before expiry, and draws dashed lines through all expiries at a probability you choose, so the strikes with the same chance can be compared across expiries at a glance.</p>
+    <p>Some broker platforms add probability columns to the option chain, for example the probability of touching and of expiring in the money in thinkorswim. They are calculated from option prices, so they show what the market prices in. Seen one expiry at a time, they answer how likely one strike is to be reached. Seen across all expiries, they also show how the chance grows with time: the dashed lines at, say, 30% fan out from the stock price into a cone, which gives OptionsCone its name.</p>
+    <p>How these probabilities are calculated, and how to read a touch probability against an expiry probability, is explained on the <a href="../options-probability-calculator.html">options probability calculator</a> page.</p>
+    <figure class="ans-shot"><img class="shot" src="../img/answers/probability-map.png" width="1400" height="768" alt="OptionsCone touch probability map for AAPL on 30 November 2026, with dashed lines through the strikes with a 30% touch probability in every monthly expiry up to April 2027." loading="lazy"><figcaption>The touch probability map for AAPL. The dashed lines run through the strikes with a 30% touch probability in every expiry.</figcaption></figure>
+    <div class="inapp">
+      <p class="inapp-h">In OptionsCone</p>
+      <p><em>Probabilities</em> is the first map in the <em>Map</em> list. Every contract is colored by the market's probability of the stock touching its strike before expiry. Under <em>Track probability</em>, set a probability for the downside and the upside (30% by default), and the dashed lines mark where the market prices that chance, expiry by expiry. Switch the contour from <em>touch</em> to <em>expire</em> to track the probability of finishing beyond the strike instead. Hover a dot to see both probabilities of that contract. All of this is part of the free version.</p>
+    </div>
+
+    <h2 class="q" id="touch-vs-expiry">What is the difference between the probability of touching a strike and of expiring beyond it?</h2>
+    <p class="aka">Also asked as: probability of touch vs probability of ITM, probability of touching explained</p>
+    <p class="answer">The probability of touch counts every path on which the stock reaches the strike at any time before expiry. The probability of expiring beyond the strike counts only the paths on which the stock is still beyond it at expiry. Touch is always the higher of the two, roughly twice as high, because a stock that reaches a strike is about as likely to fall back as to stay beyond it.</p>
+    <p>For an option seller the difference matters. A short put is at risk from the moment the stock touches its strike, even if the stock recovers by expiry. Many sellers close or roll at that point, so the touch probability is the better measure of how often a trade will need attention. The expiry probability is the better measure of how often it will end in assignment if you hold it.</p>
+    <p>The factor of two is a rule of thumb that holds well on average. It breaks down when a stock moves in jumps, most of all on earnings reports, and in strong trends, where a touched strike is more likely to stay crossed.</p>
+    <div class="inapp">
+      <p class="inapp-h">In OptionsCone</p>
+      <p>Hover or click any contract on the <em>Probabilities</em> map to see its touch and expiry probability side by side. The contour switch between <em>touch</em> and <em>expire</em> moves the dashed lines between both measures, which shows how much closer to the stock price the touch line sits.</p>
+    </div>
+
+    <h2 class="q" id="delta-probability">Is delta the probability of expiring in the money?</h2>
+    <p class="aka">Also asked as: delta as probability, delta vs probability ITM, does delta equal probability</p>
+    <p class="answer">Only roughly. Delta is how much the option price moves with the stock. For short expiries and low volatility it is close to the probability of expiring in the money. For longer expiries and higher volatility the two drift apart: delta overstates the probability for calls and understates it for puts.</p>
+    <p>In the textbook formula, the gap grows with the volatility times the square root of the time left. Two examples, without interest and dividends:</p>
+    <div class="table-scroll"><table>
+      <tr><th>Option</th><th class="num">Delta</th><th class="num">Probability of expiring in the money</th></tr>
+      <tr><td>Put, 30 days, IV 30%</td><td class="num">&minus;0.30</td><td class="num">33%</td></tr>
+      <tr><td>Put, 6 months, IV 50%</td><td class="num">&minus;0.30</td><td class="num">43%</td></tr>
+      <tr><td>Call, 30 days, IV 30%</td><td class="num">0.30</td><td class="num">27%</td></tr>
+      <tr><td>Call, 6 months, IV 50%</td><td class="num">0.30</td><td class="num">19%</td></tr>
+    </table></div>
+    <p>For a 30-day option on a calm stock, delta is a fair shortcut. For a six-month put on a volatile stock, a &minus;0.30 delta stands for a 43% chance of expiring in the money, and the chance of the stock touching the strike before expiry is higher still.</p>
+    <div class="inapp">
+      <p class="inapp-h">In OptionsCone</p>
+      <p>Clicking a contract shows its delta, and on the <em>Probabilities</em> map its touch and expiry probability as well, so you can compare them directly. The <em>Data table</em> below the chart switches between the values of the current map and the delta of every contract.</p>
+    </div>
+
+    <h2 class="q" id="premium-for-risk">How can I find the strike that pays the most for the risk I accept?</h2>
+    <p class="aka">Also asked as: best strike for selling puts, which strike to sell, how to choose a strike price</p>
+    <p class="answer">Fix the risk first, then compare the premium. Choose the highest probability of the stock touching the strike that you accept, find that strike in each expiry, and compare their premium per day. OptionsCone, a free desktop app, marks these strikes with a dashed line through all expiries over a map of the premium per day, and its shortlist ranks the contracts within your probability limit by premium per day.</p>
+    <p>Comparing premium without a fixed risk leads to the strikes closest to the stock price, which always pay the most. With the risk fixed, the comparison becomes fair: every candidate has the same chance of being touched, and the question left is which one pays the most per day for it. The answer often changes with the expiry and with the events inside it.</p>
+    <p>For covered calls and cash secured puts, the guides on <a href="../covered-call.html">covered calls</a> and <a href="../cash-secured-put.html">cash secured puts</a> walk through this choice step by step.</p>
+    <p class="example-h">Example: AAPL on 30 November 2026</p>
+    <p>With AAPL at $355.70, a touch probability of about 30% put the put strike at 332.50 in the December expiry, 18 days out and 6.5% below the stock price, for $8.30 of premium per day per contract. In the January expiry, 46 days out, the same probability sat at the 320 strike, 10.0% below the stock price, for $4.80 per day. In February, 81 days out, it sat at 305, 14.3% below the stock price, for $4.10 per day. The further out the expiry, the further below the stock price the same probability sits, and the less premium each day brings.</p>
+    <div class="inapp">
+      <p class="inapp-h">In OptionsCone</p>
+      <p>Choose <em>Time value per day</em> from the <em>Map</em> list and set <em>Track probability</em> to the touch probability you accept. The dashed lines then run through the strikes with that chance in every expiry, over the colors of the premium per day. The shortlist does the same as a list: set its touch limit and the goal <em>Most premium per day</em>. Both are part of the free version. OptionsCone Pro adds goals that rank the premium against the risk, measured on the stock's own history.</p>
+    </div>
+
+    <h2 class="q" id="weekly-vs-monthly">Do weekly or monthly options pay more per day?</h2>
+    <p class="aka">Also asked as: weekly vs monthly options, selling weekly options, theta decay by days to expiration</p>
+    <p class="answer">Weekly options pay more per day. Time value grows with the square root of the time left, so a 7-day at-the-money option pays about twice as much per day as a 28-day one at the same implied volatility. The extra premium per day comes with more frequent decisions, more trading costs, and less time to react when the stock moves against you.</p>
+    <p>The square-root rule explains why time decay speeds up near expiry. An option with four times the time left costs only about twice as much, so its premium is spread over four times as many days. The rule holds most closely for options near the stock price. Far from the stock price, the premium of a short expiry falls toward zero, and the per-day comparison has to be made at the same probability, as described above.</p>
+    <p>Three things often tip the balance back toward longer expiries. Every trade costs the spread, and weeklies need four times as many trades. A short expiry leaves no time for the stock to recover from a drop before expiry. And weeklies often have wider spreads and less open interest than the monthly expiries.</p>
+    <div class="inapp">
+      <p class="inapp-h">In OptionsCone</p>
+      <p>Tick <em>weeklies</em> before the download to add the weekly expiries, then choose <em>Time value per day</em> from the <em>Map</em> list. The colors show the premium per day of every expiry side by side, and the spread and open interest maps show what it costs to trade each one.</p>
+    </div>
+
+    <h2 class="q" id="accuracy">How accurate are the probabilities from option prices?</h2>
+    <p class="aka">Also asked as: are option probabilities accurate, is probability of profit reliable, risk-neutral probability</p>
+    <p class="answer">They are the market's prices, which makes them a good starting point and an imperfect forecast. Option prices contain a premium for the risk sellers take on, so on stock indexes they have on average overstated how often far strikes below the stock price were reached. Like broker platforms, most tools also calculate them from each contract's own implied volatility, a simplification that matters most far from the stock price.</p>
+    <p>Probabilities from option prices are called risk-neutral. They are the probabilities at which the option prices would be fair if nobody demanded extra pay for carrying risk. Sellers do demand it, especially for crash protection, so the market's probability of a large drop is usually higher than the frequency with which such drops happened. For single stocks, the gap is smaller and changes from stock to stock and from year to year.</p>
+    <p>The other way to estimate the same probabilities is the stock's own history: how often did its moves reach a strike this far away within this much time? History does not know today's events, and the market's prices can drift away from how the stock has actually behaved. Comparing both is often more useful than relying on either one.</p>
+    <div class="inapp">
+      <p class="inapp-h">In OptionsCone</p>
+      <p>The free version shows the market's probabilities, calculated from each contract's implied volatility as broker platforms do. OptionsCone Pro adds the realized odds: how often the stock's own moves reached each strike, made forward-looking for today's conditions and the earnings ahead, shown next to the market's figure for every contract. The <a href="../accuracy.html">Accuracy</a> page shows how these realized odds held up in an out-of-sample test over more than ten years of test dates.</p>
+    </div>
+
+    <h2 class="q" id="expected-move">How big a move does the market expect by expiration?</h2>
+    <p class="aka">Also asked as: expected move options, how to calculate the expected move</p>
+    <p class="answer">The usual measure is one standard deviation: the stock price times the at-the-money implied volatility times the square root of the days to expiry divided by 365. The stock is expected to finish inside this range about two times out of three. The at-the-money straddle costs about 0.8 times this move, so the straddle price divided by 0.8 is a quick estimate.</p>
+    <p>Both give one number, the same distance up and down. The skew makes the real range uneven, wider on the downside for most stocks. The <a href="../expected-move-calculator.html">expected move calculator</a> works it out for any stock price, volatility and expiry, shows why the popular shortcut of 85% of the straddle gives a narrower range, and calculates the move priced in for earnings.</p>
+
+    <h2>See the probabilities on your own tickers</h2>
+    <p>Download any US stock or ETF with listed options and see the market's probability for every strike and expiry in one picture.</p>
+    <p><a class="btn primary" href="https://licence.optionscone.com/get/free">Download for Windows</a></p>
+
+    <h2>Related</h2>
+    <ul class="related">
+      <li><a href="analyze-option-chains.html">Analyzing option chains without a spreadsheet</a>: all expiries at once, heatmaps and sorting by premium per day.</li>
+      <li><a href="implied-volatility-cheap-expensive.html">Is the option cheap or expensive?</a> Implied volatility, skew and IV crush.</li>
+      <li><a href="../options-probability-calculator.html">Options probability calculator</a>: how the probabilities of touch and of expiring in the money are calculated.</li>
+      <li><a href="../expected-move-calculator.html">Expected move calculator</a>: the range option prices imply for each expiry.</li>
+    </ul>
+    <p class="fine" style="margin-top:44px">Probabilities from option prices describe what the market prices in. They are not forecasts. AAPL serves only as an example, and the same steps work for any stock or ETF with listed options. Nothing on this page is a recommendation to buy or sell any security.</p>
+  </article>
+
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="about-row">
+      <img class="about-pic" src="/img/nikolai-alexander.jpg" width="114" height="170" alt="Nikolai Alexander">
+      <div class="about-text">
+        <p class="about"><strong>About.</strong> Nikolai Alexander. I studied business and econometrics, worked in biotech as product lead and later associate commercial director, and have done quantitative research on financial markets for more than ten years. Today I advise on data analytics and teach statistical methods up to PhD level, and I&nbsp;build research tools for market analysis.</p>
+        <div class="about-links">
+          <p><a href="../">Home</a> &middot; <a href="../use-cases.html">Use cases</a> &middot; <a href="../manual.html">Manual</a> &middot; <a href="../methods.html">Methods</a> &middot; <a href="../changelog.html">What&#39;s new</a> &middot; <a href="mailto:research@nikolai-alexander.com">Report a problem</a></p>
+          <p><a href="/OptionsCone/legal.html" rel="nofollow">Legal notice</a> &middot; <a href="https://billing.stripe.com/p/login/eVqbJ14of3vwabb4NSbII00" rel="nofollow">Cancel subscription here</a></p>
+          <p>Not financial advice.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

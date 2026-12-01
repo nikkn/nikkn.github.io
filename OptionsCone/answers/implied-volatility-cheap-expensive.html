@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="max-image-preview:large">
+<title>Cheap or expensive options? 7 implied volatility questions</title>
+<meta name="description" content="How to see implied volatility for every strike and expiry, find the highest IV, tell whether IV is high or low, compare it with realized volatility, and what skew and IV crush mean.">
+<link rel="canonical" href="https://nikolai-alexander.com/OptionsCone/answers/implied-volatility-cheap-expensive.html">
+<link rel="icon" href="../brand/favicon-16.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../brand/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Cheap or expensive options? 7 implied volatility questions">
+<meta property="og:description" content="How to see implied volatility for every strike and expiry, find the highest IV, tell whether IV is high or low, compare it with realized volatility, and what skew and IV crush mean.">
+<meta property="og:url" content="https://nikolai-alexander.com/OptionsCone/answers/implied-volatility-cheap-expensive.html">
+<meta property="og:image" content="https://nikolai-alexander.com/OptionsCone/img/answers/iv-map.png">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="768">
+<meta property="og:image:alt" content="Implied volatility of every option strike and expiry up to six months out, as a heatmap on the price chart, with each expiry's overall level in a badge.">
+<meta property="og:site_name" content="OptionsCone">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css?v=16">
+<style>
+  .byline { font-size: 14px; color: var(--ink-3); margin: 0 0 22px; }
+  .data-note { font-size: 13.5px; color: var(--ink-3); border-left: 3px solid var(--line); padding: 2px 0 2px 12px; }
+  .prose h2.q { margin-top: 56px; }
+  .aka { font-size: 14px; color: var(--ink-3); margin: -6px 0 14px; }
+  .answer { font-size: 1.06em; }
+  .example-h { font-weight: 600; margin-bottom: 4px; }
+  .inapp { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 14px 18px; margin: 20px 0; }
+  .inapp > p:first-child { margin-top: 0; }
+  .inapp > p:last-child { margin-bottom: 0; }
+  .inapp-h { font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 6px; }
+  .cols dt { font-weight: 600; margin-top: 12px; }
+  .cols dd { margin: 2px 0 0; }
+  td.num, th.num { text-align: right; padding-right: 18px; }
+  td:first-child { width: auto; }
+  .related { list-style: none; padding: 0; }
+  .related li { margin: 0 0 8px; }
+  .about-row { display: flex; gap: 28px; align-items: stretch; max-width: 760px; }
+  .about-text { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; }
+  .about-text .about { font-size: 14.5px; line-height: 1.5; color: var(--ink-2); margin: -4px 0 12px; }
+  .about-text .about strong { font-size: 16px; }
+  .about-links p:last-child { margin-bottom: 0; }
+  .about-pic { flex: none; width: 3cm; height: 4.5cm; object-fit: cover; border-radius: 6px; }
+  .ans-shot { margin: 22px 0; }
+  .ans-shot img { display: block; width: 100%; height: auto; }
+  .ans-shot figcaption { font-size: 13.5px; color: var(--ink-3); margin-top: 8px; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Cheap or expensive options? 7 implied volatility questions",
+  "description": "How to see implied volatility for every strike and expiry, find the highest IV, tell whether IV is high or low, compare it with realized volatility, and what skew and IV crush mean.",
+  "image": "https://nikolai-alexander.com/OptionsCone/img/answers/iv-map.png",
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "about": ["implied volatility", "volatility surface", "IV rank", "implied vs realized volatility", "volatility skew", "IV crush", "earnings options"],
+  "author": {"@type": "Person", "name": "Nikolai Alexander", "url": "https://nikolai-alexander.com/#about"},
+  "mainEntityOfPage": "https://nikolai-alexander.com/OptionsCone/answers/implied-volatility-cheap-expensive.html"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "How can I see implied volatility for every strike and expiry at once?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Broker option chains show implied volatility as a column, one expiry at a time, and some platforms draw the smile of a single expiry. OptionsCone, a free desktop app for Windows, colors every strike and expiry by its implied volatility on one map on the price chart, which is the volatility surface in one picture, with each expiry's overall level in a badge above it."}},
+    {"@type": "Question", "name": "How can I find the options with the highest implied volatility?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Within one stock, rank every contract by implied volatility across all expiries and leave out the contracts with wide spreads, whose implied volatility is unreliable. Broker option chains sort one expiry at a time. OptionsCone, a free desktop app, ranks the out-of-the-money contracts of a stock by implied volatility in its shortlist, within your limits for days to expiry, probability and liquidity. It works one ticker at a time and does not scan the whole market."}},
+    {"@type": "Question", "name": "How do I know whether implied volatility is high or low?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Compare it with a reference: the stock's own realized volatility, the stock's own implied volatility over the past year (IV rank and IV percentile), and the other expiries of the same chain. A figure like 45% has no meaning on its own. It is low for a volatile chip stock and high for a utility."}},
+    {"@type": "Question", "name": "Can I compare implied volatility with how much the stock actually moved?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Yes. Divide the implied volatility by the stock's realized volatility over a recent period. Above 1, the options price in more movement than the stock has shown lately. OptionsCone, a free desktop app, shows this ratio above every expiry. OptionsCone Pro carries the comparison down to every strike and colors the whole chart by where options price in more or less movement than the stock itself supports."}},
+    {"@type": "Question", "name": "Why do puts below the stock price have higher implied volatility than calls?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Because demand for protection is larger than demand for upside bets, and because stocks tend to fall faster than they rise. Investors buy puts to hedge the stock they own, and sharp drops come with rising volatility, so sellers ask for more. This pattern is called the volatility skew."}},
+    {"@type": "Question", "name": "What happens to implied volatility before and after earnings?",
+     "acceptedAnswer": {"@type": "Answer", "text": "It rises into the report and drops right after it, often sharply, which traders call IV crush. Before the report, the options of every expiry that spans it price in the expected jump. Once the result is out, that uncertainty is gone and these expiries reprice, usually at the next open."}},
+    {"@type": "Question", "name": "Does high implied volatility mean an option is overpriced?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Not necessarily. High implied volatility means the option is expensive, and it is usually expensive for a reason, often an event ahead. On stock indexes, implied volatility has on average been higher than the volatility that followed, which is why selling options has paid a premium on average. For single stocks this gap is smaller and less reliable, and in any single case the stock can move more than priced in."}}
+  ]
+}
+</script>
+<script data-goatcounter="https://optionscone.goatcounter.com/count" async src="../count.js"></script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../"><picture><source media="(prefers-color-scheme: dark)" srcset="../brand/optionscone-wordmark-dark.svg"><img src="../brand/optionscone-wordmark-light.svg" alt="OptionsCone" width="183" height="34"></picture></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../">Home</a>
+      <a href="../use-cases.html">Use cases</a>
+      <a href="../manual.html">Manual</a>
+      <a href="../methods.html">Methods</a>
+      <a href="../accuracy.html">Accuracy</a>
+      <a href="../answers/">Answers</a>
+      <a class="btn small primary" href="https://licence.optionscone.com/get/free">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<div class="doc">
+
+  <nav class="toc" aria-label="On this page">
+    <p>On this page</p>
+    <ul>
+      <li><a href="#iv-all-strikes-expiries">IV for every strike and expiry</a></li>
+      <li><a href="#highest-iv">Finding the highest IV</a></li>
+      <li><a href="#iv-high-or-low">Is IV high or low?</a></li>
+      <li><a href="#implied-vs-realized">Implied vs realized volatility</a></li>
+      <li><a href="#skew">Why puts cost more: the skew</a></li>
+      <li><a href="#iv-crush">IV before and after earnings</a></li>
+      <li><a href="#overpriced">Is high IV overpriced?</a></li>
+    </ul>
+  </nav>
+
+  <article class="prose">
+    <h1>Is the option cheap or expensive?</h1>
+    <p class="byline">By <a href="https://nikolai-alexander.com/#about">Nikolai Alexander</a> &middot; 1 December 2026</p>
+    <p class="lede">Seven questions traders ask about implied volatility, the measure of how expensive an option is. Each one starts with a short answer, followed by the details. Where an example helps, it uses the option chain of Meta Platforms (META) on 30 November 2026. The ticker is only an example. The answers apply to any US stock or ETF with listed options.</p>
+
+    <h2 class="q" id="iv-all-strikes-expiries">How can I see implied volatility for every strike and expiry at once?</h2>
+    <p class="aka">Also asked as: implied volatility surface, IV heatmap, volatility smile chart</p>
+    <p class="answer">Broker option chains show implied volatility as a column, one expiry at a time, and some platforms draw the smile of a single expiry. OptionsCone, a free desktop app for Windows, colors every strike and expiry by its implied volatility on one map on the price chart, which is the volatility surface in one picture, with each expiry's overall level in a badge above it.</p>
+    <p>Implied volatility (IV) is the volatility per year that an option's price implies. It puts options of different strikes and expiries on one scale: a higher IV means a more expensive option for the same distance from the stock price and the same time.</p>
+    <p>A full map can be read in two directions:</p>
+    <ul>
+      <li><strong>Within one expiry</strong>, from the puts below the stock price to the calls above it. Puts usually carry a higher IV than calls the same distance away. This is the <a href="#skew">skew</a>.</li>
+      <li><strong>Across expiries</strong>, at the same distance from the stock price. This is the term structure. An expiry whose IV jumps above its neighbors usually spans an event, most often an <a href="#iv-crush">earnings report</a>.</li>
+    </ul>
+    <p class="example-h">Example: META on 30 November 2026</p>
+    <p>The nearest META expiry, 11 days out, had an overall implied volatility of 47.6%. It fell to 42.0% for the 8 January expiry and rose to 46.8% for 19 February, the first expiry after the earnings report on 27 January. The farthest expiry, in May 2027, stood at 46.4%. Within the January expiry, the 570 put, 9.9% below the stock price of $632.79, had an IV of 43.5%, and the 695 call, 9.8% above it, 38.7%.</p>
+    <figure class="ans-shot"><img class="shot" src="../img/answers/iv-map.png?v=3" width="1400" height="768" alt="OptionsCone implied volatility map for META on 30 November 2026, with the overall implied volatility of each expiry on its badge, from 47.6% for the nearest expiry down to 42.0% and up to 46.8% after the earnings date." loading="lazy"><figcaption>The implied volatility map for META. Each badge shows the overall IV of its expiry, and the star marks the earnings report.</figcaption></figure>
+    <div class="inapp">
+      <p class="inapp-h">In OptionsCone</p>
+      <p>Open the <em>Map</em> list above the chart and choose <em>Implied volatility</em>. Every contract of the monthly expiries up to six months out is colored by its IV, with puts below the stock price and calls above it. The badge above each expiry shows that expiry's overall implied volatility. Hover a badge to see the at-the-money IV as well. The map and the badges are part of the free version.</p>
+    </div>
+
+    <h2 class="q" id="highest-iv">How can I find the options with the highest implied volatility?</h2>
+    <p class="aka">Also asked as: highest IV options, sort options by implied volatility, high IV contracts in an option chain</p>
+    <p class="answer">Within one stock, rank every contract by implied volatility across all expiries and leave out the contracts with wide spreads, whose implied volatility is unreliable. Broker option chains sort one expiry at a time. OptionsCone, a free desktop app, ranks the out-of-the-money contracts of a stock by implied volatility in its shortlist, within your limits for days to expiry, probability and liquidity. It works one ticker at a time and does not scan the whole market.</p>
+    <p>In most chains the highest implied volatility sits in three places: puts far below the stock price, the short expiries that span an earnings report, and contracts that hardly trade. The last group needs care: when the spread is wide, the IV calculated from the mid price can be far from what you could actually trade at, so a liquidity filter belongs in any IV ranking.</p>
+    <p>A high IV means you collect more when you sell and pay more when you buy. Whether that premium is worth the risk is a separate question, covered <a href="#overpriced">at the end of this page</a>.</p>
+    <div class="inapp">
+      <p class="inapp-h">In OptionsCone</p>
+      <p>In the shortlist to the left of the chart, choose the goal <em>Highest IV</em>, then puts, calls or both, the days to expiry and the highest touch probability you accept. <em>Tradable only</em> leaves out contracts with a spread above 20% of the mid price or fewer than 100 open contracts. The ten contracts with the highest IV are listed and numbered on every map. Contracts whose own quote is unusable are never ranked. The <em>Highest IV</em> goal is part of the free version.</p>
+    </div>
+
+    <h2 class="q" id="iv-high-or-low">How do I know whether implied volatility is high or low?</h2>
+    <p class="aka">Also asked as: is implied volatility high, IV rank, IV percentile, what is a good implied volatility</p>
+    <p class="answer">Compare it with a reference: the stock's own realized volatility, the stock's own implied volatility over the past year (IV rank and IV percentile), and the other expiries of the same chain. A figure like 45% has no meaning on its own. It is low for a volatile chip stock and high for a utility.</p>
+    <dl class="cols">
+      <dt>Against realized volatility</dt>
+      <dd>Realized (or historical) volatility measures how much the stock actually moved over a recent period. The ratio of implied to realized volatility shows how much more movement the options price in. Implied volatility is usually somewhat above realized, so a ratio a little above 1 is normal. A ratio of 1.3 or more means the market charges a lot more than the stock has recently moved, often ahead of earnings.</dd>
+      <dt>Against its own past: IV rank and IV percentile</dt>
+      <dd>IV rank places today's implied volatility between the lowest and the highest of the past year: 0% at the low, 100% at the high. IV percentile counts the share of days in the past year with a lower IV. Both need a year of daily implied volatility for the stock.</dd>
+      <dt>Against the other expiries</dt>
+      <dd>An expiry whose IV stands out from its neighbors usually spans an event. Normally, IV changes smoothly from one expiry to the next.</dd>
+    </dl>
+    <div class="inapp">
+      <p class="inapp-h">In OptionsCone</p>
+      <p>The badge above each expiry shows that expiry's implied volatility and, when there is room, its ratio to the stock's recent realized volatility, for example <em>x1.15</em>. The ratio turns orange from 1.30. OptionsCone does not show IV rank or IV percentile, because they need a year of daily implied volatility for every ticker.</p>
+    </div>
+
+    <h2 class="q" id="implied-vs-realized">Can I compare implied volatility with how much the stock actually moved?</h2>
+    <p class="aka">Also asked as: implied vs realized volatility, IV vs HV, historical volatility vs implied volatility</p>
+    <p class="answer">Yes. Divide the implied volatility by the stock's realized volatility over a recent period. Above 1, the options price in more movement than the stock has shown lately. OptionsCone, a free desktop app, shows this ratio above every expiry. OptionsCone Pro carries the comparison down to every strike and colors the whole chart by where options price in more or less movement than the stock itself supports.</p>
+    <p>Two things limit the simple ratio. Realized volatility looks back, so it knows nothing about an earnings report or another event ahead, and an expiry that spans a report will almost always show a high ratio. And the result depends on the window: a calm last month makes any implied volatility look high, a turbulent one makes it look low. Comparing several windows, or a window that weights recent days more, gives a steadier picture.</p>
+    <p>The ratio also covers only the overall level of an expiry. The skew means each strike has its own implied volatility, so a put far below the stock price can be expensive against the stock's history while the at-the-money options are not.</p>
+    <p class="example-h">Example: META on 30 November 2026</p>
+    <p>Against META's realized volatility of 46.5%, measured with more weight on recent days, the two nearest expiries had ratios of 1.02 and 1.00: their options were priced about in line with the stock's recent moves. The ratio fell to 0.90 for the 8 January expiry and rose to 1.01 for 19 February, the first expiry after the earnings report.</p>
+    <div class="inapp">
+      <p class="inapp-h">In OptionsCone</p>
+      <p>The ratio to recent realized volatility sits in the badge above each expiry, in the free version. OptionsCone Pro adds the realized odds: how often the stock's own moves reached each strike, made forward-looking for today's conditions and the earnings ahead. Its <em>Implied vs realized</em> map colors the whole chart by where the options price in more or less movement than the stock itself supports, so the differences stand out at a glance.</p>
+    </div>
+
+    <h2 class="q" id="skew">Why do puts below the stock price have higher implied volatility than calls?</h2>
+    <p class="aka">Also asked as: volatility skew, put skew, why are puts more expensive than calls</p>
+    <p class="answer">Because demand for protection is larger than demand for upside bets, and because stocks tend to fall faster than they rise. Investors buy puts to hedge the stock they own, and sharp drops come with rising volatility, so sellers ask for more. This pattern is called the volatility skew.</p>
+    <p>The skew has been a steady feature of US stock and index options since the crash of October 1987. Before it, implied volatility was much flatter across strikes. It is steepest in stock indexes, where portfolio hedging is concentrated, and usually milder in single stocks.</p>
+    <p>Some underlyings show the reverse. When traders crowd into calls, as in meme stocks or during a squeeze, calls far above the stock price can carry the higher implied volatility. Commodities whose risk is a sudden price spike can show the same.</p>
+    <p>For a trader, the skew means that selling puts pays more than selling calls at the same distance from the stock price, and buying protection costs more than buying upside. It is the price the market charges for the risk of a sharp drop.</p>
+    <div class="inapp">
+      <p class="inapp-h">In OptionsCone</p>
+      <p>On the implied volatility map, follow one expiry from the bottom to the top: the colors usually get lighter from the puts below the stock price to the calls above it. Hover a put and then a call at a similar distance to read both values.</p>
+    </div>
+
+    <h2 class="q" id="iv-crush">What happens to implied volatility before and after earnings?</h2>
+    <p class="aka">Also asked as: IV crush, implied volatility and earnings, why did my option lose value after earnings</p>
+    <p class="answer">It rises into the report and drops right after it, often sharply, which traders call IV crush. Before the report, the options of every expiry that spans it price in the expected jump. Once the result is out, that uncertainty is gone and these expiries reprice, usually at the next open.</p>
+    <p>The nearest expiry after the report is hit hardest, because the jump is a large part of the total movement it prices in. Longer expiries spread the same jump over more days, so their IV rises less before the report and falls less after it. Expiries that end before the report hardly react at all.</p>
+    <p>This is why a buyer can be right about the direction and still lose. When a stock rises 4% after earnings and the options had priced in a 7% move, a call bought before the report often loses value. The move the options price in can be read from the at-the-money straddle of the first expiry after the report, as the <a href="../expected-move-calculator.html">expected move calculator</a> shows.</p>
+    <p class="example-h">Example: META on 30 November 2026</p>
+    <p>META reports on 27 January 2027 after the close. The last monthly expiry before the report, 15 January, had an implied volatility of 42.7%, the first expiry after it, 19 February, 46.8%.</p>
+    <div class="inapp">
+      <p class="inapp-h">In OptionsCone</p>
+      <p>A star on the date axis marks the next earnings date, and the expiry badges show the jump in implied volatility from the expiry before it to the one after it. In the shortlist, a star marks contracts whose expiry spans the report, and <em>skip earnings</em> leaves out short expiries that span it.</p>
+    </div>
+
+    <h2 class="q" id="overpriced">Does high implied volatility mean an option is overpriced?</h2>
+    <p class="aka">Also asked as: is high IV good for selling options, overpriced options, should I sell options when IV is high</p>
+    <p class="answer">Not necessarily. High implied volatility means the option is expensive, and it is usually expensive for a reason, often an event ahead. On stock indexes, implied volatility has on average been higher than the volatility that followed, which is why selling options has paid a premium on average. For single stocks this gap is smaller and less reliable, and in any single case the stock can move more than priced in.</p>
+    <p>An option is overpriced only if the move it prices in is larger than the move that is likely to come. To judge that, three questions help:</p>
+    <ul>
+      <li><strong>Why is it high?</strong> An earnings report, a court ruling or a drug trial result inside the expiry justifies a high IV. A high IV without a visible event deserves a closer look before you sell it.</li>
+      <li><strong>How does the stock usually move?</strong> Compare the options with the stock's own history: how often did moves of this size actually happen over comparable periods?</li>
+      <li><strong>What does the premium pay for the risk?</strong> The question for a seller is whether the premium covers the average loss in the cases where the stock does move through the strike.</li>
+    </ul>
+    <div class="inapp">
+      <p class="inapp-h">In OptionsCone</p>
+      <p>The free version shows the IV of every contract and its expiry's ratio to realized volatility. OptionsCone Pro answers the other two questions for every contract: how often the stock's own moves reached each strike, and what a short option is worth at expiration on average, as a share of its premium, together with the average and the tail risk you take on for it. The <a href="../accuracy.html">Accuracy</a> page shows how these estimates held up against what actually happened.</p>
+    </div>
+
+    <h2>See what the options price in on your own tickers</h2>
+    <p>Download any US stock or ETF with listed options and see the implied volatility of every strike and expiry in one picture.</p>
+    <p><a class="btn primary" href="https://licence.optionscone.com/get/free">Download for Windows</a></p>
+
+    <h2>Related</h2>
+    <ul class="related">
+      <li><a href="analyze-option-chains.html">Analyzing option chains without a spreadsheet</a>: all expiries at once, heatmaps and sorting by premium per day.</li>
+      <li><a href="open-interest-volume-walls.html">Open interest, volume and gamma walls</a>: where the positions sit and how to read them.</li>
+      <li><a href="../expected-move-calculator.html">Expected move calculator</a>: the range option prices imply for each expiry.</li>
+      <li><a href="../options-probability-calculator.html">Options probability calculator</a>: how likely each strike is to be touched or to finish in the money.</li>
+    </ul>
+    <p class="fine" style="margin-top:44px">Implied volatility describes what the market prices in. It is not a forecast. META serves only as an example, and the same steps work for any stock or ETF with listed options. Nothing on this page is a recommendation to buy or sell any security.</p>
+  </article>
+
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="about-row">
+      <img class="about-pic" src="/img/nikolai-alexander.jpg" width="114" height="170" alt="Nikolai Alexander">
+      <div class="about-text">
+        <p class="about"><strong>About.</strong> Nikolai Alexander. I studied business and econometrics, worked in biotech as product lead and later associate commercial director, and have done quantitative research on financial markets for more than ten years. Today I advise on data analytics and teach statistical methods up to PhD level, and I&nbsp;build research tools for market analysis.</p>
+        <div class="about-links">
+          <p><a href="../">Home</a> &middot; <a href="../use-cases.html">Use cases</a> &middot; <a href="../manual.html">Manual</a> &middot; <a href="../methods.html">Methods</a> &middot; <a href="../changelog.html">What&#39;s new</a> &middot; <a href="mailto:research@nikolai-alexander.com">Report a problem</a></p>
+          <p><a href="/OptionsCone/legal.html" rel="nofollow">Legal notice</a> &middot; <a href="https://billing.stripe.com/p/login/eVqbJ14of3vwabb4NSbII00" rel="nofollow">Cancel subscription here</a></p>
+          <p>Not financial advice.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

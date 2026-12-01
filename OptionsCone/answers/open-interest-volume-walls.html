@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="max-image-preview:large">
+<title>Open interest, volume and gamma walls: 8 questions answered</title>
+<meta name="description" content="How to see open interest across all expiries, what high open interest tells you, what volume above open interest means, and how call walls, put walls and the gamma flip are read.">
+<link rel="canonical" href="https://nikolai-alexander.com/OptionsCone/answers/open-interest-volume-walls.html">
+<link rel="icon" href="../brand/favicon-16.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../brand/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Open interest, volume and gamma walls: 8 questions answered">
+<meta property="og:description" content="How to see open interest across all expiries, what high open interest tells you, what volume above open interest means, and how call walls, put walls and the gamma flip are read.">
+<meta property="og:url" content="https://nikolai-alexander.com/OptionsCone/answers/open-interest-volume-walls.html">
+<meta property="og:image" content="https://nikolai-alexander.com/OptionsCone/img/answers/oi-map.png">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="768">
+<meta property="og:image:alt" content="Open interest of every option strike and expiry up to six months out, as a heatmap on the price chart.">
+<meta property="og:site_name" content="OptionsCone">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css?v=16">
+<style>
+  .byline { font-size: 14px; color: var(--ink-3); margin: 0 0 22px; }
+  .data-note { font-size: 13.5px; color: var(--ink-3); border-left: 3px solid var(--line); padding: 2px 0 2px 12px; }
+  .prose h2.q { margin-top: 56px; }
+  .aka { font-size: 14px; color: var(--ink-3); margin: -6px 0 14px; }
+  .answer { font-size: 1.06em; }
+  .example-h { font-weight: 600; margin-bottom: 4px; }
+  .inapp { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 14px 18px; margin: 20px 0; }
+  .inapp > p:first-child { margin-top: 0; }
+  .inapp > p:last-child { margin-bottom: 0; }
+  .inapp-h { font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 6px; }
+  td.num, th.num { text-align: right; padding-right: 18px; }
+  td:first-child { width: auto; }
+  .related { list-style: none; padding: 0; }
+  .related li { margin: 0 0 8px; }
+  .about-row { display: flex; gap: 28px; align-items: stretch; max-width: 760px; }
+  .about-text { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; }
+  .about-text .about { font-size: 14.5px; line-height: 1.5; color: var(--ink-2); margin: -4px 0 12px; }
+  .about-text .about strong { font-size: 16px; }
+  .about-links p:last-child { margin-bottom: 0; }
+  .about-pic { flex: none; width: 3cm; height: 4.5cm; object-fit: cover; border-radius: 6px; }
+  .ans-shot { margin: 22px 0; }
+  .ans-shot img { display: block; width: 100%; height: auto; }
+  .ans-shot figcaption { font-size: 13.5px; color: var(--ink-3); margin-top: 8px; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Open interest, volume and gamma walls: 8 questions answered",
+  "description": "How to see open interest across all expiries, what high open interest tells you, what volume above open interest means, and how call walls, put walls and the gamma flip are read.",
+  "image": "https://nikolai-alexander.com/OptionsCone/img/answers/oi-map.png",
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "about": ["open interest", "options volume", "volume vs open interest", "call wall", "put wall", "gamma flip", "gamma exposure", "max pain"],
+  "author": {"@type": "Person", "name": "Nikolai Alexander", "url": "https://nikolai-alexander.com/#about"},
+  "mainEntityOfPage": "https://nikolai-alexander.com/OptionsCone/answers/open-interest-volume-walls.html"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "How can I see open interest across all expiries at once?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Most broker platforms cannot show this. Their option chains list open interest one expiry at a time. OptionsCone, a free desktop app for Windows, shows the open interest of every strike across all expiries on one map on the price chart, colored by size, so the largest positions stand out at a glance."}},
+    {"@type": "Question", "name": "What does high open interest at a strike tell me?",
+     "acceptedAnswer": {"@type": "Answer", "text": "High open interest means that many contracts at that strike are still open: many traders have taken a position at that price. It does not tell you whether they are long or short, because every open contract has a buyer and a seller. It shows where hedges and bets cluster, and contracts with high open interest are usually easier to trade."}},
+    {"@type": "Question", "name": "What is the difference between volume and open interest?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Volume counts the contracts traded today and starts at zero every morning. Open interest counts the contracts still open after the previous close and is updated once a day. A trade can open a position, close one or pass it to another trader, so volume does not change open interest one to one."}},
+    {"@type": "Question", "name": "How can I tell whether new option positions are being opened?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Look for contracts whose volume today is larger than their open interest. More contracts changed hands than were open at the start of the day, so at least part of the volume comes from new positions. The next day's open interest confirms it. Broker option chains show both numbers one expiry at a time. OptionsCone, a free desktop app, maps volume and open interest for all expiries, so such contracts stand out as dark spots on the volume map where the open interest map is pale."}},
+    {"@type": "Question", "name": "Are strikes with high open interest support and resistance?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Sometimes, but the number of contracts alone does not make a level. What can make a strike act as support or resistance is the hedging of market makers, and that depends on gamma, which is largest near the stock price. Gamma exposure (GEX) is therefore a better guide than raw open interest, and even GEX levels only describe tendencies."}},
+    {"@type": "Question", "name": "What are the call wall, the put wall and the gamma flip?",
+     "acceptedAnswer": {"@type": "Answer", "text": "The call wall is the strike above the stock price with the largest call gamma exposure, the put wall the strike below the stock price with the largest put gamma exposure. The gamma flip is the stock price at which the total gamma exposure changes sign. Above it, hedging tends to calm moves. Below it, hedging can speed them up."}},
+    {"@type": "Question", "name": "Why does open interest not change during the day?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Open interest is counted once a day. The Options Clearing Corporation tallies the open contracts after the close and the number is published before the next session, so the open interest you see during the day is the count from the previous close. Only volume shows what is happening today."}},
+    {"@type": "Question", "name": "What is max pain, and does it predict where a stock closes?",
+     "acceptedAnswer": {"@type": "Answer", "text": "Max pain is the strike at which all open options of one expiry would be worth the least at expiration, calculated from open interest. It summarizes where the open interest of that expiry sits. It describes positions and does not forecast the closing price."}}
+  ]
+}
+</script>
+<script data-goatcounter="https://optionscone.goatcounter.com/count" async src="../count.js"></script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../"><picture><source media="(prefers-color-scheme: dark)" srcset="../brand/optionscone-wordmark-dark.svg"><img src="../brand/optionscone-wordmark-light.svg" alt="OptionsCone" width="183" height="34"></picture></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../">Home</a>
+      <a href="../use-cases.html">Use cases</a>
+      <a href="../manual.html">Manual</a>
+      <a href="../methods.html">Methods</a>
+      <a href="../accuracy.html">Accuracy</a>
+      <a href="../answers/">Answers</a>
+      <a class="btn small primary" href="https://licence.optionscone.com/get/free">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<div class="doc">
+
+  <nav class="toc" aria-label="On this page">
+    <p>On this page</p>
+    <ul>
+      <li><a href="#open-interest-all-expiries">Open interest across all expiries</a></li>
+      <li><a href="#high-open-interest">What high open interest tells you</a></li>
+      <li><a href="#volume-vs-open-interest">Volume vs open interest</a></li>
+      <li><a href="#new-positions">Spotting new positions</a></li>
+      <li><a href="#support-resistance">Support and resistance</a></li>
+      <li><a href="#call-wall-put-wall">Call wall, put wall, gamma flip</a></li>
+      <li><a href="#open-interest-updates">When open interest updates</a></li>
+      <li><a href="#max-pain">Max pain</a></li>
+    </ul>
+  </nav>
+
+  <article class="prose">
+    <h1>Open interest, volume and walls: where the positions sit</h1>
+    <p class="byline">By <a href="https://nikolai-alexander.com/#about">Nikolai Alexander</a> &middot; 1 December 2026</p>
+    <p class="lede">Eight questions traders ask about open interest, volume and gamma walls. Each one starts with a short answer, followed by the details. The examples use the option chains of Meta Platforms (META) and the SPDR S&amp;P 500 ETF (SPY) on 30 November 2026. The tickers are only examples. The answers and the methods apply to any US stock or ETF with listed options.</p>
+
+    <h2 class="q" id="open-interest-all-expiries">How can I see open interest across all expiries at once?</h2>
+    <p class="aka">Also asked as: open interest by strike price, open interest heatmap, open interest for all expiration dates</p>
+    <p class="answer">Most broker platforms cannot show this. Their option chains list open interest one expiry at a time. OptionsCone, a free desktop app for Windows, shows the open interest of every strike across all expiries on one map on the price chart, colored by size, so the largest positions stand out at a glance.</p>
+    <p>In a broker's option chain, open interest is a column next to each contract, and you see one expiry per page. Some platforms add a chart of open interest by strike within a single expiry, for example Fidelity's Active Trader Pro, and a few analysis tools can combine several expiries, such as the option analysis tools in Interactive Brokers' TWS. Without such a tool, you would open each expiry, copy its open interest column into a spreadsheet and build the grid yourself.</p>
+    <p>Once all expiries sit on one map, two patterns usually show up. The monthly expiries hold far more open interest than the weeklies, and positions cluster at round strikes such as 100, 150 or 200.</p>
+    <p class="example-h">Example: META on 30 November 2026</p>
+    <p>Of the 1.54 million open META contracts up to May 2027, the January monthly expiry held 0.55 million and the December monthly 0.46 million. The largest weekly, 4 December, held 55,000. On the put side, the open interest clustered at 500, 550 and 600, between 5% and 21% below the stock price of $632.79. On the call side, it clustered at 700, 750 and 800.</p>
+    <figure class="ans-shot"><img class="shot" src="../img/answers/oi-map.png?v=2" width="1400" height="768" alt="OptionsCone open interest map for META on 30 November 2026: every contract of the weekly and monthly expiries up to May 2027 as a dot on the price chart, colored by open interest." loading="lazy"><figcaption>The open interest map for META, weeklies included. The darkest dots are the largest positions.</figcaption></figure>
+    <div class="inapp">
+      <p class="inapp-h">In OptionsCone</p>
+      <p>Type a ticker and click <em>download</em>. Then open the <em>Map</em> list above the chart and choose <em>Open interest</em>. Every listed contract of the monthly expiries up to six months out becomes a dot on the price chart, colored by its open interest, with puts below the stock price and calls above it. Tick <em>weeklies</em> before the download to add the weekly expiries. Click a dot to see that contract's exact numbers. The box stays open when you switch to another map, so you can compare open interest, volume and spread of the same contract. The open interest map is part of the free version.</p>
+    </div>
+
+    <h2 class="q" id="high-open-interest">What does high open interest at a strike tell me?</h2>
+    <p class="aka">Also asked as: highest open interest options, what does open interest mean, high open interest calls or puts</p>
+    <p class="answer">High open interest means that many contracts at that strike are still open: many traders have taken a position at that price. It does not tell you whether they are long or short, because every open contract has a buyer and a seller. It shows where hedges and bets cluster, and contracts with high open interest are usually easier to trade.</p>
+    <p>"High" is relative. A strike with 5,000 open contracts is large for a mid-cap stock and small for a stock like Meta. Compare a strike with the other strikes of the same stock, and add up its open interest over all expiries to see where the positions concentrate overall.</p>
+    <p>What a large number can mean depends on the side and the distance from the stock price:</p>
+    <ul>
+      <li><strong>Puts a few percent below the stock price:</strong> often hedges on stock positions, or puts sold by traders who are willing to buy the stock at that strike.</li>
+      <li><strong>Calls near the stock price:</strong> often calls sold against stock (covered calls), or bets on a rise.</li>
+      <li><strong>Calls or puts far from the stock price:</strong> often cheap bets on a large move, or old positions that were opened when the price was elsewhere.</li>
+    </ul>
+    <p>The number alone cannot tell these cases apart. Volume shows whether the position is new, and gamma exposure shows which positions matter for market makers' hedging. Both are covered further down this page.</p>
+    <p class="example-h">Example: META on 30 November 2026</p>
+    <p>The largest single META contract was the January 2027 750 call with 74,879 open contracts, almost twice as many as the runner-up, the January 700 call with 41,996. Added up over all expiries, these strikes held the most open interest:</p>
+    <div class="table-scroll"><table>
+      <tr><th>META, all expiries</th><th class="num">Distance from $632.79</th><th class="num">Open interest</th></tr>
+      <tr><td>500 put</td><td class="num">&minus;21.0%</td><td class="num">28,343</td></tr>
+      <tr><td>550 put</td><td class="num">&minus;13.1%</td><td class="num">25,616</td></tr>
+      <tr><td>600 put</td><td class="num">&minus;5.2%</td><td class="num">25,567</td></tr>
+      <tr><td>700 call</td><td class="num">+10.6%</td><td class="num">95,667</td></tr>
+      <tr><td>750 call</td><td class="num">+18.5%</td><td class="num">98,470</td></tr>
+      <tr><td>800 call</td><td class="num">+26.4%</td><td class="num">62,473</td></tr>
+    </table></div>
+    <p class="data-note">Data: META option chain, downloaded on 30 November 2026 at 3:38 pm New York time, quotes delayed about 15 minutes. Open interest as of the previous close, summed over all expiries up to 21 May 2027, weeklies included. Calculated with OptionsCone. An example, not a recommendation.</p>
+    <div class="inapp">
+      <p class="inapp-h">In OptionsCone</p>
+      <p>On the open interest map, the largest positions are the darkest dots, and the legend shows the range from the smallest to the largest contract. Click a dot to see that contract's strike, expiry, delta, open interest and volume.</p>
+    </div>
+
+    <h2 class="q" id="volume-vs-open-interest">What is the difference between volume and open interest?</h2>
+    <p class="aka">Also asked as: options volume vs open interest, option chain volume and open interest</p>
+    <p class="answer">Volume counts the contracts traded today and starts at zero every morning. Open interest counts the contracts still open after the previous close and is updated once a day. A trade can open a position, close one or pass it to another trader, so volume does not change open interest one to one.</p>
+    <p>An example: if a trader buys 10 calls from a market maker who did not hold any, both sides open a position and open interest rises by 10. If the trader later sells the 10 calls to someone who is closing a short position, both sides close and open interest falls by 10. If the trader sells them to a new buyer, the position just changes hands and open interest stays the same. Volume is 10 in all three cases.</p>
+    <p>For liquid contracts, a day's volume is usually a fraction of the open interest. On 30 November 2026, for example, the META January 2027 700 call traded 1,278 contracts against an open interest of 41,996, about 3%.</p>
+
+    <h2 class="q" id="new-positions">How can I tell whether new option positions are being opened?</h2>
+    <p class="aka">Also asked as: volume higher than open interest, unusual options volume, unusual options activity</p>
+    <p class="answer">Look for contracts whose volume today is larger than their open interest. More contracts changed hands than were open at the start of the day, so at least part of the volume comes from new positions. The next day's open interest confirms it. Broker option chains show both numbers one expiry at a time. OptionsCone, a free desktop app, maps volume and open interest for all expiries, so such contracts stand out as dark spots on the volume map where the open interest map is pale.</p>
+    <p>Some of the day's volume may have been opened and closed again within the same session, so volume above open interest is a hint and the next day's open interest is the check. Volume also does not show whether buyers or sellers started the trades. A large call volume can be a bet on a rise or calls sold against stock. Only the price at which the trades happened gives a hint: trades near the ask lean toward buyers, trades near the bid toward sellers.</p>
+    <p class="example-h">Example: META on 30 November 2026</p>
+    <p>The 18 December 695 call, 9.8% above the stock price of $632.79, traded 2,827 contracts against an open interest of 749, almost four times as many. No earnings report falls before that expiry. The 19 February 640 call traded 1,334 contracts against 770, and that expiry spans the earnings report on 27 January.</p>
+    <figure class="ans-shot"><img class="shot" src="../img/answers/volume-map.png" width="1400" height="768" alt="OptionsCone volume map for META on 30 November 2026: the day's trading volume of every contract in the weekly and monthly expiries, colored by size." loading="lazy"><figcaption>The volume map for META, weeklies included, with the day's volume up to 3:38 pm New York time.</figcaption></figure>
+    <div class="inapp">
+      <p class="inapp-h">In OptionsCone</p>
+      <p>Choose <em>Volume</em> from the <em>Map</em> list and look for dark spots where the open interest map is pale. Click the contract to pin its box, then switch between the two maps to read volume and open interest for the same contract. The volume map is part of the free version.</p>
+    </div>
+
+    <h2 class="q" id="support-resistance">Are strikes with high open interest support and resistance?</h2>
+    <p class="aka">Also asked as: open interest support and resistance, options levels</p>
+    <p class="answer">Sometimes, but the number of contracts alone does not make a level. What can make a strike act as support or resistance is the hedging of market makers, and that depends on gamma, which is largest near the stock price. Gamma exposure (GEX) is therefore a better guide than raw open interest, and even GEX levels only describe tendencies.</p>
+    <p>A contract far from the stock price has little gamma, so even a large position there causes little hedging when the stock moves. The same open interest close to the stock price, and close to expiry, causes much more. This is why the strike with the most open interest and the strike with the most gamma exposure often differ.</p>
+    <p class="example-h">Example: SPY on 30 November 2026</p>
+    <p>On the put side, open interest and gamma exposure pointed to the same strike. The 700 put held the most open puts over all expiries, 343,394 contracts, and was also the put wall, 4.6% below the price of $734.10. On the call side, they differed. The 775 call held the most open calls, 200,201, but it sat 5.6% above the price, where gamma is small. The 750 call, with 136,783 contracts and 2.2% above the price, carried more gamma exposure and was the call wall.</p>
+
+    <h2 class="q" id="call-wall-put-wall">What are the call wall, the put wall and the gamma flip?</h2>
+    <p class="aka">Also asked as: call wall put wall meaning, gamma flip, zero gamma level</p>
+    <p class="answer">The call wall is the strike above the stock price with the largest call gamma exposure, the put wall the strike below the stock price with the largest put gamma exposure. The gamma flip is the stock price at which the total gamma exposure changes sign. Above it, hedging tends to calm moves. Below it, hedging can speed them up.</p>
+    <p>Gamma exposure is calculated per contract as gamma &times; open interest &times; 100 &times; the share price squared &times; 1%. The result is the dollar amount of stock that market makers would have to trade for a 1% move. The usual assumption is that market makers are long the calls and short the puts, so call GEX counts as positive and put GEX as negative. Near the walls, the hedging flows are largest, which is why many traders watch them as levels that price may react to, especially close to expiry.</p>
+    <p class="example-h">Example: SPY on 30 November 2026</p>
+    <p>The gamma flip was at 736.83, just above the price of $734.10, so SPY traded 0.4% below it, in the zone where hedging can speed moves up. The total gamma exposure was &minus;$1.07 billion per 1% move. The put wall was at 700, 4.6% below the price, and the call wall at 750, 2.2% above it.</p>
+    <figure class="ans-shot"><img class="shot" src="../img/answers/gex-map.png" width="1400" height="768" alt="OptionsCone gamma exposure map for SPY on 30 November 2026, with the call wall at 750, the put wall at 700 and the gamma flip at 736.83." loading="lazy"><figcaption>The gamma exposure map for SPY in OptionsCone Pro, with the walls and the gamma flip as lines.</figcaption></figure>
+    <div class="inapp">
+      <p class="inapp-h">In OptionsCone</p>
+      <p>The gamma exposure map is part of OptionsCone Pro. It colors every contract by its gamma exposure, draws the call wall, the put wall and the gamma flip as lines across the chart, and shows the total over all expiries per strike along the price axis. The <a href="../gex-gamma-exposure.html">GEX guide</a> explains how to read it in detail.</p>
+    </div>
+
+    <h2 class="q" id="open-interest-updates">Why does open interest not change during the day?</h2>
+    <p class="aka">Also asked as: when is open interest updated</p>
+    <p class="answer">Open interest is counted once a day. The Options Clearing Corporation tallies the open contracts after the close and the number is published before the next session, so the open interest you see during the day is the count from the previous close. Only volume shows what is happening today.</p>
+    <p>This matters when you read the two together. A contract with large volume this morning shows its new positions in tomorrow's open interest. It also means that every level based on open interest, including the gamma walls, rests on the previous day's positions. The walls can still move during the day, because gamma changes with the share price and with implied volatility.</p>
+    <div class="inapp">
+      <p class="inapp-h">In OptionsCone</p>
+      <p>Every download shows open interest as of the previous close and volume up to the time of the download. The date of the data sits above the chart.</p>
+    </div>
+
+    <h2 class="q" id="max-pain">What is max pain, and does it predict where a stock closes?</h2>
+    <p class="aka">Also asked as: max pain options, max pain calculator</p>
+    <p class="answer">Max pain is the strike at which all open options of one expiry would be worth the least at expiration, calculated from open interest. It summarizes where the open interest of that expiry sits. It describes positions and does not forecast the closing price.</p>
+    <p>The idea behind it is that option sellers, often market makers, profit when as many options as possible expire worthless. To calculate it, you take each possible closing price, add up what every open call and put of that expiry would be worth at that price, and pick the price where the total is smallest. Market makers hedge most of their positions, so they have no need for the stock to close at max pain, and a single large trade can move the number from one day to the next.</p>
+    <div class="inapp">
+      <p class="inapp-h">In OptionsCone</p>
+      <p>OptionsCone does not calculate max pain. The open interest map shows the positions it is calculated from, for every expiry at once, and the gamma exposure map shows which of them matter most for hedging.</p>
+    </div>
+
+    <h2>See where the positions sit on your own tickers</h2>
+    <p>Download any US stock or ETF with listed options and see open interest, volume and spreads for every strike and expiry in one picture.</p>
+    <p><a class="btn primary" href="https://licence.optionscone.com/get/free">Download for Windows</a></p>
+
+    <h2>Related</h2>
+    <ul class="related">
+      <li><a href="../gex-gamma-exposure.html">Gamma exposure (GEX)</a>: how dealer hedging can damp or amplify moves, with an SPY example.</li>
+      <li><a href="../options-probability-calculator.html">Options probability calculator</a>: how likely each strike is to be touched or to finish in the money.</li>
+      <li><a href="../expected-move-calculator.html">Expected move calculator</a>: the range option prices imply for each expiry.</li>
+    </ul>
+    <p class="fine" style="margin-top:44px">Open interest, volume and gamma exposure describe positions and trading. They are not forecasts. META and SPY serve only as examples, and the same steps work for any stock or ETF with listed options. Nothing on this page is a recommendation to buy or sell these securities or their options.</p>
+  </article>
+
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="about-row">
+      <img class="about-pic" src="/img/nikolai-alexander.jpg" width="114" height="170" alt="Nikolai Alexander">
+      <div class="about-text">
+        <p class="about"><strong>About.</strong> Nikolai Alexander. I studied business and econometrics, worked in biotech as product lead and later associate commercial director, and have done quantitative research on financial markets for more than ten years. Today I advise on data analytics and teach statistical methods up to PhD level, and I&nbsp;build research tools for market analysis.</p>
+        <div class="about-links">
+          <p><a href="../">Home</a> &middot; <a href="../use-cases.html">Use cases</a> &middot; <a href="../manual.html">Manual</a> &middot; <a href="../methods.html">Methods</a> &middot; <a href="../changelog.html">What&#39;s new</a> &middot; <a href="mailto:research@nikolai-alexander.com">Report a problem</a></p>
+          <p><a href="/OptionsCone/legal.html" rel="nofollow">Legal notice</a> &middot; <a href="https://billing.stripe.com/p/login/eVqbJ14of3vwabb4NSbII00" rel="nofollow">Cancel subscription here</a></p>
+          <p>Not financial advice.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

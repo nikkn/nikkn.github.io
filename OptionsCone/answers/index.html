@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="max-image-preview:large">
+<title>Options questions answered: chains, IV, odds and costs</title>
+<meta name="description" content="Options questions answered: how to read an option chain, open interest, implied volatility, probabilities and bid-ask spreads, in 34 short answers.">
+<link rel="canonical" href="https://nikolai-alexander.com/OptionsCone/answers/">
+<link rel="icon" href="../brand/favicon-16.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../brand/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Options questions answered: chains, IV, odds and costs">
+<meta property="og:description" content="How to read an option chain, open interest, implied volatility, probabilities and bid-ask spreads. 34 short answers with the details and real data.">
+<meta property="og:url" content="https://nikolai-alexander.com/OptionsCone/answers/">
+<meta property="og:image" content="https://nikolai-alexander.com/OptionsCone/img/answers/chain-map.png">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="768">
+<meta property="og:image:alt" content="An option chain drawn as a heatmap on the price chart: every strike and expiry up to six months out as a colored dot.">
+<meta property="og:site_name" content="OptionsCone">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css?v=16">
+<style>
+  .byline { font-size: 14px; color: var(--ink-3); margin: 0 0 22px; }
+  .prose h2.topic { margin-top: 48px; }
+  .topic-lede { color: var(--ink-2); margin: -4px 0 10px; }
+  .qlist { padding-left: 1.3em; margin: 0 0 8px; }
+  .qlist li { margin: 0 0 6px; }
+  .pro-tag { font-size: 12px; color: var(--ink-3); }
+  .related { list-style: none; padding: 0; }
+  .related li { margin: 0 0 10px; }
+  .about-row { display: flex; gap: 28px; align-items: stretch; max-width: 760px; }
+  .about-text { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; }
+  .about-text .about { font-size: 14.5px; line-height: 1.5; color: var(--ink-2); margin: -4px 0 12px; }
+  .about-text .about strong { font-size: 16px; }
+  .about-links p:last-child { margin-bottom: 0; }
+  .about-pic { flex: none; width: 3cm; height: 4.5cm; object-fit: cover; border-radius: 6px; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Options questions answered",
+  "description": "How to read an option chain, open interest, implied volatility, probabilities and bid-ask spreads. 34 short answers with the details and real data.",
+  "url": "https://nikolai-alexander.com/OptionsCone/answers/",
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "author": {"@type": "Person", "name": "Nikolai Alexander", "url": "https://nikolai-alexander.com/#about"},
+  "mainEntity": {
+    "@type": "ItemList",
+    "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "Analyzing option chains without a spreadsheet", "url": "https://nikolai-alexander.com/OptionsCone/answers/analyze-option-chains.html"},
+      {"@type": "ListItem", "position": 2, "name": "Open interest, volume and walls: where the positions sit", "url": "https://nikolai-alexander.com/OptionsCone/answers/open-interest-volume-walls.html"},
+      {"@type": "ListItem", "position": 3, "name": "Is the option cheap or expensive?", "url": "https://nikolai-alexander.com/OptionsCone/answers/implied-volatility-cheap-expensive.html"},
+      {"@type": "ListItem", "position": 4, "name": "Picking a strike and an expiry", "url": "https://nikolai-alexander.com/OptionsCone/answers/strike-expiry-probabilities.html"},
+      {"@type": "ListItem", "position": 5, "name": "Liquidity and trading costs", "url": "https://nikolai-alexander.com/OptionsCone/answers/option-liquidity-spreads.html"}
+    ]
+  }
+}
+</script>
+<script data-goatcounter="https://optionscone.goatcounter.com/count" async src="../count.js"></script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../"><picture><source media="(prefers-color-scheme: dark)" srcset="../brand/optionscone-wordmark-dark.svg"><img src="../brand/optionscone-wordmark-light.svg" alt="OptionsCone" width="183" height="34"></picture></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../">Home</a>
+      <a href="../use-cases.html">Use cases</a>
+      <a href="../manual.html">Manual</a>
+      <a href="../methods.html">Methods</a>
+      <a href="../accuracy.html">Accuracy</a>
+      <a href="../answers/" aria-current="page">Answers</a>
+      <a class="btn small primary" href="https://licence.optionscone.com/get/free">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<div class="doc">
+
+  <nav class="toc" aria-label="On this page">
+    <p>On this page</p>
+    <ul>
+      <li><a href="#option-chains">Option chains</a></li>
+      <li><a href="#positions">Open interest and volume</a></li>
+      <li><a href="#implied-volatility">Implied volatility</a></li>
+      <li><a href="#strikes-expiries">Strikes and expiries</a></li>
+      <li><a href="#trading-costs">Trading costs</a></li>
+      <li><a href="#guides">Guides and calculators</a></li>
+    </ul>
+  </nav>
+
+  <article class="prose">
+    <h1>Options questions, answered</h1>
+    <p class="byline">By <a href="https://nikolai-alexander.com/#about">Nikolai Alexander</a></p>
+    <p class="lede">Answers to 34 questions traders ask about option chains, open interest, implied volatility, probabilities and trading costs. Each answer starts with the short version and then goes into the details, with real data where it helps. Many of the questions go beyond what a broker's option chain shows on one screen.</p>
+
+    <h2 class="topic" id="option-chains"><a href="analyze-option-chains.html">Analyzing option chains without a spreadsheet</a></h2>
+    <p class="topic-lede">Comparing contracts across expiries without exporting anything.</p>
+    <ol class="qlist">
+      <li><a href="analyze-option-chains.html#export-option-chain">Do I need to export option chains to Excel to analyze them?</a></li>
+      <li><a href="analyze-option-chains.html#all-expiries">How can I see all expiries of an option chain at once?</a></li>
+      <li><a href="analyze-option-chains.html#visualize-option-chain">Is there a way to visualize an option chain as a chart?</a></li>
+      <li><a href="analyze-option-chains.html#premium-per-day">How can I sort every contract by premium per day?</a></li>
+      <li><a href="analyze-option-chains.html#option-chain-columns">Which columns of an option chain matter most, and what do they tell me?</a></li>
+      <li><a href="analyze-option-chains.html#compare-expiries">How do I compare expiration dates before picking one?</a></li>
+    </ol>
+
+    <h2 class="topic" id="positions"><a href="open-interest-volume-walls.html">Open interest, volume and walls</a></h2>
+    <p class="topic-lede">Where the positions sit, what is traded today, and which levels matter for hedging.</p>
+    <ol class="qlist">
+      <li><a href="open-interest-volume-walls.html#open-interest-all-expiries">How can I see open interest across all expiries at once?</a></li>
+      <li><a href="open-interest-volume-walls.html#high-open-interest">What does high open interest at a strike tell me?</a></li>
+      <li><a href="open-interest-volume-walls.html#volume-vs-open-interest">What is the difference between volume and open interest?</a></li>
+      <li><a href="open-interest-volume-walls.html#new-positions">How can I tell whether new option positions are being opened?</a></li>
+      <li><a href="open-interest-volume-walls.html#support-resistance">Are strikes with high open interest support and resistance?</a></li>
+      <li><a href="open-interest-volume-walls.html#call-wall-put-wall">What are the call wall, the put wall and the gamma flip?</a></li>
+      <li><a href="open-interest-volume-walls.html#open-interest-updates">Why does open interest not change during the day?</a></li>
+      <li><a href="open-interest-volume-walls.html#max-pain">What is max pain, and does it predict where a stock closes?</a></li>
+    </ol>
+
+    <h2 class="topic" id="implied-volatility"><a href="implied-volatility-cheap-expensive.html">Is the option cheap or expensive?</a></h2>
+    <p class="topic-lede">Implied volatility, the skew, earnings and the question every seller asks.</p>
+    <ol class="qlist">
+      <li><a href="implied-volatility-cheap-expensive.html#iv-all-strikes-expiries">How can I see implied volatility for every strike and expiry at once?</a></li>
+      <li><a href="implied-volatility-cheap-expensive.html#highest-iv">How can I find the options with the highest implied volatility?</a></li>
+      <li><a href="implied-volatility-cheap-expensive.html#iv-high-or-low">How do I know whether implied volatility is high or low?</a></li>
+      <li><a href="implied-volatility-cheap-expensive.html#implied-vs-realized">Can I compare implied volatility with how much the stock actually moved?</a></li>
+      <li><a href="implied-volatility-cheap-expensive.html#skew">Why do puts below the stock price have higher implied volatility than calls?</a></li>
+      <li><a href="implied-volatility-cheap-expensive.html#iv-crush">What happens to implied volatility before and after earnings?</a></li>
+      <li><a href="implied-volatility-cheap-expensive.html#overpriced">Does high implied volatility mean an option is overpriced?</a></li>
+    </ol>
+
+    <h2 class="topic" id="strikes-expiries"><a href="strike-expiry-probabilities.html">Picking a strike and an expiry</a></h2>
+    <p class="topic-lede">Probabilities, delta, premium per day and the move the market expects.</p>
+    <ol class="qlist">
+      <li><a href="strike-expiry-probabilities.html#probability-every-strike">How can I see the chance of every strike being touched before expiration?</a></li>
+      <li><a href="strike-expiry-probabilities.html#touch-vs-expiry">What is the difference between the probability of touching a strike and of expiring beyond it?</a></li>
+      <li><a href="strike-expiry-probabilities.html#delta-probability">Is delta the probability of expiring in the money?</a></li>
+      <li><a href="strike-expiry-probabilities.html#premium-for-risk">How can I find the strike that pays the most for the risk I accept?</a></li>
+      <li><a href="strike-expiry-probabilities.html#weekly-vs-monthly">Do weekly or monthly options pay more per day?</a></li>
+      <li><a href="strike-expiry-probabilities.html#accuracy">How accurate are the probabilities from option prices?</a></li>
+      <li><a href="strike-expiry-probabilities.html#expected-move">How big a move does the market expect by expiration?</a></li>
+    </ol>
+
+    <h2 class="topic" id="trading-costs"><a href="option-liquidity-spreads.html">Liquidity and trading costs</a></h2>
+    <p class="topic-lede">The bid-ask spread, limit prices and where the liquid contracts are.</p>
+    <ol class="qlist">
+      <li><a href="option-liquidity-spreads.html#spread-every-contract">How can I see the bid-ask spread of every option contract at once?</a></li>
+      <li><a href="option-liquidity-spreads.html#wide-spread">What counts as a wide bid-ask spread for options?</a></li>
+      <li><a href="option-liquidity-spreads.html#round-trip-cost">How much does the bid-ask spread cost me on a round trip?</a></li>
+      <li><a href="option-liquidity-spreads.html#limit-price">Where should I set the limit price on an option order?</a></li>
+      <li><a href="option-liquidity-spreads.html#most-liquid">Which strikes and expiries are the most liquid?</a></li>
+      <li><a href="option-liquidity-spreads.html#far-options">Why are bid-ask spreads so wide on cheap far out-of-the-money options?</a></li>
+    </ol>
+
+    <h2 class="topic" id="guides">Guides and calculators</h2>
+    <p class="topic-lede">Step-by-step guides for the common option-selling strategies, each worked through on a real option chain.</p>
+    <ul class="related">
+      <li><a href="../covered-call.html">Covered calls</a>: how to find the strike that pays the most.</li>
+      <li><a href="../cash-secured-put.html">Cash secured puts</a>: how to earn the premium without getting assigned.</li>
+      <li><a href="../put-credit-spread.html">Put credit spreads</a>: how to sell premium with defined risk.</li>
+      <li><a href="../gex-gamma-exposure.html">Gamma exposure (GEX)</a>: how dealer hedging can damp or amplify moves.</li>
+      <li>The wheel strategy on <a href="../nvda-wheel-strategy.html">NVDA</a>, <a href="../aapl-wheel-strategy.html">AAPL</a> and <a href="../amd-wheel-strategy.html">AMD</a>: how often the puts expired worthless, and how fast assigned shares came back.</li>
+      <li><a href="../options-probability-calculator.html">Options probability calculator</a>: how likely each strike is to be touched or to finish in the money.</li>
+      <li><a href="../expected-move-calculator.html">Expected move calculator</a>: the range option prices imply for each expiry.</li>
+    </ul>
+
+    <h2>Look up the answers on your own tickers</h2>
+    <p>OptionsCone is a free desktop app for Windows. Download any US stock or ETF with listed options and see every strike and expiry in one picture: probabilities, premium per day, implied volatility, open interest, volume and spreads.</p>
+    <p><a class="btn primary" href="https://licence.optionscone.com/get/free">Download for Windows</a></p>
+    <p class="fine" style="margin-top:44px">Option prices, implied volatility and probabilities describe what the market prices in. They are not forecasts. Nothing on these pages is a recommendation to buy or sell any security.</p>
+  </article>
+
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="about-row">
+      <img class="about-pic" src="/img/nikolai-alexander.jpg" width="114" height="170" alt="Nikolai Alexander">
+      <div class="about-text">
+        <p class="about"><strong>About.</strong> Nikolai Alexander. I studied business and econometrics, worked in biotech as product lead and later associate commercial director, and have done quantitative research on financial markets for more than ten years. Today I advise on data analytics and teach statistical methods up to PhD level, and I&nbsp;build research tools for market analysis.</p>
+        <div class="about-links">
+          <p><a href="../">Home</a> &middot; <a href="../use-cases.html">Use cases</a> &middot; <a href="../manual.html">Manual</a> &middot; <a href="../methods.html">Methods</a> &middot; <a href="../changelog.html">What&#39;s new</a> &middot; <a href="mailto:research@nikolai-alexander.com">Report a problem</a></p>
+          <p><a href="/OptionsCone/legal.html" rel="nofollow">Legal notice</a> &middot; <a href="https://billing.stripe.com/p/login/eVqbJ14of3vwabb4NSbII00" rel="nofollow">Cancel subscription here</a></p>
+          <p>Not financial advice.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
