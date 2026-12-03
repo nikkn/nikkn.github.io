@@ -120,6 +120,16 @@ details.acc[open] > summary::after { content: "\2212"; }
 .buy-facts li { margin: 0 0 4px; }
 @media (max-width: 860px) { .buy-row { grid-template-columns: 1fr; } }
 .marks li::before { content: counter(m, upper-alpha); }
+.steps-2 { grid-template-columns: 1fr 1fr; gap: 18px 36px; }
+.pos-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 600px); gap: 36px; align-items: start; margin-top: 34px; }
+.steps-3 { counter-reset: s 2; margin: 0; }
+.shot-pos { margin: 0; }
+.pos-list { margin: 14px 0 0; padding-left: 18px; display: grid; gap: 8px; color: var(--ink-2); }
+.pos-list strong { color: var(--ink); }
+.steps .pos-list li { counter-increment: none; padding-left: 2px; list-style: disc; }
+.steps .pos-list li::before { content: none; }
+.shot-pos img { display: block; width: 100%; height: auto; }
+@media (max-width: 860px) { .steps-2, .pos-row { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -132,7 +142,7 @@ details.acc[open] > summary::after { content: "\2212"; }
       <a href="use-cases.html">Use cases</a>
       <a href="manual.html">Manual</a>
       <a href="methods.html">Methods</a>
-      <a href="accuracy.html">Accuracy</a>
+      <a href="accuracy.html">Test results</a>
       <a href="answers/">Answers</a>
       <a class="btn small primary" href="https://licence.optionscone.com/get/free">Download</a>
     </nav>
@@ -152,7 +162,7 @@ details.acc[open] > summary::after { content: "\2212"; }
     <p class="btn-note install-note">Windows may show a warning when you install, as it does for many new apps. Click <em>More info</em>, then <em>Run anyway</em>.</p>
     <div class="new-in">
       <p class="new-in-h">New in 1.6: Positions</p>
-      <p>Users asked for a way to keep track of their positions after the trade, so it&#39;s part of the latest release. Enter the legs with your prices, save the position and see its profit or loss on the dates to expiry, with a payoff graph. <em class="pro">Pro</em> adds the expected P&amp;L on each date. <a href="changelog.html#v1-6">What&#39;s new</a></p>
+      <p>Users asked for a way to keep track of their positions after the trade. This is now part of the latest release. Enter the legs with your prices, save the position and see its profit or loss on the dates to expiry, with a payoff graph. <em class="pro">Pro</em> adds the expected P&amp;L on each date. <a href="changelog.html#v1-6">What&#39;s new</a></p>
     </div>
   </div>
 
@@ -166,36 +176,31 @@ details.acc[open] > summary::after { content: "\2212"; }
   </div>
 
   <section>
-    <p class="eyebrow">What you see</p>
-    <h2>Option chain heatmaps on the price chart</h2>
-    <div class="grid3">
-      <div class="card">
-        <h3>The cone</h3>
-        <p>Every dot is a listed contract. The color behind it is the probability that the price touches that strike before that expiry: dark near the money, fading to pale where a touch becomes unlikely. The cone widens with time because the price has longer to travel.</p>
-      </div>
-      <div class="card">
-        <h3>Three models</h3>
-        <p><span class="swatch" style="background:var(--track)"></span><strong>Implied</strong>: from the option prices, with each contract's own volatility.<br>
-        <span class="swatch" style="background:var(--m10)"></span><strong>10y</strong>: industry-standard probability models built on the stock&#39;s realized moves of the last ten years. <em class="pro">Pro</em><br>
-        <span class="swatch" style="background:var(--mad)"></span><strong>Adaptive</strong>: builds on these models and adds what history misses: today&#39;s conditions, the events ahead and how the stock typically responds to them. <em class="pro">Pro</em></p>
-        <p>Both realized models are tested against what actually happened (<a href="#accuracy">see the results</a>).</p>
-      </div>
-      <div class="card">
-        <h3>Contour lines</h3>
-        <p>Pick a probability and each model draws a line through the listed strikes that match it at every expiry, above and below spot. Where the lines separate, the market and the stock's realized moves disagree.</p>
-      </div>
-    </div>
-    <figure class="shot" style="margin:34px 0 14px">
-      <a href="img/features.png?v=7"><img src="img/features-annotated.png?v=7" width="1555" height="928" loading="lazy" alt="OptionsCone Pro showing Apple (AAPL): the shortlist of puts with the most premium per day, the second one selected with its tooltip, the implied 30% touch contour, volatility badges, earnings stars, a moving average and the readout of a candle."></a>
-    </figure>
-    <ol class="marks">
-      <li><strong>Shortlist.</strong> The ten contracts that best fit a goal, such as the most premium per day, within your limits. With Pro, the goals include the highest expected value and the least risk per premium.</li>
-      <li><strong>Price chart.</strong> Two moving averages, trend and horizontal lines, daily or weekly candles and ten years of history, with the open, high, low and close of the day under the pointer.</li>
-      <li><strong>Contour lines.</strong> The strikes that match your chosen probability of a touch or of finishing beyond the strike, at every expiry, one line per model.</li>
-      <li><strong>Expiry badges.</strong> The implied volatility of each expiry, and how it compares with the stock&#39;s realized volatility.</li>
-      <li><strong>Selected contract.</strong> Click a dot or a shortlist row and its tooltip stays open: touch and expire probabilities, implied volatility, spread and more, depending on the map. Pro adds maps for potential opportunities and for the risk you take on.</li>
-      <li><strong>Earnings dates.</strong> Filled where confirmed, hollow where projected; an expiry that spans a report prices a different risk.</li>
+    <p class="eyebrow">How it works</p>
+    <h2>From the option chain to your position</h2>
+    <ol class="steps steps-2">
+      <li><strong>Read the cone.</strong> Every dot is a listed contract on the price chart. Its color shows the map you pick: touch and expiry probabilities, implied volatility, open interest, spreads or time value, and with Pro the realized odds, expected value and risk per premium. Contour lines connect the strikes that match your probability at every expiry, one line per model: implied from the option prices, and with Pro the 10-year and adaptive realized odds, both <a href="#accuracy">tested against what actually happened</a>.</li>
+      <li><strong>Pick from the shortlist.</strong> The shortlist ranks the ten contracts that best fit a goal within your limits, such as the most premium per day for a given touch probability and days to expiry. With Pro, the goals include the highest expected value and the least risk per premium. Click a row and its tooltip shows the probabilities, implied volatility, spread and more.</li>
     </ol>
+    <figure class="shot" style="margin:26px 0 0">
+      <img src="img/features.png?v=7" width="1555" height="928" loading="lazy" alt="OptionsCone Pro showing Apple (AAPL): the shortlist of puts with the most premium per day, the second one selected with its tooltip, the implied 30% touch contour, volatility badges, earnings stars, a moving average and the readout of a candle.">
+    </figure>
+    <div class="pos-row">
+      <ol class="steps steps-3">
+        <li><strong>Track your position.</strong> Enter the legs with your prices, save the position and see its profit or loss on the dates to expiry, with a payoff graph.
+          <ul class="pos-list">
+            <li><strong>P&amp;L if the price stays put:</strong> one scenario, for each date to expiry.</li>
+            <li><strong>Expected P&amp;L</strong> <em class="pro">Pro</em>: the average over all likely prices on that date.</li>
+            <li><strong>Payoff graph:</strong> one line per date, with the price today and the price under your pointer.</li>
+            <li><strong>80% range</strong> <em class="pro">Pro</em>: red ticks where 80% of prices are likely to lie on that date.</li>
+            <li><strong>Saved positions:</strong> save each position under a name and open it again later.</li>
+          </ul>
+        </li>
+      </ol>
+      <figure class="shot shot-pos">
+        <a href="img/position.png?v=1"><img src="img/position.png?v=1" width="1086" height="1000" loading="lazy" alt="OptionsCone Pro position for an Apple (AAPL) put ratio spread: the legs with their prices, the profit or loss on each date to expiry if the price stays where it is and the expected P&amp;L, and the payoff graph for each date with the range where 80% of prices are likely to lie."></a>
+      </figure>
+    </div>
   </section>
 
   <section id="use">
@@ -236,7 +241,7 @@ details.acc[open] > summary::after { content: "\2212"; }
     <div class="grid2">
       <div>
         <p class="eyebrow">The approach</p>
-        <h2>Every short option carries risk.<br>It deserves due diligence.</h2>
+        <h2>Every short option carries risk and deserves due diligence.</h2>
         <p>Most tools show you the numbers. OptionsCone puts them in context, contract by contract: what the market prices, what the stock itself supports, and what selling is worth.</p>
         <p>Each download pulls the full option chain and the stock&#39;s price history, checks every quote and solves each contract&#39;s volatility with a model for American options that accounts for dividends. Impossible quotes are removed and doubtful ones flagged, and a data quality report shows how many passed. Nothing is hidden behind a score.</p>
         <p>For a single download of SPY, that means more than 3,000 contracts and ten years of price history, around 37,000 quality checks and more than 118,000 figures behind the cone. That takes a moment, and it should.</p>
@@ -258,11 +263,11 @@ details.acc[open] > summary::after { content: "\2212"; }
     <div class="prose">
       <div>
         <p class="eyebrow">Get started</p>
-        <h2>Three steps</h2>
+        <h2>Install and run your first download</h2>
         <ol class="steps">
           <li><strong>Download</strong> <a href="https://licence.optionscone.com/get/free"><code>OptionsCone-Setup.exe</code></a> and run it. It installs in a few seconds. If Windows warns about an unknown app, click <em>More info</em>, then <em>Run anyway</em>.</li>
           <li><strong>Type a ticker</strong>, for example <code>AAPL</code>, and press <em>download</em>. The first download takes up to a minute: OptionsCone checks every quote and reads the stock&#39;s history before it draws anything.</li>
-          <li><strong>Read the cone.</strong> Set the probability you care about and compare the three lines. The <a href="manual.html">manual</a> explains every control.</li>
+          <li><strong>Read the cone</strong> as described above. The <a href="manual.html">manual</a> explains every control.</li>
         </ol>
       </div>
     </div>
@@ -277,7 +282,7 @@ details.acc[open] > summary::after { content: "\2212"; }
 
   <section id="accuracy">
     <p class="eyebrow">Accuracy</p>
-    <h2>Built to be tested</h2>
+    <h2>Regularly tested against what actually happened</h2>
     <p class="prose" style="max-width:none">We checked the adaptive model against what actually happened, on rolling test dates from 2016 to 2026: 448 S&amp;P 500 stocks, 12 ETFs, gold and silver, terms from two weeks to six months. On each date the models only saw the data known that day.</p>
     <div class="acc-stats">
       <div class="acc-stat"><div class="acc-num">0.27</div><p class="acc-lab">points average miss between predicted and real rates at expiry. For touch: 0.73</p></div>
