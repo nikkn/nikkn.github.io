@@ -1,24 +1,72 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://nikolai-alexander.com/OptionsCone/</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://nikolai-alexander.com/OptionsCone/use-cases.html</loc><lastmod>2026-11-16</lastmod></url>
-  <url><loc>https://nikolai-alexander.com/OptionsCone/manual.html</loc><lastmod>2026-12-01</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://nikolai-alexander.com/OptionsCone/</loc><lastmod>2026-12-01</lastmod>
+    <image:image><image:loc>https://nikolai-alexander.com/OptionsCone/img/avgo/cone-p.png</image:loc></image:image>
+    <image:image><image:loc>https://nikolai-alexander.com/OptionsCone/img/avgo/cone-iv.png</image:loc></image:image>
+    <image:image><image:loc>https://nikolai-alexander.com/OptionsCone/img/avgo/cone-tv.png</image:loc></image:image>
+    <image:image><image:loc>https://nikolai-alexander.com/OptionsCone/img/avgo/cone-gap.png?v=7</image:loc></image:image>
+    <image:image><image:loc>https://nikolai-alexander.com/OptionsCone/img/avgo/cone-ev.png?v=7</image:loc></image:image>
+    <image:image><image:loc>https://nikolai-alexander.com/OptionsCone/img/avgo/cone-xl.png?v=7</image:loc></image:image>
+    <image:image><image:loc>https://nikolai-alexander.com/OptionsCone/img/features.png?v=7</image:loc></image:image>
+    <image:image><image:loc>https://nikolai-alexander.com/OptionsCone/img/position.png?v=1</image:loc></image:image>
+    <image:image><image:loc>https://nikolai-alexander.com/OptionsCone/img/pro-gex-spy.png</image:loc></image:image>
+  </url>
+  <url><loc>https://nikolai-alexander.com/OptionsCone/use-cases.html</loc><lastmod>2026-11-16</lastmod>
+    <image:image><image:loc>https://nikolai-alexander.com/OptionsCone/img/guides/thumb-covered-call.webp</image:loc></image:image>
+    <image:image><image:loc>https://nikolai-alexander.com/OptionsCone/img/guides/thumb-cash-secured-put.webp</image:loc></image:image>
+    <image:image><image:loc>https://nikolai-alexander.com/OptionsCone/img/guides/thumb-put-credit-spread.webp</image:loc></image:image>
+    <image:image><image:loc>https://nikolai-alexander.com/OptionsCone/img/guides/thumb-gex.webp</image:loc></image:image>
+    <image:image><image:loc>https://nikolai-alexander.com/OptionsCone/img/chart-levels.png</image:loc></image:image>
+    <image:image><image:loc>https://nikolai-alexander.com/OptionsCone/img/chart-oi.png</image:loc></image:image>
+  </url>
+  <url><loc>https://nikolai-alexander.com/OptionsCone/manual.html</loc><lastmod>2026-12-01</lastmod>
+    <image:image><image:loc>https://nikolai-alexander.com/OptionsCone/img/chart-p.png</image:loc></image:image>
+    <image:image><image:loc>https://nikolai-alexander.com/OptionsCone/img/table.png</image:loc></image:image>
+  </url>
   <url><loc>https://nikolai-alexander.com/OptionsCone/accuracy.html</loc><lastmod>2026-11-14</lastmod></url>
   <url><loc>https://nikolai-alexander.com/OptionsCone/methods.html</loc><lastmod>2026-11-12</lastmod></url>
-  <url><loc>https://nikolai-alexander.com/OptionsCone/covered-call.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://nikolai-alexander.com/OptionsCone/cash-secured-put.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://nikolai-alexander.com/OptionsCone/covered-call.html</loc><lastmod>2026-12-01</lastmod>
+    <image:image><image:loc>https://nikolai-alexander.com/OptionsCone/img/guides/cc-time-value.png</image:loc></image:image>
+  </url>
+  <url><loc>https://nikolai-alexander.com/OptionsCone/cash-secured-put.html</loc><lastmod>2026-12-01</lastmod>
+    <image:image><image:loc>https://nikolai-alexander.com/OptionsCone/img/guides/csp-chart-probability.png</image:loc></image:image>
+  </url>
   <url><loc>https://nikolai-alexander.com/OptionsCone/aapl-wheel-strategy.html</loc><lastmod>2026-11-19</lastmod></url>
   <url><loc>https://nikolai-alexander.com/OptionsCone/amd-wheel-strategy.html</loc><lastmod>2026-11-19</lastmod></url>
   <url><loc>https://nikolai-alexander.com/OptionsCone/nvda-wheel-strategy.html</loc><lastmod>2026-11-19</lastmod></url>
-  <url><loc>https://nikolai-alexander.com/OptionsCone/options-probability-calculator.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://nikolai-alexander.com/OptionsCone/expected-move-calculator.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://nikolai-alexander.com/OptionsCone/put-credit-spread.html</loc><lastmod>2026-11-19</lastmod></url>
-  <url><loc>https://nikolai-alexander.com/OptionsCone/gex-gamma-exposure.html</loc><lastmod>2026-10-24</lastmod></url>
+  <url><loc>https://nikolai-alexander.com/OptionsCone/options-probability-calculator.html</loc><lastmod>2026-12-01</lastmod>
+    <image:image><image:loc>https://nikolai-alexander.com/OptionsCone/img/tools/prob-avgo-expire.png</image:loc></image:image>
+  </url>
+  <url><loc>https://nikolai-alexander.com/OptionsCone/expected-move-calculator.html</loc><lastmod>2026-12-01</lastmod>
+    <image:image><image:loc>https://nikolai-alexander.com/OptionsCone/img/tools/em-nvda-earnings-dark.png</image:loc></image:image>
+    <image:image><image:loc>https://nikolai-alexander.com/OptionsCone/img/tools/em-spy-light.png</image:loc></image:image>
+  </url>
+  <url><loc>https://nikolai-alexander.com/OptionsCone/put-credit-spread.html</loc><lastmod>2026-11-19</lastmod>
+    <image:image><image:loc>https://nikolai-alexander.com/OptionsCone/img/guides/pcs-break-even.png</image:loc></image:image>
+    <image:image><image:loc>https://nikolai-alexander.com/OptionsCone/img/guides/pcs-volume.png</image:loc></image:image>
+  </url>
+  <url><loc>https://nikolai-alexander.com/OptionsCone/gex-gamma-exposure.html</loc><lastmod>2026-10-24</lastmod>
+    <image:image><image:loc>https://nikolai-alexander.com/OptionsCone/img/guides/gex-spy-dark.png</image:loc></image:image>
+  </url>
   <url><loc>https://nikolai-alexander.com/OptionsCone/changelog.html</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://nikolai-alexander.com/OptionsCone/answers/</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://nikolai-alexander.com/OptionsCone/answers/analyze-option-chains.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://nikolai-alexander.com/OptionsCone/answers/open-interest-volume-walls.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://nikolai-alexander.com/OptionsCone/answers/implied-volatility-cheap-expensive.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://nikolai-alexander.com/OptionsCone/answers/strike-expiry-probabilities.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://nikolai-alexander.com/OptionsCone/answers/option-liquidity-spreads.html</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://nikolai-alexander.com/OptionsCone/answers/analyze-option-chains.html</loc><lastmod>2026-12-01</lastmod>
+    <image:image><image:loc>https://nikolai-alexander.com/OptionsCone/img/answers/chain-map.png</image:loc></image:image>
+    <image:image><image:loc>https://nikolai-alexander.com/OptionsCone/img/answers/shortlist.png?v=3</image:loc></image:image>
+  </url>
+  <url><loc>https://nikolai-alexander.com/OptionsCone/answers/open-interest-volume-walls.html</loc><lastmod>2026-12-01</lastmod>
+    <image:image><image:loc>https://nikolai-alexander.com/OptionsCone/img/answers/oi-map.png?v=2</image:loc></image:image>
+    <image:image><image:loc>https://nikolai-alexander.com/OptionsCone/img/answers/volume-map.png</image:loc></image:image>
+    <image:image><image:loc>https://nikolai-alexander.com/OptionsCone/img/answers/gex-map.png</image:loc></image:image>
+  </url>
+  <url><loc>https://nikolai-alexander.com/OptionsCone/answers/implied-volatility-cheap-expensive.html</loc><lastmod>2026-12-01</lastmod>
+    <image:image><image:loc>https://nikolai-alexander.com/OptionsCone/img/answers/iv-map.png?v=3</image:loc></image:image>
+  </url>
+  <url><loc>https://nikolai-alexander.com/OptionsCone/answers/strike-expiry-probabilities.html</loc><lastmod>2026-12-01</lastmod>
+    <image:image><image:loc>https://nikolai-alexander.com/OptionsCone/img/answers/probability-map.png</image:loc></image:image>
+  </url>
+  <url><loc>https://nikolai-alexander.com/OptionsCone/answers/option-liquidity-spreads.html</loc><lastmod>2026-12-01</lastmod>
+    <image:image><image:loc>https://nikolai-alexander.com/OptionsCone/img/answers/spread-map.png?v=2</image:loc></image:image>
+  </url>
 </urlset>

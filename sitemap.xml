@@ -1,7 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://nikolai-alexander.com/</loc><lastmod>2026-11-12</lastmod></url>
-  <url><loc>https://nikolai-alexander.com/research/</loc><lastmod>2026-11-29</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://nikolai-alexander.com/</loc><lastmod>2026-11-12</lastmod>
+    <image:image><image:loc>https://nikolai-alexander.com/img/cone-iv.png</image:loc></image:image>
+    <image:image><image:loc>https://nikolai-alexander.com/img/cone-gap.png</image:loc></image:image>
+    <image:image><image:loc>https://nikolai-alexander.com/img/cone-vpr.png</image:loc></image:image>
+    <image:image><image:loc>https://nikolai-alexander.com/img/nikolai-alexander.jpg</image:loc></image:image>
+  </url>
+  <url><loc>https://nikolai-alexander.com/research/</loc><lastmod>2026-11-29</lastmod>
+    <image:image><image:loc>https://nikolai-alexander.com/research/img/shorting-leveraged-etfs-thumb.png</image:loc></image:image>
+    <image:image><image:loc>https://nikolai-alexander.com/research/img/stock-market-drop-after-midterms-thumb.png</image:loc></image:image>
+    <image:image><image:loc>https://nikolai-alexander.com/research/img/options-expire-worthless-thumb.png</image:loc></image:image>
+    <image:image><image:loc>https://nikolai-alexander.com/research/img/santa-claus-rally-thumb.png</image:loc></image:image>
+    <image:image><image:loc>https://nikolai-alexander.com/research/img/strangle-roll-premium-thumb.png</image:loc></image:image>
+    <image:image><image:loc>https://nikolai-alexander.com/research/img/strangle-after-a-touch-thumb.png</image:loc></image:image>
+    <image:image><image:loc>https://nikolai-alexander.com/research/img/vix-term-structure-thumb.png</image:loc></image:image>
+    <image:image><image:loc>https://nikolai-alexander.com/research/img/probability-of-touch-thumb.png</image:loc></image:image>
+    <image:image><image:loc>https://nikolai-alexander.com/research/img/xlp-straddles-mean-reversion-thumb.png</image:loc></image:image>
+    <image:image><image:loc>https://nikolai-alexander.com/research/img/presidential-cycle-midterms-thumb.png</image:loc></image:image>
+    <image:image><image:loc>https://nikolai-alexander.com/research/img/spy-0dte-touch-vs-close-thumb.png</image:loc></image:image>
+    <image:image><image:loc>https://nikolai-alexander.com/research/img/delta-vs-itm-probability-thumb.png</image:loc></image:image>
+  </url>
   <url><loc>https://nikolai-alexander.com/research/shorting-leveraged-etfs.html</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://nikolai-alexander.com/research/options-expire-worthless.html</loc><lastmod>2026-11-14</lastmod></url>
   <url><loc>https://nikolai-alexander.com/research/santa-claus-rally.html</loc><lastmod>2026-11-13</lastmod></url>
