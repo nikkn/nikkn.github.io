@@ -117,14 +117,7 @@
   <p>They drift apart the higher the volatility and the longer the time to expiry. For puts, the probability ends up above delta; for calls, below it.</p>
 
   <figure class="viz" id="viz1" aria-label="Chart: probability of finishing in the money for a 30-delta put and a 30-delta call, by days to expiry, at 20%, 50% and 80% implied volatility.">
-    <div class="viz-legend">
-      <span><i style="background:var(--c-iv20)"></i>IV 20%</span>
-      <span><i style="background:var(--c-iv50)"></i>IV 50%</span>
-      <span><i style="background:var(--c-iv80)"></i>IV 80%</span>
-      <span><i class="dash"></i>delta 0.30</span>
-    </div>
-    <div class="viz-panels"><svg id="viz1-put" viewBox="0 0 360 250" role="img"></svg><svg id="viz1-call" viewBox="0 0 360 250" role="img"></svg></div>
-    <div class="viz-tip"></div>
+    <picture><source media="(prefers-color-scheme: dark)" srcset="img/30-delta-itm-probability-by-volatility-and-days-dark.png"><img src="img/30-delta-itm-probability-by-volatility-and-days.png" width="1568" height="620" loading="lazy" style="display:block;width:100%;height:auto" alt="Two charts from the textbook model: the probability that a 30-delta option finishes in the money at 30, 90 and 180 days to expiry, for implied volatility of 20%, 50% and 80%. For the put it lies above 30% and rises with time and volatility, from about 32% to about 51% at 180 days and 80% volatility. For the call it lies below 30% and falls, to about 14% at 180 days and 80% volatility."></picture>
     <figcaption>Probability of finishing in the money for a 30-delta put and a 30-delta call. Textbook model with one volatility for all strikes.</figcaption>
   </figure>
 
@@ -164,13 +157,7 @@
   </ul>
 
   <figure class="viz" id="viz2" aria-label="Chart: probability of finishing in the money for 30-delta puts and calls on SPY, Apple, Broadcom and Bloom Energy, about three months to expiry, with each strike's own volatility and with the skew.">
-    <div class="viz-legend">
-      <span><i class="dot hollow" style="border-color:var(--c-own)"></i>Without skew (what brokers show)</span>
-      <span><i class="dot" style="background:var(--c-skew)"></i>With skew</span>
-      <span><i class="dash"></i>delta 0.30</span>
-    </div>
-    <div class="viz-panels"><svg id="viz2-put" viewBox="0 0 360 230" role="img"></svg><svg id="viz2-call" viewBox="0 0 360 230" role="img"></svg></div>
-    <div class="viz-tip"></div>
+    <picture><source media="(prefers-color-scheme: dark)" srcset="img/30-delta-itm-probability-with-and-without-skew-dark.png"><img src="img/30-delta-itm-probability-with-and-without-skew.png" width="1568" height="579" loading="lazy" style="display:block;width:100%;height:auto" alt="Two charts: probability of finishing in the money for 30-delta puts and calls on SPY, Apple, Broadcom and Bloom Energy, 95 days to expiry, option chains of 12 October 2026, without skew (what brokers show) and with skew. The SPY put falls from about 33% without skew to about 22% with skew and the SPY call rises from about 28% to about 33%; for Apple, Broadcom and Bloom Energy the two are close."></picture>
     <figcaption>Probability of finishing in the money for 30-delta options, 95 days to expiry (15 January 2027). Option chains from 12 October 2026.</figcaption>
   </figure>
 
@@ -389,6 +376,7 @@ function tipFor(fig) {
 
 // Chart 1: textbook model, 30-delta put and call by days to expiry
 (function () {
+  if (!document.getElementById('viz1-put')) return;  // shown as a picture
   const fig = document.getElementById('viz1'), tip = tipFor(fig);
   const L = 44, R = 64, T = 30, B = 36, W = 360, H = 250;
   const xs = d => L + (d - 30) / (180 - 30) * (W - L - R);
@@ -421,6 +409,7 @@ function tipFor(fig) {
 
 // Chart 2: real chains, 30-delta, about 95 days
 (function () {
+  if (!document.getElementById('viz2-put')) return;  // shown as a picture
   const fig = document.getElementById('viz2'), tip = tipFor(fig);
   const names = { SPY: 'SPY', AAPL: 'Apple', AVGO: 'Broadcom', BE: 'Bloom Energy' };
   const order = ['SPY', 'AAPL', 'AVGO', 'BE'];
