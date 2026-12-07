@@ -218,3 +218,11 @@ a.map:hover { border-color: var(--ink-3); }
 .guide-card .g-more { color: var(--accent); font-weight: 600; }
 .doc h2.uc-first { margin-top: 0; padding-top: 0; font-size: clamp(26px, 3.6vw, 32px); }
 .uc-guides { padding-top: 8px; margin-top: 0; border-top: 0; }
+/* Home Pro section: the three Pro maps as the top of their cards, then GEX */
+.pic-card .map { margin: 0 0 16px; }
+.pro-gex { margin-top: 8px; }
+.pro-gex .sub-h { margin-top: 48px; }
+.pro-gex + .pro-cards { margin-top: 40px; }
+/* Home hero maps: cards like the Pro cards */
+.hero-maps { gap: 28px; }
+@media (max-width: 860px) { .hero-maps { grid-template-columns: 1fr; } }
