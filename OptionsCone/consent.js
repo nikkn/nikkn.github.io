@@ -74,7 +74,11 @@
     a.parentNode.insertBefore(l, a.nextSibling.nextSibling);
   }
 
+  // Pause: until this date no banner, no footer link and no Clarity, for anyone. Delete the line to end it early.
+  var PAUSE_UNTIL = "2026-12-15";
+
   function start() {
+    if (new Date() < new Date(PAUSE_UNTIL + "T00:00:00Z")) return;
     footerLink();
     var v = get();
     if (v === "granted") loadClarity();
