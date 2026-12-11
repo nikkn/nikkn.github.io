@@ -483,14 +483,24 @@ document.querySelectorAll(".video").forEach(function (f) {
   var v = f.querySelector("video"), b = f.querySelector(".vid-play");
   if (!v || !b) return;
   v.controls = false; b.hidden = false;   /* the browser's controls only after the first click */
-  /* anonymous counts in GoatCounter: a play, and how far it was watched (25, 50, 75, 100%), once per page view;
-     the same as Clarity events when Clarity is on (after consent) */
-  var sent = {};
+  /* GoatCounter: ONE anonymous event per page view with how far the video was watched (0, 25, 50, 75 or 100%),
+     sent when the visitor leaves or switches away, without a referrer so it does not count as a second referral.
+     Clarity (only after consent) gets each step as its own event. */
+  var sent = {}, depth = -1, gcSent = false;
   function ev(name) {
     if (sent[name]) return; sent[name] = 1;
-    if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "video-" + name, title: "Video: " + name, event: true });
+    var d = name === "play" ? 0 : parseInt(name, 10);
+    if (d > depth) depth = d;
     if (window.clarity) window.clarity("event", "video_" + name.replace("%", ""));
   }
+  function gcSend() {
+    if (gcSent || depth < 0) return;
+    if (!(window.goatcounter && window.goatcounter.count)) return;
+    gcSent = true;
+    window.goatcounter.count({ path: "video-watched-" + depth + "%", title: "Video watched to " + depth + "%", referrer: "", event: true });
+  }
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") gcSend(); });
+  window.addEventListener("pagehide", gcSend);
   b.addEventListener("click", function () { b.hidden = true; v.controls = true; v.play(); });
   v.addEventListener("play", function () { b.hidden = true; v.controls = true; ev("play"); });
   v.addEventListener("timeupdate", function () {
