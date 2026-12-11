@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="OptionsCone: a probability cone over the listed option strikes of a stock, with implied and historical contour lines.">
 <meta property="og:site_name" content="OptionsCone">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=17">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -33,6 +33,20 @@
   "dateModified": "2026-12-01",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
   "screenshot": "https://nikolai-alexander.com/OptionsCone/img/avgo/app.png",
+  "author": { "@type": "Person", "name": "Nikolai Alexander" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "OptionsCone: how it works in 72 seconds",
+  "description": "A Broadcom (AVGO) option chain of six expiries and 350 contracts goes onto one chart. The color of each contract shows the map you pick: probabilities, time value, implied volatility, open interest, volume, spread and, with Pro, implied vs realized, risk per premium and expected value. Then the shortlist ranks the contracts that fit a goal, and a saved position shows its profit or loss on each date to expiry.",
+  "thumbnailUrl": "https://nikolai-alexander.com/OptionsCone/img/video-poster.webp",
+  "uploadDate": "2026-12-11T12:00:00+01:00",
+  "duration": "PT1M12S",
+  "contentUrl": "https://dl.optionscone.com/video/optionscone-tour.mp4",
+  "embedUrl": "https://nikolai-alexander.com/OptionsCone/",
   "author": { "@type": "Person", "name": "Nikolai Alexander" }
 }
 </script>
@@ -205,6 +219,12 @@ details.acc[open] > summary::after { content: "\2212"; }
   <section>
     <p class="eyebrow">How it works</p>
     <h2>From the option chain to your position</h2>
+    <figure class="shot video">
+      <video controls preload="none" playsinline width="1600" height="900" poster="img/video-poster.webp?v=1" aria-label="OptionsCone in 72 seconds: reading the cone, picking from the shortlist and tracking a position, on Broadcom (AVGO).">
+        <source src="https://dl.optionscone.com/video/optionscone-tour.mp4?v=1" type="video/mp4">
+      </video>
+      <button class="vid-play" type="button" hidden><span class="vid-pill"><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 1.5v17l15-8.5z"/></svg></i>Watch how it works <small>1:12</small></span></button>
+    </figure>
     <ol class="steps steps-2">
       <li><strong>Read the cone.</strong> Every dot is a listed contract on the price chart. Its color shows the map you pick: touch and expiry probabilities, implied volatility, open interest, spreads or time value, and with Pro the realized odds, expected value and risk per premium. Contour lines connect the strikes that match your probability at every expiry, one line per model: implied from the option prices, and with Pro the 10-year and adaptive realized odds, both <a href="#accuracy">tested against what actually happened</a>.</li>
       <li><strong>Pick from the shortlist.</strong> The shortlist ranks the ten contracts that best fit a goal within your limits, such as the most premium per day for a given touch probability and days to expiry. With Pro, the goals include the highest expected value and the least risk per premium. Click a row and its tooltip shows the probabilities, implied volatility, spread and more.</li>
@@ -457,6 +477,30 @@ details.acc[open] > summary::after { content: "\2212"; }
   </div>
 </footer>
 
+<script>
+/* video: the play pill over the poster starts it; shown again at the end */
+document.querySelectorAll(".video").forEach(function (f) {
+  var v = f.querySelector("video"), b = f.querySelector(".vid-play");
+  if (!v || !b) return;
+  v.controls = false; b.hidden = false;   /* the browser's controls only after the first click */
+  /* anonymous counts in GoatCounter: a play, and how far it was watched (25, 50, 75, 100%), once per page view;
+     the same as Clarity events when Clarity is on (after consent) */
+  var sent = {};
+  function ev(name) {
+    if (sent[name]) return; sent[name] = 1;
+    if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "video-" + name, title: "Video: " + name, event: true });
+    if (window.clarity) window.clarity("event", "video_" + name.replace("%", ""));
+  }
+  b.addEventListener("click", function () { b.hidden = true; v.controls = true; v.play(); });
+  v.addEventListener("play", function () { b.hidden = true; v.controls = true; ev("play"); });
+  v.addEventListener("timeupdate", function () {
+    if (!v.duration) return;
+    var p = v.currentTime / v.duration;
+    [25, 50, 75].forEach(function (q) { if (p >= q / 100) ev(q + "%"); });
+  });
+  v.addEventListener("ended", function () { b.hidden = false; ev("100%"); });
+});
+</script>
 <script>
 (function () {
   var MISS = {

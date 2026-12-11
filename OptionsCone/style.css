@@ -226,3 +226,18 @@ a.map:hover { border-color: var(--ink-3); }
 /* Home hero maps: cards like the Pro cards */
 .hero-maps { gap: 28px; }
 @media (max-width: 860px) { .hero-maps { grid-template-columns: 1fr; } }
+/* Home: the video above the three steps. The poster shows until a click, nothing loads before. */
+.video { position: relative; margin: 24px 0 8px; }
+.video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--panel); }
+.vid-play { position: absolute; inset: 0; width: 100%; border: 0; padding: 0; margin: 0; cursor: pointer;
+  font-family: inherit; background: rgba(18, 19, 15, .16); transition: background .2s; }
+.vid-play:hover, .vid-play:focus-visible { background: rgba(18, 19, 15, .06); }
+.vid-play[hidden] { display: none; }
+.vid-pill { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 14px;
+  padding: 12px 24px 12px 12px; border-radius: 999px; background: #256abf; color: #fff; white-space: nowrap;
+  font-family: inherit; font-weight: 600; font-size: 19px; line-height: 1.2; box-shadow: 0 6px 24px rgba(18, 19, 15, .28); transition: transform .2s; }
+.vid-play:hover .vid-pill { transform: translate(-50%, -50%) scale(1.05); }
+.vid-pill i { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; background: #fff; }
+.vid-pill i svg { width: 20px; height: 20px; margin-left: 4px; fill: #256abf; }
+.vid-pill small { font: 500 15px var(--mono); opacity: .85; }
+@media (max-width: 620px) { .vid-pill { gap: 10px; padding: 8px 16px 8px 8px; font-size: 15px; } .vid-pill i { width: 36px; height: 36px; } .vid-pill i svg { width: 14px; height: 14px; } .vid-pill small { font-size: 13px; } }
