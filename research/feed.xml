@@ -6,7 +6,16 @@
     <atom:link href="https://nikolai-alexander.com/research/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Quantitative studies of financial markets and options, with the data and the numbers behind each result.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 29 Nov 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 12:00:00 GMT</lastBuildDate>
+
+    <item>
+      <title>XLP mean reversion: where to put your straddle strike</title>
+      <link>https://nikolai-alexander.com/research/xlp-mean-reversion-straddle-strike.html</link>
+      <guid isPermaLink="true">https://nikolai-alexander.com/research/xlp-mean-reversion-straddle-strike.html</guid>
+      <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Options research</category>
+      <description>When the staples ETF was below its 100-day average, it was higher four weeks later in 70% of cases since 2021. What that means for the strike of a short straddle, tested on weekly entries back to 2000.</description>
+    </item>
 
     <item>
       <title>Shorting leveraged ETFs: the decay is built in, so how often does the short still go against you?</title>

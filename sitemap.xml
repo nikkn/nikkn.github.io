@@ -7,7 +7,8 @@
     <image:image><image:loc>https://nikolai-alexander.com/img/cone-vpr.png</image:loc></image:image>
     <image:image><image:loc>https://nikolai-alexander.com/img/nikolai-alexander.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://nikolai-alexander.com/research/</loc><lastmod>2026-11-29</lastmod>
+  <url><loc>https://nikolai-alexander.com/research/</loc><lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://nikolai-alexander.com/research/img/xlp-mean-reversion-straddle-strike-thumb.png</image:loc></image:image>
     <image:image><image:loc>https://nikolai-alexander.com/research/img/shorting-leveraged-etfs-thumb.png</image:loc></image:image>
     <image:image><image:loc>https://nikolai-alexander.com/research/img/stock-market-drop-after-midterms-thumb.png</image:loc></image:image>
     <image:image><image:loc>https://nikolai-alexander.com/research/img/options-expire-worthless-thumb.png</image:loc></image:image>
@@ -21,6 +22,7 @@
     <image:image><image:loc>https://nikolai-alexander.com/research/img/spy-0dte-touch-vs-close-thumb.png</image:loc></image:image>
     <image:image><image:loc>https://nikolai-alexander.com/research/img/delta-vs-itm-probability-thumb.png</image:loc></image:image>
   </url>
+  <url><loc>https://nikolai-alexander.com/research/xlp-mean-reversion-straddle-strike.html</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://nikolai-alexander.com/research/shorting-leveraged-etfs.html</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://nikolai-alexander.com/research/options-expire-worthless.html</loc><lastmod>2026-11-14</lastmod></url>
   <url><loc>https://nikolai-alexander.com/research/santa-claus-rally.html</loc><lastmod>2026-11-13</lastmod></url>
