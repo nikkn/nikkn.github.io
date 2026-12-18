@@ -89,11 +89,8 @@
 .dd-side { align-self: start; margin-top: 62px; }
 .dd-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 28px; margin: 0 0 14px; }
 @media (max-width: 860px) { .dd-side { margin-top: 8px; } }
-details.acc { border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
-details.acc > summary { cursor: pointer; font-weight: 600; padding: 12px 18px; list-style: none; position: relative; }
-details.acc > summary::-webkit-details-marker { display: none; }
-details.acc > summary::after { content: "+"; position: absolute; right: 18px; top: 9px; font: 400 20px var(--mono); color: var(--ink-3); }
-details.acc[open] > summary::after { content: "\2212"; }
+.acc { border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+.acc-head { font-weight: 600; padding: 12px 18px; }
 .acc-body { padding: 8px 18px 18px; border-top: 1px solid var(--line); }
 .acc-body p { color: var(--ink-2); }
 .acc-toggle { display: inline-flex; border: 1px solid var(--line-2); border-radius: 6px; overflow: hidden; margin: 14px 0 4px; }
@@ -334,8 +331,8 @@ details.acc[open] > summary::after { content: "\2212"; }
     <h2>Regularly tested against what actually happened</h2>
     <p class="prose" style="max-width:none">We checked the adaptive model against what actually happened, on rolling test dates from 2016 to 2026: 448 S&amp;P 500 stocks, 12 ETFs, gold and silver, terms from two weeks to six months. On each date the models only saw the data known that day.</p>
     <p class="acc-fine">Adaptive model, 448 stocks, 50,663 test dates. ETFs (SPY, QQQ, IWM and the sector ETFs XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY), gold and silver (GLD, SLV). All figures are the raw test results, without statistical corrections.</p>
-    <details class="acc" open>
-      <summary>See the summary</summary>
+    <div class="acc">
+      <div class="acc-head">Test summary</div>
       <div class="acc-body">
         <p>Each cell in the grid is one kind of strike. The darker the red, the larger the miss. A plus means the model said too high, a minus too low. The textbook formula misses by up to 14 points, for strikes near the price six months out. The adaptive model stays within 3 points in every cell.</p>
         <div class="acc-toggle" role="group" aria-label="Event"><button type="button" data-ev="finish" aria-pressed="true">Expiry</button><button type="button" data-ev="touch" aria-pressed="false">Touch</button></div>
@@ -356,7 +353,7 @@ details.acc[open] > summary::after { content: "\2212"; }
         <p>On every test date, both models predicted the chances for the same strikes: calls and puts at four distances from the price, for terms from two weeks to six months. That makes more than two million predictions for the stocks alone, each one compared with what the stock actually did. The textbook formula is the random walk at today&#39;s volatility, without an expected return: the standard way to turn a volatility into probabilities.</p>
         <p><a href="accuracy.html">See the full test results</a>: how the test was done, the results by subgroup and by strike, and every weak spot.</p>
       </div>
-    </details>
+    </div>
     <div class="acc-tip" id="acc-tip"></div>
   </section>
 
@@ -569,7 +566,7 @@ document.querySelectorAll(".video").forEach(function (f) {
     document.querySelectorAll(".acc-toggle button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.ev === ev); });
   }
   document.querySelectorAll(".acc-toggle button").forEach(function (b) { b.addEventListener("click", function () { show(b.dataset.ev); }); });
-  var box = document.querySelector("details.acc");
+  var box = document.querySelector(".acc");
   box.addEventListener("mousemove", function (e) {
     var t = e.target.closest("[data-tip]");
     if (!t) { tip.style.display = "none"; return; }
