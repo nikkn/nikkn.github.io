@@ -1,5 +1,6 @@
 // "More research" at the end of a study: the three newest other studies from the research feed,
-// same topic first. Images follow the naming of the study pages (/research/img/<name>-thumb.png).
+// same topic first. Images follow the naming of the pages (/research/img/<name>-thumb.png,
+// /indicators/img/index-thumb.png for the overview of Indicator Check).
 // If the feed cannot be read, the section stays hidden.
 (async function () {
   const box = document.querySelector('section.more');
@@ -12,7 +13,7 @@
     const items = [...xml.querySelectorAll('item')].map(it => {
       const link = it.querySelector('link').textContent.trim();
       return {
-        link, path: new URL(link).pathname,
+        link, path: new URL(link).pathname.replace(/\/$/, ''),
         title: it.querySelector('title').textContent.trim(),
         cat: (it.querySelector('category') || {}).textContent || '',
         date: new Date(it.querySelector('pubDate').textContent)
@@ -25,12 +26,11 @@
     if (!others.length) return;
     const list = box.querySelector('.more-list');
     others.forEach(i => {
-      const name = i.path.split('/').pop().replace('.html', '');
       const a = document.createElement('a');
       a.className = 'more-card';
-      a.href = i.path;
+      a.href = new URL(i.link).pathname;
       const img = document.createElement('img');
-      img.src = '/research/img/' + name + '-thumb.png';
+      img.src = i.path.endsWith('.html') ? i.path.replace(/([^/]+)\.html$/, 'img/$1-thumb.png') : i.path + '/img/index-thumb.png';
       img.alt = '';
       img.loading = 'lazy';
       img.onerror = () => img.remove();

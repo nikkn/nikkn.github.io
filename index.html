@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=6">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -45,6 +45,9 @@
 .brand-text { font: 600 17px var(--sans); color: var(--ink); letter-spacing: -0.01em; }
 .project { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px; align-items: start; margin-top: 8px; }
 .project h2 { margin-bottom: 10px; }
+.project .cone { color: var(--accent); }
+.project-next { margin-top: 56px; padding-top: 44px; border-top: 1px solid var(--line); }
+#tools { scroll-margin-top: 60px; }
 .project .lede { font-size: 18px; color: var(--ink-2); margin: 0 0 18px; }
 .project .qlist { margin: 0 0 26px; }
 .project .maps { margin-top: 0; }
@@ -61,7 +64,9 @@
     <a class="brand" href="/"><span class="brand-text">nikolai-alexander.com</span></a>
     <nav class="site-nav" aria-label="Main">
       <a href="/research/">Research</a>
-      <a href="/OptionsCone/">Tools</a>
+      <div class="nav-tools"><a href="#tools">Tools</a>
+        <div class="nav-menu"><a href="/OptionsCone/">OptionsCone</a><a href="/indicators/">Indicator Check</a></div>
+      </div>
       <a href="#about">About</a>
     </nav>
   </div>
@@ -72,16 +77,13 @@
     <p class="eyebrow">Research and tools</p>
     <h1>Market analytics and quantitative research</h1>
     <p class="lede">Quantitative studies of financial markets and free research tools for market analysis.</p>
-    <div class="btn-row">
-      <a class="btn primary" href="/OptionsCone/">Explore OptionsCone</a>
-    </div>
   </div>
 
   <section id="tools">
     <p class="eyebrow">Analytics tools</p>
     <div class="project">
       <div>
-        <h2>OptionsCone</h2>
+        <h2>Options<span class="cone">Cone</span></h2>
         <p class="lede">Probability, premium and positioning heatmaps for any stock with options, drawn on the price chart.</p>
         <div class="tags"><span>Windows</span><span>Desktop app</span></div>
         <ul class="qlist">
@@ -89,7 +91,7 @@
           <li>Implied vs realized: what the market prices against what the stock actually did</li>
         </ul>
         <div class="btn-row">
-          <a class="btn primary" href="/OptionsCone/">Website</a>
+          <a class="btn primary" href="/OptionsCone/">Open OptionsCone</a>
         </div>
       </div>
       <div class="maps">
@@ -97,6 +99,22 @@
         <a class="map" href="/OptionsCone/"><span>Implied vs realized</span><img src="img/cone-gap.png" width="550" height="840" alt="Broadcom (AVGO), implied minus realized touch probability: blue where the market prices a higher probability, red where lower."></a>
         <a class="map" href="/OptionsCone/"><span>Premium per unit risk</span><img src="img/cone-vpr.png" width="550" height="840" alt="Broadcom (AVGO) option cone for expiries from 17 to 171 days, colored by premium relative to realized risk, darker blue where a contract pays more premium per unit of risk, mostly the puts below the current price. Labels show the at-the-money implied volatility per expiry, from 36.8% to 43.0%, and its ratio to realized volatility."></a>
       </div>
+    </div>
+    <div class="project project-next">
+      <div>
+        <h2>Indicator Check</h2>
+        <p class="lede">What happened after the signals of RSI, MACD and other technical indicators, and whether random timing did just as well.</p>
+        <div class="tags"><span>Online</span><span>Free</span></div>
+        <ul class="qlist">
+          <li>12 well-known indicator signals on the S&amp;P 500, the Nasdaq-100 and small caps</li>
+          <li>Any ten-year window, back to 1950 for the S&amp;P 500, to see when an indicator worked and when it didn&rsquo;t</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn primary" href="/indicators/">Open Indicator Check</a>
+        </div>
+      </div>
+      <figure class="lists"><a href="/indicators/"><picture><source media="(prefers-color-scheme: dark)" srcset="/indicators/img/lists-dark.png"><img src="/indicators/img/lists.png" width="1240" height="1158" loading="lazy" alt="Three lists for the S&amp;P 500, the Nasdaq-100 and small caps: which technical indicators did better than random timing, which were like random and which did worse, one month after the signal over the last 20 years."></picture></a>
+        <figcaption>How many of 100 random timings each signal beat, one month later, last 20 years. * Fewer than 20 signals.</figcaption></figure>
     </div>
   </section>
 </main>
