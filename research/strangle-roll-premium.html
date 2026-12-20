@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/style.css?v=5">
+<link rel="stylesheet" href="/style.css?v=6">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -85,7 +85,9 @@
     <a class="brand" href="/"><span class="brand-text">nikolai-alexander.com</span></a>
     <nav class="site-nav" aria-label="Main">
       <a href="/research/" aria-current="page">Research</a>
-      <a href="/OptionsCone/">Tools</a>
+      <div class="nav-tools"><a href="/#tools">Tools</a>
+        <div class="nav-menu"><a href="/OptionsCone/">OptionsCone</a><a href="/trade-check/">Trade Check</a></div>
+      </div>
       <a href="/#about">About</a>
     </nav>
   </div>
@@ -169,6 +171,7 @@
 
   <h2>What it means for strangle sellers</h2>
   <p>In the stock ETFs, rolling the put up after a rally paid at 0.5 and 1 SD under every assumption, while the version at 2 SD lost on average. Rolling the call down after a fall paid only if the new call could be sold near the full volatility index, a price index calls rarely reach after a sell-off; at 1.5 and 2 SD the threshold was lower, and whether it was met depended on the skew. In gold and silver both rolls paid. In every case the roll was a small addition to the average result, and the outcome of a touched strangle was decided by the tested strike.</p>
+  <p>To see whether your own rolls paid off, open your trades in <a href="/trade-check/">Trade Check</a>. A strangle with all its rolls counts as one trade there.</p>
 
   <h2>Data and notes</h2>
   <ul class="small">

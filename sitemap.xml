@@ -1,11 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://nikolai-alexander.com/</loc><lastmod>2026-11-12</lastmod>
+  <url><loc>https://nikolai-alexander.com/</loc><lastmod>2026-12-20</lastmod>
     <image:image><image:loc>https://nikolai-alexander.com/img/cone-iv.png</image:loc></image:image>
     <image:image><image:loc>https://nikolai-alexander.com/img/cone-gap.png</image:loc></image:image>
     <image:image><image:loc>https://nikolai-alexander.com/img/cone-vpr.png</image:loc></image:image>
     <image:image><image:loc>https://nikolai-alexander.com/img/nikolai-alexander.jpg</image:loc></image:image>
+    <image:image><image:loc>https://nikolai-alexander.com/trade-check/img/trade-check-light.png</image:loc></image:image>
+  </url>
+  <url><loc>https://nikolai-alexander.com/trade-check/</loc><lastmod>2026-12-20</lastmod>
+    <image:image><image:loc>https://nikolai-alexander.com/trade-check/img/preview.png</image:loc></image:image>
   </url>
   <url><loc>https://nikolai-alexander.com/research/</loc><lastmod>2026-12-17</lastmod>
     <image:image><image:loc>https://nikolai-alexander.com/research/img/xlp-mean-reversion-straddle-strike-thumb.png</image:loc></image:image>
