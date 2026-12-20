@@ -47,6 +47,9 @@
 .project h2 { margin-bottom: 10px; }
 .project .cone { color: var(--accent); }
 .project-next { margin-top: 56px; padding-top: 44px; border-top: 1px solid var(--line); }
+.project .pic { margin: 0; }
+.project .pic img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 8px; }
+.project .pic figcaption { font-size: 13.5px; color: var(--ink-3); margin-top: 8px; }
 #tools { scroll-margin-top: 60px; }
 .project .lede { font-size: 18px; color: var(--ink-2); margin: 0 0 18px; }
 .project .qlist { margin: 0 0 26px; }
@@ -65,7 +68,7 @@
     <nav class="site-nav" aria-label="Main">
       <a href="/research/">Research</a>
       <div class="nav-tools"><a href="#tools">Tools</a>
-        <div class="nav-menu"><a href="/OptionsCone/">OptionsCone</a><a href="/indicators/">Indicator Check</a></div>
+        <div class="nav-menu"><a href="/OptionsCone/">OptionsCone</a><a href="/trade-check/">Trade Check</a><a href="/indicators/">Indicator Check</a></div>
       </div>
       <a href="#about">About</a>
     </nav>
@@ -99,6 +102,22 @@
         <a class="map" href="/OptionsCone/"><span>Implied vs realized</span><img src="img/cone-gap.png" width="550" height="840" alt="Broadcom (AVGO), implied minus realized touch probability: blue where the market prices a higher probability, red where lower."></a>
         <a class="map" href="/OptionsCone/"><span>Premium per unit risk</span><img src="img/cone-vpr.png" width="550" height="840" alt="Broadcom (AVGO) option cone for expiries from 17 to 171 days, colored by premium relative to realized risk, darker blue where a contract pays more premium per unit of risk, mostly the puts below the current price. Labels show the at-the-money implied volatility per expiry, from 36.8% to 43.0%, and its ratio to realized volatility."></a>
       </div>
+    </div>
+    <div class="project project-next">
+      <div>
+        <h2>Trade Check</h2>
+        <p class="lede">See what each of your options strategies earned, with every roll and assignment connected.</p>
+        <div class="tags"><span>Online</span><span>Free</span></div>
+        <ul class="qlist">
+          <li>Open your Interactive Brokers trades, or paste a list from any broker</li>
+          <li>No installation, no account, and your trades are not uploaded</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn primary" href="/trade-check/">Open Trade Check</a>
+        </div>
+      </div>
+      <figure class="pic"><a href="/trade-check/"><picture><source media="(prefers-color-scheme: dark)" srcset="/trade-check/img/trade-check-dark.png"><img src="/trade-check/img/trade-check-light.png" width="1560" height="807" loading="lazy" alt="Trade Check with made-up example trades: the result of three options strategies, one poor man&rsquo;s covered call with all its rolls, and the profit and loss by month."></picture></a>
+        <figcaption>Example with made-up trades.</figcaption></figure>
     </div>
     <div class="project project-next">
       <div>
