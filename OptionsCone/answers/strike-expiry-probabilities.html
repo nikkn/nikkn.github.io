@@ -13,7 +13,7 @@
 <meta property="og:title" content="Picking a strike and expiry: 7 probability questions">
 <meta property="og:description" content="How to see the chance of every strike being touched, touch vs expiry probability, whether delta is the probability of expiring in the money, weekly vs monthly premium, and how accurate option probabilities are.">
 <meta property="og:url" content="https://nikolai-alexander.com/OptionsCone/answers/strike-expiry-probabilities.html">
-<meta property="og:image" content="https://nikolai-alexander.com/OptionsCone/img/answers/probability-map.png">
+<meta property="og:image" content="https://nikolai-alexander.com/OptionsCone/img/answers/aapl-strike-expiry-touch-probability.png">
 <meta property="og:image:width" content="1400">
 <meta property="og:image:height" content="768">
 <meta property="og:image:alt" content="The market's probability of the stock touching every strike before expiry, as a heatmap on the price chart, with dashed lines at a chosen probability through all expiries.">
@@ -51,7 +51,7 @@
   "@type": "Article",
   "headline": "Picking a strike and expiry: 7 probability questions",
   "description": "How to see the chance of every strike being touched, touch vs expiry probability, whether delta is the probability of expiring in the money, weekly vs monthly premium, and how accurate option probabilities are.",
-  "image": "https://nikolai-alexander.com/OptionsCone/img/answers/probability-map.png",
+  "image": "https://nikolai-alexander.com/OptionsCone/img/answers/aapl-strike-expiry-touch-probability.png",
   "datePublished": "2026-12-01",
   "dateModified": "2026-12-01",
   "about": ["probability of touch", "probability of expiring in the money", "delta", "strike selection", "weekly options", "theta", "expected move"],
@@ -127,7 +127,7 @@
     <p class="answer">Broker platforms show probabilities per contract, if at all, one expiry at a time. OptionsCone, a free desktop app for Windows, colors every strike and expiry by the market's probability of the stock touching that strike before expiry, and draws dashed lines through all expiries at a probability you choose, so the strikes with the same chance can be compared across expiries at a glance.</p>
     <p>Some broker platforms add probability columns to the option chain, for example the probability of touching and of expiring in the money in thinkorswim. They are calculated from option prices, so they show what the market prices in. Seen one expiry at a time, they answer how likely one strike is to be reached. Seen across all expiries, they also show how the chance grows with time: the dashed lines at, say, 30% fan out from the stock price into a cone, which gives OptionsCone its name.</p>
     <p>How these probabilities are calculated, and how to read a touch probability against an expiry probability, is explained on the <a href="../options-probability-calculator.html">options probability calculator</a> page.</p>
-    <figure class="ans-shot"><img class="shot" src="../img/answers/probability-map.png" width="1400" height="768" alt="OptionsCone touch probability map for AAPL on 30 November 2026, with dashed lines through the strikes with a 30% touch probability in every monthly expiry up to April 2027." loading="lazy"><figcaption>The touch probability map for AAPL. The dashed lines run through the strikes with a 30% touch probability in every expiry.</figcaption></figure>
+    <figure class="ans-shot"><img class="shot" src="../img/answers/aapl-strike-expiry-touch-probability.png" width="1400" height="768" alt="OptionsCone touch probability map for AAPL on 30 November 2026, with dashed lines through the strikes with a 30% touch probability in every monthly expiry up to April 2027." loading="lazy"><figcaption>The touch probability map for AAPL. The dashed lines run through the strikes with a 30% touch probability in every expiry.</figcaption></figure>
     <div class="inapp">
       <p class="inapp-h">In OptionsCone</p>
       <p><em>Probabilities</em> is the first map in the <em>Map</em> list. Every contract is colored by the market's probability of the stock touching its strike before expiry. Under <em>Track probability</em>, set a probability for the downside and the upside (30% by default), and the dashed lines mark where the market prices that chance, expiry by expiry. Switch the contour from <em>touch</em> to <em>expire</em> to track the probability of finishing beyond the strike instead. Hover a dot to see both probabilities of that contract. All of this is part of the free version.</p>

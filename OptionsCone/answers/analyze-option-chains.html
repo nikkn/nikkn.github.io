@@ -13,7 +13,7 @@
 <meta property="og:title" content="Analyzing option chains without a spreadsheet: 6 questions">
 <meta property="og:description" content="Do you need to export option chains to Excel? How to see all expiries at once, visualize a chain as a heatmap, sort contracts by premium per day, and read the columns that matter.">
 <meta property="og:url" content="https://nikolai-alexander.com/OptionsCone/answers/analyze-option-chains.html">
-<meta property="og:image" content="https://nikolai-alexander.com/OptionsCone/img/answers/chain-map.png">
+<meta property="og:image" content="https://nikolai-alexander.com/OptionsCone/img/answers/meta-option-chain-time-value-map.png">
 <meta property="og:image:width" content="1400">
 <meta property="og:image:height" content="768">
 <meta property="og:image:alt" content="An option chain drawn as a heatmap on the price chart: every strike and expiry up to six months out as a colored dot.">
@@ -53,7 +53,7 @@
   "@type": "Article",
   "headline": "Analyzing option chains without a spreadsheet: 6 questions",
   "description": "Do you need to export option chains to Excel? How to see all expiries at once, visualize a chain as a heatmap, sort contracts by premium per day, and read the columns that matter.",
-  "image": "https://nikolai-alexander.com/OptionsCone/img/answers/chain-map.png",
+  "image": "https://nikolai-alexander.com/OptionsCone/img/answers/meta-option-chain-time-value-map.png",
   "datePublished": "2026-12-01",
   "dateModified": "2026-12-01",
   "about": ["option chain", "option chain export", "option chain visualization", "options heatmap", "premium per day", "theta", "implied volatility", "expiration dates"],
@@ -153,7 +153,7 @@
       <li><strong>Open interest and volume:</strong> where the positions sit and what traded today.</li>
       <li><strong>Spread:</strong> what it costs to get in and out.</li>
     </ul>
-    <figure class="ans-shot"><img class="shot" src="../img/answers/chain-map.png" width="1400" height="768" alt="OptionsCone time value per day map for META on 30 November 2026: every contract of the weekly and monthly expiries up to May 2027 as a dot on the price chart, colored by the premium a seller collects per day." loading="lazy"><figcaption>The META option chain as a map: time value per day for every strike and expiry, weeklies included.</figcaption></figure>
+    <figure class="ans-shot"><img class="shot" src="../img/answers/meta-option-chain-time-value-map.png" width="1400" height="768" alt="OptionsCone time value per day map for META on 30 November 2026: every contract of the weekly and monthly expiries up to May 2027 as a dot on the price chart, colored by the premium a seller collects per day." loading="lazy"><figcaption>The META option chain as a map: time value per day for every strike and expiry, weeklies included.</figcaption></figure>
     <div class="inapp">
       <p class="inapp-h">In OptionsCone</p>
       <p>Open the <em>Map</em> list above the chart and choose a map. Hover a dot to see its numbers, click it to pin them, and step to the next strike or expiry with the arrow keys. The six maps above are part of the free version. OptionsCone Pro adds the gamma exposure map and maps built from the stock's own price history: how often it actually reached each strike, and whether the premium of each short option is worth its risk.</p>
@@ -173,7 +173,7 @@
       <tr><td>670 call</td><td>11 Dec</td><td class="num">+5.9%</td><td class="num">$6.13</td><td class="num">$55.68</td><td class="num">44%</td></tr>
     </table></div>
     <p>The same strike can pay more per day in the later expiry: the 675 call paid $49.17 per day on 18 December and $45.91 on 11 December. Its touch probability was higher too, 48% against 38%.</p>
-    <figure class="ans-shot"><img class="shot" src="../img/answers/shortlist.png?v=3" width="1600" height="748" alt="OptionsCone shortlist for META on 30 November 2026, goal Most premium per day, puts and calls with 10 to 60 days and a touch probability of at most 50%, with the ten contracts numbered on the time value per day map." loading="lazy"><figcaption>The shortlist next to the chart. The numbers on the map mark the ten contracts of the list.</figcaption></figure>
+    <figure class="ans-shot"><img class="shot" src="../img/answers/meta-option-shortlist-premium-per-day.png" width="1600" height="748" alt="OptionsCone shortlist for META on 30 November 2026, goal Most premium per day, puts and calls with 10 to 60 days and a touch probability of at most 50%, with the ten contracts numbered on the time value per day map." loading="lazy"><figcaption>The shortlist next to the chart. The numbers on the map mark the ten contracts of the list.</figcaption></figure>
     <div class="inapp">
       <p class="inapp-h">In OptionsCone</p>
       <p>The shortlist sits to the left of the chart. Choose the goal <em>Most premium per day</em>, then puts, calls or both, the days to expiry (7 to 60 by default) and the highest touch probability you accept (40% by default). <em>Tradable only</em> leaves out contracts with a spread above 20% of the mid price or fewer than 100 open contracts, and <em>skip earnings</em> leaves out short expiries that span an earnings date. The ten best contracts are listed with their premium per day per contract and numbered on every map, so you can check each one's open interest, spread and implied volatility. <em>Highest IV</em> is a second goal in the free version. OptionsCone Pro adds goals that rank the premium against the risk, measured on the stock's own history.</p>

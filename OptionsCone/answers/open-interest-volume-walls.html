@@ -13,7 +13,7 @@
 <meta property="og:title" content="Open interest, volume and gamma walls: 8 questions answered">
 <meta property="og:description" content="How to see open interest across all expiries, what high open interest tells you, what volume above open interest means, and how call walls, put walls and the gamma flip are read.">
 <meta property="og:url" content="https://nikolai-alexander.com/OptionsCone/answers/open-interest-volume-walls.html">
-<meta property="og:image" content="https://nikolai-alexander.com/OptionsCone/img/answers/oi-map.png">
+<meta property="og:image" content="https://nikolai-alexander.com/OptionsCone/img/answers/meta-open-interest-by-strike-and-expiry.png">
 <meta property="og:image:width" content="1400">
 <meta property="og:image:height" content="768">
 <meta property="og:image:alt" content="Open interest of every option strike and expiry up to six months out, as a heatmap on the price chart.">
@@ -51,7 +51,7 @@
   "@type": "Article",
   "headline": "Open interest, volume and gamma walls: 8 questions answered",
   "description": "How to see open interest across all expiries, what high open interest tells you, what volume above open interest means, and how call walls, put walls and the gamma flip are read.",
-  "image": "https://nikolai-alexander.com/OptionsCone/img/answers/oi-map.png",
+  "image": "https://nikolai-alexander.com/OptionsCone/img/answers/meta-open-interest-by-strike-and-expiry.png",
   "datePublished": "2026-12-01",
   "dateModified": "2026-12-01",
   "about": ["open interest", "options volume", "volume vs open interest", "call wall", "put wall", "gamma flip", "gamma exposure", "max pain"],
@@ -132,7 +132,7 @@
     <p>Once all expiries sit on one map, two patterns usually show up. The monthly expiries hold far more open interest than the weeklies, and positions cluster at round strikes such as 100, 150 or 200.</p>
     <p class="example-h">Example: META on 30 November 2026</p>
     <p>Of the 1.54 million open META contracts up to May 2027, the January monthly expiry held 0.55 million and the December monthly 0.46 million. The largest weekly, 4 December, held 55,000. On the put side, the open interest clustered at 500, 550 and 600, between 5% and 21% below the stock price of $632.79. On the call side, it clustered at 700, 750 and 800.</p>
-    <figure class="ans-shot"><img class="shot" src="../img/answers/oi-map.png?v=2" width="1400" height="768" alt="OptionsCone open interest map for META on 30 November 2026: every contract of the weekly and monthly expiries up to May 2027 as a dot on the price chart, colored by open interest." loading="lazy"><figcaption>The open interest map for META, weeklies included. The darkest dots are the largest positions.</figcaption></figure>
+    <figure class="ans-shot"><img class="shot" src="../img/answers/meta-open-interest-by-strike-and-expiry.png" width="1400" height="768" alt="OptionsCone open interest map for META on 30 November 2026: every contract of the weekly and monthly expiries up to May 2027 as a dot on the price chart, colored by open interest." loading="lazy"><figcaption>The open interest map for META, weeklies included. The darkest dots are the largest positions.</figcaption></figure>
     <div class="inapp">
       <p class="inapp-h">In OptionsCone</p>
       <p>Type a ticker and click <em>download</em>. Then open the <em>Map</em> list above the chart and choose <em>Open interest</em>. Every listed contract of the monthly expiries up to six months out becomes a dot on the price chart, colored by its open interest, with puts below the stock price and calls above it. Tick <em>weeklies</em> before the download to add the weekly expiries. Click a dot to see that contract's exact numbers. The box stays open when you switch to another map, so you can compare open interest, volume and spread of the same contract. The open interest map is part of the free version.</p>
@@ -178,7 +178,7 @@
     <p>Some of the day's volume may have been opened and closed again within the same session, so volume above open interest is a hint and the next day's open interest is the check. Volume also does not show whether buyers or sellers started the trades. A large call volume can be a bet on a rise or calls sold against stock. Only the price at which the trades happened gives a hint: trades near the ask lean toward buyers, trades near the bid toward sellers.</p>
     <p class="example-h">Example: META on 30 November 2026</p>
     <p>The 18 December 695 call, 9.8% above the stock price of $632.79, traded 2,827 contracts against an open interest of 749, almost four times as many. No earnings report falls before that expiry. The 19 February 640 call traded 1,334 contracts against 770, and that expiry spans the earnings report on 27 January.</p>
-    <figure class="ans-shot"><img class="shot" src="../img/answers/volume-map.png" width="1400" height="768" alt="OptionsCone volume map for META on 30 November 2026: the day's trading volume of every contract in the weekly and monthly expiries, colored by size." loading="lazy"><figcaption>The volume map for META, weeklies included, with the day's volume up to 3:38 pm New York time.</figcaption></figure>
+    <figure class="ans-shot"><img class="shot" src="../img/answers/meta-option-volume-by-strike-and-expiry.png" width="1400" height="768" alt="OptionsCone volume map for META on 30 November 2026: the day's trading volume of every contract in the weekly and monthly expiries, colored by size." loading="lazy"><figcaption>The volume map for META, weeklies included, with the day's volume up to 3:38 pm New York time.</figcaption></figure>
     <div class="inapp">
       <p class="inapp-h">In OptionsCone</p>
       <p>Choose <em>Volume</em> from the <em>Map</em> list and look for dark spots where the open interest map is pale. Click the contract to pin its box, then switch between the two maps to read volume and open interest for the same contract. The volume map is part of the free version.</p>
@@ -197,7 +197,7 @@
     <p>Gamma exposure is calculated per contract as gamma &times; open interest &times; 100 &times; the share price squared &times; 1%. The result is the dollar amount of stock that market makers would have to trade for a 1% move. The usual assumption is that market makers are long the calls and short the puts, so call GEX counts as positive and put GEX as negative. Near the walls, the hedging flows are largest, which is why many traders watch them as levels that price may react to, especially close to expiry.</p>
     <p class="example-h">Example: SPY on 30 November 2026</p>
     <p>The gamma flip was at 736.83, just above the price of $734.10, so SPY traded 0.4% below it, in the zone where hedging can speed moves up. The total gamma exposure was &minus;$1.07 billion per 1% move. The put wall was at 700, 4.6% below the price, and the call wall at 750, 2.2% above it.</p>
-    <figure class="ans-shot"><img class="shot" src="../img/answers/gex-map.png" width="1400" height="768" alt="OptionsCone gamma exposure map for SPY on 30 November 2026, with the call wall at 750, the put wall at 700 and the gamma flip at 736.83." loading="lazy"><figcaption>The gamma exposure map for SPY in OptionsCone Pro, with the walls and the gamma flip as lines.</figcaption></figure>
+    <figure class="ans-shot"><img class="shot" src="../img/answers/spy-gex-call-wall-put-wall.png" width="1400" height="768" alt="OptionsCone gamma exposure map for SPY on 30 November 2026, with the call wall at 750, the put wall at 700 and the gamma flip at 736.83." loading="lazy"><figcaption>The gamma exposure map for SPY in OptionsCone Pro, with the walls and the gamma flip as lines.</figcaption></figure>
     <div class="inapp">
       <p class="inapp-h">In OptionsCone</p>
       <p>The gamma exposure map is part of OptionsCone Pro. It colors every contract by its gamma exposure, draws the call wall, the put wall and the gamma flip as lines across the chart, and shows the total over all expiries per strike along the price axis. The <a href="../gex-gamma-exposure.html">GEX guide</a> explains how to read it in detail.</p>
