@@ -46,7 +46,7 @@
     <image:image><image:loc>https://nikolai-alexander.com/OptionsCone/img/guides/amd-put-credit-spread-break-even.png</image:loc></image:image>
     <image:image><image:loc>https://nikolai-alexander.com/OptionsCone/img/guides/amd-put-credit-spread-volume-by-strike.png</image:loc></image:image>
   </url>
-  <url><loc>https://nikolai-alexander.com/OptionsCone/gex-gamma-exposure.html</loc><lastmod>2026-10-24</lastmod>
+  <url><loc>https://nikolai-alexander.com/OptionsCone/gex-gamma-exposure.html</loc><lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://nikolai-alexander.com/OptionsCone/img/guides/spy-gex-gamma-exposure-chart.png</image:loc></image:image>
   </url>
   <url><loc>https://nikolai-alexander.com/OptionsCone/changelog.html</loc><lastmod>2026-12-01</lastmod></url>
@@ -68,5 +68,17 @@
   </url>
   <url><loc>https://nikolai-alexander.com/OptionsCone/answers/option-liquidity-spreads.html</loc><lastmod>2026-12-01</lastmod>
     <image:image><image:loc>https://nikolai-alexander.com/OptionsCone/img/answers/bloom-energy-option-bid-ask-spreads.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://nikolai-alexander.com/OptionsCone/spy-gamma-exposure.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://nikolai-alexander.com/OptionsCone/img/gex/spy-gamma-exposure-gex-map.png</image:loc></image:image>
+    <image:image><image:loc>https://nikolai-alexander.com/OptionsCone/img/gex/spy-gex-levels-history.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://nikolai-alexander.com/OptionsCone/qqq-gamma-exposure.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://nikolai-alexander.com/OptionsCone/img/gex/qqq-gamma-exposure-gex-map.png</image:loc></image:image>
+    <image:image><image:loc>https://nikolai-alexander.com/OptionsCone/img/gex/qqq-gex-levels-history.png</image:loc></image:image>
   </url>
 </urlset>

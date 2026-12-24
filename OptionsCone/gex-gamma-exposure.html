@@ -37,7 +37,7 @@
              "sameAs": ["https://x.com/nikkn_alexander"]},
   "publisher": {"@type": "Organization", "name": "OptionsCone"},
   "datePublished": "2026-10-24",
-  "dateModified": "2026-10-24",
+  "dateModified": "2026-12-24",
   "about": ["gamma exposure", "GEX", "gamma flip", "zero gamma", "call wall", "put wall", "dealer hedging", "SPY GEX"],
   "mainEntityOfPage": "https://nikolai-alexander.com/OptionsCone/gex-gamma-exposure.html"
 }
@@ -58,7 +58,9 @@
     {"@type": "Question", "name": "Is positive GEX bullish?",
      "acceptedAnswer": {"@type": "Answer", "text": "Not in itself. Positive GEX points to a market where dealer hedging damps moves in both directions, negative GEX to one where it amplifies them. It describes how the price may move, not in which direction."}},
     {"@type": "Question", "name": "How often does GEX change?",
-     "acceptedAnswer": {"@type": "Answer", "text": "Open interest is published once a day, from the previous close, so the open positions behind GEX change daily. Gamma changes with every move of the price and of implied volatility, so the walls and the flip move as well."}}
+     "acceptedAnswer": {"@type": "Answer", "text": "Open interest is published once a day, from the previous close, so the open positions behind GEX change daily. Gamma changes with every move of the price and of implied volatility, so the walls and the flip move as well. The levels of each session for SPY and QQQ are on the SPY gamma exposure and QQQ gamma exposure pages."}},
+    {"@type": "Question", "name": "Is SPY GEX the same as SPX GEX?",
+     "acceptedAnswer": {"@type": "Answer", "text": "No. SPY is an ETF that tracks the S&P 500, while SPX options are written on the S&P 500 index itself, are cash-settled and trade in much larger size. The two option chains have different open interest, so their walls and flip are calculated separately and can sit at different levels, with SPX prices about ten times those of SPY. The examples in this guide and the daily levels use SPY's option chain."}}
   ]
 }
 </script>
@@ -106,7 +108,9 @@
     <p class="byline">By <a href="https://nikolai-alexander.com/#about">Nikolai Alexander</a> &middot; 24 October 2026</p>
     <p class="lede">Market makers who sell options hedge them with the stock, and their hedging can slow a market down or speed it up. Gamma exposure (GEX) estimates which of the two is more likely, and where the levels lie at which that could change. Throughout the guide we work through a real example: SPY's option chain on 20 October 2026, analyzed with OptionsCone.</p>
 
-    <p><strong>In short:</strong> GEX adds up, over all open option contracts, how many dollars of stock the market makers on the other side would have to trade for a 1% move. OptionsCone shows it for every strike and expiry on the probability cone, as a profile over all expiries along the price axis, with the gamma flip and the call and put walls drawn into the chart.</p>
+    <p><strong>In short:</strong> GEX adds up, over all open option contracts, how many dollars of stock the market makers on the other side would have to trade for a 1% move. OptionsCone (Pro) shows it for every strike and expiry on the probability cone, as a profile over all expiries along the price axis, with the gamma flip and the call and put walls drawn into the chart.</p>
+
+    <p>Today's levels: <a href="spy-gamma-exposure.html">SPY gamma exposure</a> and <a href="qqq-gamma-exposure.html">QQQ gamma exposure</a>, with the call wall, put wall and gamma flip of the latest session.</p>
 
     <h2 id="what">What is GEX?</h2>
     <p>Market makers sell options to customers and hedge the risk with the underlying stock. When the stock moves, the delta of their options changes, and they buy or sell shares to stay hedged. How fast delta changes with the price is called gamma. Gamma exposure (GEX) multiplies each contract's gamma by its open interest and adds up the result over all open contracts. It estimates how many dollars of stock the market makers would have to trade if the price moved by 1%.</p>
@@ -142,7 +146,7 @@
     <p>Three things belong to every GEX reading. The dealer positioning is assumed, not measured. Open interest comes from the previous close, so positions opened today are not in it. And the walls and the flip move: open interest changes every day, and gamma changes with every move of the price and of implied volatility. A GEX picture is a snapshot.</p>
 
     <h2 id="optionscone">GEX in OptionsCone</h2>
-    <p>Download a ticker and click <em>GEX</em>. Three things appear:</p>
+    <p>Download a ticker and click <em>GEX</em> (Pro). Three things appear:</p>
     <ul>
       <li><strong>The GEX map:</strong> every strike and expiry of the cone colored by its net GEX, calls minus puts at that strike. Blue marks strikes where hedging tends to damp moves, red where it tends to amplify them.</li>
       <li><strong>The profile:</strong> on the right, the net GEX of every strike summed over all expiries, as horizontal bars, with the total net GEX above it.</li>
@@ -180,10 +184,12 @@
     <h3>Is positive GEX bullish?</h3>
     <p>Not in itself. Positive GEX points to a market where dealer hedging damps moves in both directions, negative GEX to one where it amplifies them. It describes how the price may move, not in which direction.</p>
     <h3>How often does GEX change?</h3>
-    <p>Open interest is published once a day, from the previous close, so the open positions behind GEX change daily. Gamma changes with every move of the price and of implied volatility, so the walls and the flip move as well.</p>
+    <p>Open interest is published once a day, from the previous close, so the open positions behind GEX change daily. Gamma changes with every move of the price and of implied volatility, so the walls and the flip move as well. The levels of each session for SPY and QQQ are on the <a href="spy-gamma-exposure.html">SPY gamma exposure</a> and <a href="qqq-gamma-exposure.html">QQQ gamma exposure</a> pages.</p>
+    <h3>Is SPY GEX the same as SPX GEX?</h3>
+    <p>No. SPY is an ETF that tracks the S&amp;P 500, while SPX options are written on the S&amp;P 500 index itself, are cash-settled and trade in much larger size. The two option chains have different open interest, so their walls and flip are calculated separately and can sit at different levels, with SPX prices about ten times those of SPY. The examples in this guide and the daily levels use SPY's option chain.</p>
 
     <h2>Try it on your own ticker</h2>
-    <p>Every figure on this page comes from one download and one click.</p>
+    <p>Every figure on this page comes from one download and one click on <em>GEX</em> (Pro).</p>
     <p class="btn-row"><a class="btn primary" href="https://licence.optionscone.com/get/free">Free Download</a><span class="btn-note">Windows desktop app</span></p>
     <p class="fine">New to OptionsCone? The <a href="manual.html">manual</a> explains each control.</p>
     <p class="fine" style="margin-top:44px">We use SPY as an example. The same steps work for any stock or ETF with listed options. Nothing on this page is a recommendation to buy or sell SPY or any options on it.</p>
