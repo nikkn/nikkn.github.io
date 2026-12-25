@@ -61,6 +61,8 @@
       "acceptedAnswer": { "@type": "Answer", "text": "Not exactly. For short-dated options at moderate volatility the two are close, but the higher the volatility and the longer the time to expiry, the further they drift apart." } },
     { "@type": "Question", "name": "Can I use OptionsCone without trading options?",
       "acceptedAnswer": { "@type": "Answer", "text": "Yes. For a stock position it shows how likely a stop level, a price target or the break-even price is to be reached within a given time, from option prices and, with Pro, from the stock's own realized moves." } },
+    { "@type": "Question", "name": "What is OptionsCone, and what is it not?",
+      "acceptedAnswer": { "@type": "Answer", "text": "OptionsCone is a Windows app for planning option positions. It downloads the whole option chain of a stock or ETF, checks every quote, and shows probabilities, implied volatility, premium per day and more for weekly and monthly expiries up to about six months out, with a payoff graph for your positions. It is not a trading platform or a live quote screen: there are no order buttons, each download is a snapshot of the chain, and options in their last days before expiry are left out, because with so little time left their prices no longer give reliable probabilities. It shows the odds, and the decision stays yours." } },
     { "@type": "Question", "name": "Is OptionsCone free?",
       "acceptedAnswer": { "@type": "Answer", "text": "Yes. The probability cone, the maps for implied volatility, open interest, volume, bid-ask spread and time value, the shortlist and saved positions with a payoff graph are free. Pro adds the realized odds, implied vs realized, the expected value and risk maps for sellers, and the gamma exposure map (GEX)." } },
     { "@type": "Question", "name": "Does OptionsCone run on Mac or Linux?",
@@ -145,6 +147,13 @@
 .scan-note { margin: 12px 0 0; line-height: 1.7; }
 .scan-badge { display: inline-block; vertical-align: middle; margin-right: 6px; line-height: 0; }
 .scan-badge img { display: block; }
+  .isnot ul { list-style: none; padding-left: 0; }
+  .isnot li { position: relative; padding-left: 32px; margin: 0 0 12px; }
+  .isnot li::before { position: absolute; left: 0; top: 2px; width: 21px; height: 21px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; font: 700 12px/1 var(--sans, sans-serif); color: #fff; }
+  .isnot .yes li::before { content: "\2713"; background: var(--accent); }
+  .isnot .no li::before { content: "\2715"; background: #c0392b; }
+  @media (prefers-color-scheme: dark) { .isnot .yes li::before, .isnot .no li::before { color: #15161a; } .isnot .no li::before { background: #f07167; } }
 </style>
 </head>
 <body>
@@ -169,11 +178,11 @@
 
   <div class="hero">
     <h1>Probability, premium and positioning heatmaps for any stock with options.</h1>
-    <p class="lede" style="margin-bottom:14px">OptionsCone shows the whole option chain as heatmaps on the price chart: probabilities, implied volatility, open interest, volume, spreads and time value for every strike and expiry. A shortlist ranks ten contracts by the goal you pick, such as the most premium per day, and a payoff graph tracks your positions.</p>
+    <p class="lede" style="margin-bottom:14px">OptionsCone is a planning tool for option trades: it helps you choose the strike and expiry with the values that matter for your trade. Instead of hundreds of contracts in tables, it shows the whole chain as heatmaps on the price chart: probabilities, implied volatility, open interest, volume, spreads and time value. A shortlist ranks the ten contracts that best fit your goal, and a payoff graph tracks your positions up to expiry.</p>
     <p class="lede">Free for Windows. Pro adds the stock&#39;s own realized odds next to the market&#39;s, plus expected value and risk maps.</p>
     <div class="btn-row">
       <a class="btn primary" href="https://licence.optionscone.com/get/free">Free Download</a>
-      <span class="btn-note">Windows desktop app, version 1.6.2</span>
+      <span class="btn-note">Windows desktop app for planning option trades. No live quotes, no order buttons. Version 1.6.2</span>
     </div>
     <p class="btn-note scan-note"><a class="scan-badge" href="https://www.virustotal.com/gui/file/6801c93173459b353d2854e3ef54c52372a8e7db739c6a823cd88f10a7293e60/detection" target="_blank" rel="noopener nofollow"><img src="img/virustotal-clean.svg?v=3" width="186" height="24" alt="VirusTotal: clean, 0 of 67 security scanners"></a> <a href="https://www.virustotal.com/gui/file/6801c93173459b353d2854e3ef54c52372a8e7db739c6a823cd88f10a7293e60/detection" target="_blank" rel="noopener nofollow" style="white-space:nowrap">View report on virustotal.com</a></p>
     <p class="btn-note install-note">Windows may show a warning when you install, as it does for many new apps. Click <em>More info</em>, then <em>Run anyway</em>.</p>
@@ -288,6 +297,26 @@
           <div class="acc-stat"><div class="acc-num">100+<small style="margin:0 0 0 6px">million</small></div><p class="acc-lab">calculations behind the realized odds</p></div>
         </div>
         <p class="acc-fine">SPY, download of 9 November 2026. Figures and calculations with Pro.</p>
+      </div>
+    </div>
+    <div class="grid2 isnot">
+      <div class="yes">
+        <h3>What OptionsCone is</h3>
+        <ul>
+          <li>A planning tool for option positions, before the trade and while it runs.</li>
+          <li>A thorough check and analysis of the tickers you choose, contract by contract.</li>
+          <li>Weekly and monthly expiries up to about six months out, on one chart.</li>
+          <li>Probabilities, premium and your positions side by side, so a decision rests on more than one number.</li>
+        </ul>
+      </div>
+      <div class="no">
+        <h3>What it is not</h3>
+        <ul>
+          <li>A trading platform. There are no order buttons and no connection to a broker.</li>
+          <li>A live quote screen. Each download is a snapshot of the chain, and a new download brings it up to date.</li>
+          <li>A scanner for the whole market. It analyzes the tickers you choose, one at a time.</li>
+          <li>A source of tips or signals. It shows the odds, and the decision stays yours.</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -444,8 +473,8 @@
         <p>Yes. The probability cone, the maps for implied volatility, open interest, volume, bid-ask spread and time value, the shortlist and saved positions with a payoff graph are free. Pro adds the realized odds, implied vs realized, the expected value and risk maps for sellers, and the gamma exposure map (GEX).</p></details>
       <details class="faq"><summary>Why does a chart show older data in the evening?</summary>
         <p>Option prices are only meaningful while the US market is open. Outside trading hours, the app shows your most recent download from the trading session, with its date. If a ticker has never been downloaded during trading hours, the app tells you so: download it again between 9:30 and 16:00 New York time, usually 15:30 to 22:00 in Central Europe.</p></details>
-      <details class="faq"><summary>Does the app send my data anywhere?</summary>
-        <p>No. Everything you download stays in a folder on your computer. The app only asks our server whether a newer version is out, and Pro checks its license there. The <a href="legal.html#privacy" rel="nofollow">privacy notice</a> has the details.</p></details>
+      <details class="faq"><summary>What is OptionsCone, and what is it not?</summary>
+        <p>OptionsCone is a Windows app for planning option positions. It downloads the whole option chain of a stock or ETF, checks every quote, and shows probabilities, implied volatility, premium per day and more for weekly and monthly expiries up to about six months out, with a payoff graph for your positions. It is not a trading platform or a live quote screen: there are no order buttons, each download is a snapshot of the chain, and options in their last days before expiry are left out, because with so little time left their prices no longer give reliable probabilities. It shows the odds, and the decision stays yours.</p></details>
       <details class="faq"><summary>Why does Windows show a warning when I start it?</summary>
         <p>The executable is not code-signed, which costs money every year. SmartScreen warns about any unsigned program it has not seen often. Click <em>More info</em>, then <em>Run anyway</em>. Each release lists a SHA-256 checksum of the file in the <a href="changelog.html#checksum">changelog</a>, so you can check that it was not altered.</p></details>
       <details class="faq"><summary>Does it run on Mac or Linux?</summary>
