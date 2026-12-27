@@ -135,7 +135,7 @@
     <div class="formula">credit received &nbsp;&gt;&nbsp; fair premium of the short put &minus; fair premium of the long put</div>
     <p>If the credit is higher, the spread pays more than AMD's realized moves would justify. If it is lower, you would be selling it below its fair value. The same comparison works for each leg on its own: the fair premium of the short put is the minimum premium worth accepting for it, and the bid you can sell at should be above it.</p>
 
-    <figure><img class="shot" src="img/guides/pcs-break-even.png" width="1839" height="997" loading="lazy" alt="OptionsCone cone for AMD colored by the premium above the break-even price, blue below the price where the puts pay more than AMD's realized moves would justify, red above it"></figure>
+    <figure><img class="shot" src="img/guides/amd-put-credit-spread-break-even.png" width="1839" height="997" loading="lazy" alt="OptionsCone cone for AMD colored by the premium above the break-even price, blue below the price where the puts pay more than AMD's realized moves would justify, red above it"></figure>
 
     <h2 id="skew">What the protection costs: implied volatility and skew</h2>
     <p>Puts further below the price usually trade at a higher implied volatility than puts close to it. This pattern is called the volatility skew, and it means the bought put of a spread is priced at a higher volatility than the sold one. That extra volatility is the price of capping the risk.</p>
@@ -152,7 +152,7 @@
     <h2 id="liquidity">Liquidity: two legs, two spreads</h2>
     <p>A put credit spread is traded as two contracts, so the bid-ask spread is paid twice, once on each leg. Switch the cone to <em>spread</em> and <em>volume</em>: the tighter the quotes and the more contracts traded at both strikes, the closer to the fair value you can open and later close the position. In the volume map of this example, the lighter spots mark the strikes and expiries where more contracts traded. The contract details that open for each option show whether its quote is reliable enough to read a volatility from, with a yellow or red mark where it is not. Legs with such a mark make a spread harder to price and to trade.</p>
 
-    <figure><img class="shot" src="img/guides/pcs-volume.png" width="1838" height="1007" loading="lazy" alt="OptionsCone cone for AMD colored by trading volume, showing at which strikes and expiries the contracts traded"></figure>
+    <figure><img class="shot" src="img/guides/amd-put-credit-spread-volume-by-strike.png" width="1838" height="1007" loading="lazy" alt="OptionsCone cone for AMD colored by trading volume, showing at which strikes and expiries the contracts traded"></figure>
 
     <h2 id="compare">Checking both legs in OptionsCone</h2>
     <p>Click the short put and its tooltip stays open. Step to the long put with the arrow keys: down moves to the next lower strike of the same expiry, and the tooltip follows. Left and right move to the neighboring expiry. Switch between the maps to read each leg's probability, fair premium, implied volatility and spread, and compare the two legs in a few seconds.</p>

@@ -144,13 +144,13 @@
     </ul>
     <p>A practical way to compare expiries: pick strikes with a similar probability of finishing in the money, one per expiry, and compare what they pay per day.</p>
 
-    <figure><img class="shot" src="img/guides/cc-time-value.png" width="1832" height="1006" loading="lazy" alt="OptionsCone cone for META colored by time value per day, brightest close to the price and at the short expiries, with the implied and 5y contours and the 780 call of 20 November pinned, its tooltip showing an average time value of $37.19 per contract and day"></figure>
+    <figure><img class="shot" src="img/guides/meta-covered-call-time-value-per-day.png" width="1832" height="1006" loading="lazy" alt="OptionsCone cone for META colored by return on capital, brightest close to the price and at the short expiries, with the implied and 5y contours and the 780 call of 20 November pinned, earning an average of $37.19 per contract and day"></figure>
 
     <h2 id="compare">How to compare covered call strikes in OptionsCone</h2>
     <p>Click a contract and its tooltip stays open. Then switch between the maps: the same contract shows its values in each of them, so you can check one candidate from every side before you sell it.</p>
     <ul>
       <li><strong>Probability:</strong> how likely META touches the strike, and how likely it finishes above it.</li>
-      <li><strong>Time value per day:</strong> what this covered call earns you for every day until expiry. Short expiries lose time value faster, so per day they often pay more than monthlies.</li>
+      <li><strong>Return on capital:</strong> what this covered call earns per year on the value of your shares, if it expires worthless. Its tooltip also shows the average theta per day. Short expiries lose time value faster, so per day they often pay more than monthlies.</li>
       <li><strong>Spread:</strong> how close to the mid you can sell. As a seller you are filled near the bid, so on a wide spread part of the premium stays with the market maker.</li>
       <li><strong>Implied volatility:</strong> where IV is higher, the call pays more for the same distance from the price. The contract details that open for each option show whether its quote is reliable enough to read a volatility from, with a yellow or red mark where it is not.</li>
     </ul>

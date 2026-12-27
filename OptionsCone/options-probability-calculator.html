@@ -13,7 +13,7 @@
 <meta property="og:title" content="Options probability calculator: touch and expiry odds">
 <meta property="og:description" content="The chance that a stock finishes beyond a strike or touches it before expiry, with delta for comparison. Free, in your browser.">
 <meta property="og:url" content="https://nikolai-alexander.com/OptionsCone/options-probability-calculator.html">
-<meta property="og:image" content="https://nikolai-alexander.com/OptionsCone/img/tools/prob-avgo-expire.png">
+<meta property="og:image" content="https://nikolai-alexander.com/OptionsCone/img/tools/avgo-probability-of-expiring-by-strike.png">
 <meta property="og:image:width" content="1400">
 <meta property="og:image:height" content="908">
 <meta property="og:image:alt" content="OptionsCone probability cone for Broadcom (AVGO) with the strikes it finishes beyond with a 20% probability marked for each expiry.">
@@ -169,7 +169,7 @@
       <li><strong>One strike at a time.</strong> To compare 20 strikes in 6 expiries, you would calculate 120 times and copy each implied volatility by hand. This is the part a view of the whole option chain does better.</li>
     </ul>
     <div class="try"><p><strong>Try it:</strong> open your broker's option chain for any stock and expiry, and compare the implied volatility of a put about 10% below the stock price with the one of a call about 10% above it. The two usually differ. That is why the chart above, with one volatility for all strikes, is a simplification: for each strike, the result fits best with that strike's own implied volatility.</p></div>
-    <figure><img class="shot" src="img/tools/prob-avgo-expire.png" width="1400" height="908" loading="lazy" alt="OptionsCone probability cone for Broadcom (AVGO) on 29 September 2026: each dot a listed strike, colored by the probability of touching it, with lines marking the strikes AVGO finishes beyond with a 20% probability at each expiry."><figcaption>The same probabilities for a whole option chain: Broadcom (AVGO) on 29 September 2026. Each dot is a listed strike, colored by the probability of touching it, each from its own option price. The lines mark, for each expiry, the strikes with a 20% probability of finishing beyond them.</figcaption></figure>
+    <figure><img class="shot" src="img/tools/avgo-probability-of-expiring-by-strike.png" width="1400" height="908" loading="lazy" alt="OptionsCone probability cone for Broadcom (AVGO) on 29 September 2026: each dot a listed strike, colored by the probability of touching it, with lines marking the strikes AVGO finishes beyond with a 20% probability at each expiry."><figcaption>The same probabilities for a whole option chain: Broadcom (AVGO) on 29 September 2026. Each dot is a listed strike, colored by the probability of touching it, each from its own option price. The lines mark, for each expiry, the strikes with a 20% probability of finishing beyond them.</figcaption></figure>
     <p>OptionsCone, a free desktop app for Windows, does the same calculation from every listed strike's own price, for all expiries up to six months out at once, and draws the result as a heatmap on the price chart. The lines switch between touch and expire, and any probability can be tracked across all expiries. OptionsCone Pro adds the stock's own realized odds next to the market's: how often its own moves reached each strike, made forward-looking for today's conditions and the earnings ahead.</p>
 
     <h2>The probabilities for a whole option chain</h2>

@@ -2,12 +2,28 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>https://nikolai-alexander.com/indicators/</loc><lastmod>2026-12-27</lastmod>
+    <image:image><image:loc>https://nikolai-alexander.com/indicators/img/technical-indicators-vs-random-timing-sp500-nasdaq-small-caps.png</image:loc></image:image>
     <image:image><image:loc>https://nikolai-alexander.com/indicators/img/index.png</image:loc></image:image>
   </url>
   <url><loc>https://nikolai-alexander.com/indicators/rsi.html</loc><lastmod>2026-12-27</lastmod>
     <image:image><image:loc>https://nikolai-alexander.com/indicators/img/rsi.png</image:loc></image:image>
   </url>
+  <url><loc>https://nikolai-alexander.com/indicators/rsi-2.html</loc><lastmod>2026-12-27</lastmod>
+    <image:image><image:loc>https://nikolai-alexander.com/indicators/img/rsi-2.png</image:loc></image:image>
+  </url>
   <url><loc>https://nikolai-alexander.com/indicators/macd.html</loc><lastmod>2026-12-27</lastmod>
     <image:image><image:loc>https://nikolai-alexander.com/indicators/img/macd.png</image:loc></image:image>
+  </url>
+  <url><loc>https://nikolai-alexander.com/indicators/stochastic.html</loc><lastmod>2026-12-27</lastmod>
+    <image:image><image:loc>https://nikolai-alexander.com/indicators/img/stochastic.png</image:loc></image:image>
+  </url>
+  <url><loc>https://nikolai-alexander.com/indicators/vix.html</loc><lastmod>2026-12-27</lastmod>
+    <image:image><image:loc>https://nikolai-alexander.com/indicators/img/vix.png</image:loc></image:image>
+  </url>
+  <url><loc>https://nikolai-alexander.com/indicators/bollinger.html</loc><lastmod>2026-12-27</lastmod>
+    <image:image><image:loc>https://nikolai-alexander.com/indicators/img/bollinger.png</image:loc></image:image>
+  </url>
+  <url><loc>https://nikolai-alexander.com/indicators/moving-averages.html</loc><lastmod>2026-12-27</lastmod>
+    <image:image><image:loc>https://nikolai-alexander.com/indicators/img/moving-averages.png</image:loc></image:image>
   </url>
 </urlset>
