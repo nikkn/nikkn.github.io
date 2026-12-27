@@ -71,7 +71,7 @@
     {"@type": "Question", "name": "Is delta the probability of expiring in the money?",
      "acceptedAnswer": {"@type": "Answer", "text": "Only roughly. Delta is how much the option price moves with the stock. For short expiries and low volatility it is close to the probability of expiring in the money. For longer expiries and higher volatility the two drift apart: delta overstates the probability for calls and understates it for puts."}},
     {"@type": "Question", "name": "How can I find the strike that pays the most for the risk I accept?",
-     "acceptedAnswer": {"@type": "Answer", "text": "Fix the risk first, then compare the premium. Choose the highest probability of the stock touching the strike that you accept, find that strike in each expiry, and compare their premium per day. OptionsCone, a free desktop app, marks these strikes with a dashed line through all expiries over a map of the premium per day, and its shortlist ranks the contracts within your probability limit by premium per day."}},
+     "acceptedAnswer": {"@type": "Answer", "text": "Fix the risk first, then compare the premium. Choose the highest probability of the stock touching the strike that you accept, find that strike in each expiry, and compare their premium per day. OptionsCone, a free desktop app, marks these strikes with a dashed line through all expiries over a map of the return on capital, and its shortlist ranks the contracts within your probability limit by return on capital."}},
     {"@type": "Question", "name": "Do weekly or monthly options pay more per day?",
      "acceptedAnswer": {"@type": "Answer", "text": "Weekly options pay more per day. Time value grows with the square root of the time left, so a 7-day at-the-money option pays about twice as much per day as a 28-day one at the same implied volatility. The extra premium per day comes with more frequent decisions, more trading costs, and less time to react when the stock moves against you."}},
     {"@type": "Question", "name": "How accurate are the probabilities from option prices?",
@@ -162,14 +162,14 @@
 
     <h2 class="q" id="premium-for-risk">How can I find the strike that pays the most for the risk I accept?</h2>
     <p class="aka">Also asked as: best strike for selling puts, which strike to sell, how to choose a strike price</p>
-    <p class="answer">Fix the risk first, then compare the premium. Choose the highest probability of the stock touching the strike that you accept, find that strike in each expiry, and compare their premium per day. OptionsCone, a free desktop app, marks these strikes with a dashed line through all expiries over a map of the premium per day, and its shortlist ranks the contracts within your probability limit by premium per day.</p>
+    <p class="answer">Fix the risk first, then compare the premium. Choose the highest probability of the stock touching the strike that you accept, find that strike in each expiry, and compare their premium per day. OptionsCone, a free desktop app, marks these strikes with a dashed line through all expiries over a map of the return on capital, and its shortlist ranks the contracts within your probability limit by return on capital.</p>
     <p>Comparing premium without a fixed risk leads to the strikes closest to the stock price, which always pay the most. With the risk fixed, the comparison becomes fair: every candidate has the same chance of being touched, and the question left is which one pays the most per day for it. The answer often changes with the expiry and with the events inside it.</p>
     <p>For covered calls and cash secured puts, the guides on <a href="../covered-call.html">covered calls</a> and <a href="../cash-secured-put.html">cash secured puts</a> walk through this choice step by step.</p>
     <p class="example-h">Example: AAPL on 30 November 2026</p>
     <p>With AAPL at $355.70, a touch probability of about 30% put the put strike at 332.50 in the December expiry, 18 days out and 6.5% below the stock price, for $8.30 of premium per day per contract. In the January expiry, 46 days out, the same probability sat at the 320 strike, 10.0% below the stock price, for $4.80 per day. In February, 81 days out, it sat at 305, 14.3% below the stock price, for $4.10 per day. The further out the expiry, the further below the stock price the same probability sits, and the less premium each day brings.</p>
     <div class="inapp">
       <p class="inapp-h">In OptionsCone</p>
-      <p>Choose <em>Time value per day</em> from the <em>Map</em> list and set <em>Track probability</em> to the touch probability you accept. The dashed lines then run through the strikes with that chance in every expiry, over the colors of the premium per day. The shortlist does the same as a list: set its touch limit and the goal <em>Most premium per day</em>. Both are part of the free version. OptionsCone Pro adds goals that rank the premium against the risk, measured on the stock's own history.</p>
+      <p>Choose <em>Return on capital</em> from the <em>Map</em> list and set <em>Track probability</em> to the touch probability you accept. The dashed lines then run through the strikes with that chance in every expiry, over the colors of the return on capital, and each tooltip shows the average premium per day. The shortlist does the same as a list: set its touch limit and the goal <em>Highest return on capital</em>. Both are part of the free version. OptionsCone Pro adds goals that rank the premium against the risk, measured on the stock's own history.</p>
     </div>
 
     <h2 class="q" id="weekly-vs-monthly">Do weekly or monthly options pay more per day?</h2>
@@ -179,7 +179,7 @@
     <p>Three things often tip the balance back toward longer expiries. Every trade costs the spread, and weeklies need four times as many trades. A short expiry leaves no time for the stock to recover from a drop before expiry. And weeklies often have wider spreads and less open interest than the monthly expiries.</p>
     <div class="inapp">
       <p class="inapp-h">In OptionsCone</p>
-      <p>Tick <em>weeklies</em> before the download to add the weekly expiries, then choose <em>Time value per day</em> from the <em>Map</em> list. The colors show the premium per day of every expiry side by side, and the spread and open interest maps show what it costs to trade each one.</p>
+      <p>Tick <em>weeklies</em> before the download to add the weekly expiries, then choose <em>Return on capital</em> from the <em>Map</em> list. The colors show the return per year of every expiry side by side, the tooltips the premium per day, and the spread and open interest maps show what it costs to trade each one.</p>
     </div>
 
     <h2 class="q" id="accuracy">How accurate are the probabilities from option prices?</h2>

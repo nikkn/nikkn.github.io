@@ -50,6 +50,7 @@
       <li><a href="#download">Download a ticker</a></li>
       <li><a href="#read">Read the chart</a></li>
       <li><a href="#controls">Controls</a></li>
+      <li><a href="#shortlist">Shortlist</a></li>
       <li><a href="#mouse">Mouse and keyboard</a></li>
       <li><a href="#tooltip">Tooltip</a></li>
       <li><a href="#table">Data table</a></li>
@@ -98,7 +99,7 @@
     <p>Up to ten years of daily or weekly candles. The dashed gold line is the current price (spot), labeled on the price axis. Stars on the date axis mark earnings: filled where the date is confirmed, hollow where it is projected from the reporting cycle, smaller for past reports.</p>
     <h3>The cone</h3>
     <p>To the right of today, each column of dots is one expiry, labeled with its days to expiry at the bottom. Each dot is a listed contract: calls above spot, puts below, so every contract shown is out of the money. A hollow dot marks a contract whose quote failed the quality checks; its values are estimated.</p>
-    <p>The color is the implied probability of touching that strike before that expiry, from pale (unlikely) to dark (likely). The legend under the chart gives the scale.</p>
+    <p>The color depends on the map you choose in the <em>Map</em> list: return on capital (the start map in the free version), touch probability, implied volatility, open interest, volume, unusual activity or spread, and with Pro implied vs realized, expected value, risk per premium and gamma exposure (GEX). So the same cone shows where the premium pays most, where the market expects the stock to go, or where the positions and today&#39;s trading sit. The legend under the chart gives the scale, and the <a href="#controls">controls</a> table explains each map.</p>
     <h3>Contour lines</h3>
     <p>For every expiry, each model marks the listed strike whose probability is closest to your target, once above and once below spot, and joins the marks into a line. A filled marker is within 5 percentage points of the target; a hollow one is the nearest strike available but further off. Where no listed strike comes within 25 points, that expiry has no marker.</p>
     <p>The <span class="swatch" style="background:var(--track)"></span>implied line comes from option prices, the <span class="swatch" style="background:var(--mad)"></span>adaptive <em class="pro">Pro</em> and <span class="swatch" style="background:var(--m10)"></span>10y <em class="pro">Pro</em> lines from the stock&#39;s own moves. When all three are shown, the implied line is drawn on top.</p>
@@ -117,11 +118,24 @@
       <tr><td><em>linked</em></td><td>Moves both sides together.</td></tr>
       <tr><td>Contour: <em>touch</em>, <em>expire</em></td><td>Whether the lines track the probability of touching the strike before expiry, or of finishing beyond it at expiry.</td></tr>
       <tr><td>Models: <em>implied</em>, <em>adaptive</em>, <em>10y</em></td><td>Show or hide each model&#39;s line. <em>adaptive</em> and <em>10y</em> are part of Pro.</td></tr>
-      <tr><td>Cone: <em>probability</em>, <em>time value/day</em>, <em>IV</em>, <em>open int.</em>, <em>volume</em>, <em>spread</em>, <em>implied vs realized</em>, <em>expected value</em>, <em>avg. risk / premium</em>, <em>tail risk / premium</em>, <em>GEX</em></td><td>What the cone is colored by. Clicking the active button again hides the cone, so the contour lines can be read on their own. The legend under the chart shows the range of values. <em>time value/day</em> shows a seller&#39;s average daily income per contract. <em>volume</em> shows the contracts traded in the session of the download. For spread, darker means tighter. The maps from <em>implied vs realized</em> on are part of Pro. <em>implied vs realized</em> compares the touch probability from option prices with the realized odds of the adaptive model: blue where the options price in more than the stock itself supports (a potential opportunity for sellers), red where less. <em>expected value</em> shows what a short option is worth at expiration, as a share of its premium: blue where selling it comes out ahead on average, red where it does not. <em>avg. risk / premium</em> and <em>tail risk / premium</em> show what a short option can cost at expiration, on average and in the bad cases, in multiples of the premium: the darker the red, the more it can cost. <em>GEX</em> shows where dealer hedging tends to slow moves down (blue) or speed them up (red).</td></tr>
+      <tr><td>Cone: <em>probability</em>, <em>ROC</em>, <em>IV</em>, <em>open int.</em>, <em>volume</em>, <em>unusual activity</em>, <em>spread</em>, <em>implied vs realized</em>, <em>expected value</em>, <em>avg. risk / premium</em>, <em>tail risk / premium</em>, <em>GEX</em></td><td>What the cone is colored by. Clicking the active button again hides the cone, so the contour lines can be read on their own. The legend under the chart shows the range of values. <em>ROC</em> (return on capital) shows the premium per year as a share of the capital the trade ties up, if the option expires worthless: the strike for a put, the shares for a covered call. <em>unusual activity</em> shows the session&#39;s volume as a multiple of the open interest at the previous close. <em>volume</em> shows the contracts traded in the session of the download. For spread, darker means tighter. The maps from <em>implied vs realized</em> on are part of Pro. <em>implied vs realized</em> compares the touch probability from option prices with the realized odds of the adaptive model: blue where the options price in more than the stock itself supports (a potential opportunity for sellers), red where less. <em>expected value</em> shows what a short option is worth at expiration, as a share of its premium: blue where selling it comes out ahead on average, red where it does not. <em>avg. risk / premium</em> and <em>tail risk / premium</em> show what a short option can cost at expiration, on average and in the bad cases, in multiples of the premium: the darker the red, the more it can cost. <em>GEX</em> shows where dealer hedging tends to slow moves down (blue) or speed them up (red).</td></tr>
       <tr><td><em>dots</em></td><td>Hides the contract dots to read the color on its own. The tooltip keeps working.</td></tr>
       <tr><td><em>fullscreen</em></td><td>Fills the window with the chart and takes the controls along.</td></tr>
       <tr><td>Draw: <em>off</em>, <em>trend</em>, <em>horizontal</em>, <em>clear</em></td><td>Drawing tools. Trend lines are dragged from one point to another; a horizontal line is placed with one click. Drawings stay pinned to price and date when you zoom or scroll.</td></tr>
       <tr><td>EMA <em>1</em>, <em>2</em></td><td>Two exponential moving averages of the close. The number next to each is the period in trading days; on weekly bars it is converted to weeks. The settings are remembered.</td></tr>
+    </table></div>
+
+    <h2 id="shortlist">Shortlist</h2>
+    <p>The shortlist to the left of the chart lists the ten contracts that best fit a goal within your limits, numbered on every map. Click a row to pin that contract and open its tooltip.</p>
+    <div class="table-scroll"><table>
+      <tr><th>Control</th><th>What it does</th></tr>
+      <tr><td>Goal</td><td>What the contracts are sorted by: <em>Highest return on capital</em>, <em>Highest implied volatility</em> or <em>Highest unusual activity</em>. Pro adds goals for expected value and risk per premium.</td></tr>
+      <tr><td>Side: <em>puts</em>, <em>calls</em>, <em>both</em></td><td>Which contracts are ranked.</td></tr>
+      <tr><td>Days</td><td>The range of days to expiry, 25 to 45 by default.</td></tr>
+      <tr><td>Touch</td><td>The highest touch probability from the option prices, 50% by default.</td></tr>
+      <tr><td><em>liquid contracts only</em></td><td>Leaves out contracts with a spread above 20% of the mid or an open interest below 100.</td></tr>
+      <tr><td><em>skip earnings</em></td><td>Leaves out every expiry with an earnings date between the download and the expiry.</td></tr>
+      <tr><td><em>markers</em></td><td>Shows or hides the numbers on the chart.</td></tr>
     </table></div>
 
     <h2 id="mouse">Mouse and keyboard</h2>
@@ -148,7 +162,8 @@
       <li><strong>open int.:</strong> open interest and volume</li>
       <li><strong>volume:</strong> volume and open interest</li>
       <li><strong>spread:</strong> bid, ask, mid, and the spread in dollars and as a share of the mid</li>
-      <li><strong>time value/day:</strong> the mid, the days left and the average theta per day for one contract</li>
+      <li><strong>ROC:</strong> return on capital per year, the average theta per day, the premium and the capital used for one contract, if the option expires worthless</li>
+      <li><strong>unusual activity:</strong> volume as a multiple of open interest, with the volume and the open interest at the previous close (not rated below 50 traded or an open interest of 100)</li>
       <li><strong>implied vs realized:</strong> the touch probability from option prices, adaptive and 10y, and the difference to the adaptive model in percentage points</li>
       <li><strong>expected value:</strong> bid, mid and ask against what the option is worth at expiration on average, the expected value per share and as a share of the premium, and the minimum premium for a positive expected value, with safety margins</li>
       <li><strong>avg. risk / premium:</strong> the expected loss per share and in multiples of the premium, the chance of a loss and the average loss</li>
@@ -157,7 +172,7 @@
     </ul>
     <p>A warning line appears if the quote was flagged by the checks. On the expected value and risk maps, a line marked &#9650; says when a figure is only a rough guide, for example in unusually high volatility.</p>
     <h3 id="select">Comparing one contract across maps</h3>
-    <p>Click a dot to select the contract. It gets a small square frame that stays visible on every color mode, and its tooltip stays open. With a contract selected, the arrow keys move the selection to the neighboring contracts. Switch through the color modes and the tooltip changes with them, so you can read one contract's probability, volatility, open interest, spread, time value and seller figures in a few clicks. Hovering another dot shows that one for a moment; the selected tooltip comes back when you move away. The selection follows the contract through zooming and scrolling and is kept per ticker.</p>
+    <p>Click a dot to select the contract. It gets a small square frame that stays visible on every color mode, and its tooltip stays open. With a contract selected, the arrow keys move the selection to the neighboring contracts. Switch through the color modes and the tooltip changes with them, so you can read one contract's probability, volatility, open interest, spread, return on capital and seller figures in a few clicks. Hovering another dot shows that one for a moment; the selected tooltip comes back when you move away. The selection follows the contract through zooming and scrolling and is kept per ticker.</p>
     <p>Delta and gamma come from the same model as the implied volatility, so they can be compared with your broker's. Small differences come from the broker's own dividend and rate assumptions.</p>
 
     <h2 id="table">Data table</h2>

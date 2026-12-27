@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="max-image-preview:large">
 <title>Option chain heatmaps, free for Windows | OptionsCone</title>
-<meta name="description" content="See the whole option chain as heatmaps on the price chart: probabilities, implied volatility, open interest and time value per strike. Free for Windows.">
+<meta name="description" content="See the whole option chain as heatmaps on the price chart: probabilities, return on capital, implied volatility and open interest per strike. Free for Windows.">
 <link rel="canonical" href="https://nikolai-alexander.com/OptionsCone/">
 <meta name="google-site-verification" content="AMuyXyZixV_yJbMoVUShqFuyZB4kxgZxZLLErU_1Yw0" />
 <link rel="icon" href="brand/favicon-16.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="OptionsCone: probability, premium and positioning heatmaps">
-<meta property="og:description" content="See the whole option chain as heatmaps on the price chart: probabilities, implied volatility, open interest and time value per strike. Free for Windows.">
+<meta property="og:description" content="See the whole option chain as heatmaps on the price chart: probabilities, return on capital, implied volatility and open interest per strike. Free for Windows.">
 <meta property="og:url" content="https://nikolai-alexander.com/OptionsCone/">
 <meta property="og:image" content="https://nikolai-alexander.com/OptionsCone/img/social.png?v=6">
 <meta property="og:image:width" content="1200">
@@ -26,11 +26,11 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "OptionsCone",
-  "description": "Desktop app for Windows that turns the option chain into heatmaps on the price chart: touch and expiry probabilities, implied volatility, open interest, spreads and time value, for free. Pro adds the stock's own realized odds, made forward-looking, the expected value of every short option at expiration, the loss it can bring for the premium collected, and gamma exposure.",
+  "description": "Desktop app for Windows that turns the option chain into heatmaps on the price chart: touch and expiry probabilities, return on capital, implied volatility, open interest, unusual activity and spreads, for free. Pro adds the stock's own realized odds, made forward-looking, the expected value of every short option at expiration, the loss it can bring for the premium collected, and gamma exposure.",
   "applicationCategory": "FinanceApplication",
   "operatingSystem": "Windows 10, Windows 11",
-  "softwareVersion": "1.6.2",
-  "dateModified": "2026-12-11",
+  "softwareVersion": "1.7.0",
+  "dateModified": "2026-12-27",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
   "screenshot": "https://nikolai-alexander.com/OptionsCone/img/avgo/app.png",
   "author": { "@type": "Person", "name": "Nikolai Alexander" }
@@ -47,7 +47,7 @@
   "duration": "PT1M12S",
   "contentUrl": "https://dl.optionscone.com/video/optionscone-tour.mp4",
   "embedUrl": "https://nikolai-alexander.com/OptionsCone/",
-  "author": { "@type": "Person", "name": "Nikolai Alexander" }
+  "author": { "@type": "Person", "name": "Nikolai Alexander", "url": "https://nikolai-alexander.com/#about" }
 }
 </script>
 <script type="application/ld+json">
@@ -62,9 +62,9 @@
     { "@type": "Question", "name": "Can I use OptionsCone without trading options?",
       "acceptedAnswer": { "@type": "Answer", "text": "Yes. For a stock position it shows how likely a stop level, a price target or the break-even price is to be reached within a given time, from option prices and, with Pro, from the stock's own realized moves." } },
     { "@type": "Question", "name": "What is OptionsCone, and what is it not?",
-      "acceptedAnswer": { "@type": "Answer", "text": "OptionsCone is a Windows app for planning option positions. It downloads the whole option chain of a stock or ETF, checks every quote, and shows probabilities, implied volatility, premium per day and more for weekly and monthly expiries up to about six months out, with a payoff graph for your positions. It is not a trading platform or a live quote screen: there are no order buttons, each download is a snapshot of the chain, and options in their last days before expiry are left out, because with so little time left their prices no longer give reliable probabilities. It shows the odds, and the decision stays yours." } },
+      "acceptedAnswer": { "@type": "Answer", "text": "OptionsCone is a Windows app for planning option positions. It downloads the whole option chain of a stock or ETF, checks every quote, and shows probabilities, implied volatility, return on capital and more for weekly and monthly expiries up to about six months out, with a payoff graph for your positions. It is not a trading platform or a live quote screen: there are no order buttons, each download is a snapshot of the chain, and options in their last days before expiry are left out, because with so little time left their prices no longer give reliable probabilities. It shows the odds, and the decision stays yours." } },
     { "@type": "Question", "name": "Is OptionsCone free?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Yes. The probability cone, the maps for implied volatility, open interest, volume, bid-ask spread and time value, the shortlist and saved positions with a payoff graph are free. Pro adds the realized odds, implied vs realized, the expected value and risk maps for sellers, and the gamma exposure map (GEX)." } },
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. The probability cone, the maps for return on capital, implied volatility, open interest, volume, unusual activity and bid-ask spread, the shortlist and saved positions with a payoff graph are free. Pro adds the realized odds, implied vs realized, the expected value and risk maps for sellers, and the gamma exposure map (GEX)." } },
     { "@type": "Question", "name": "Does OptionsCone run on Mac or Linux?",
       "acceptedAnswer": { "@type": "Answer", "text": "Not yet. OptionsCone is available for Windows 10 and 11." } }
   ]
@@ -178,13 +178,13 @@
 
   <div class="hero">
     <h1>Probability, premium and positioning heatmaps for any stock with options.</h1>
-    <p class="lede" style="margin-bottom:14px">OptionsCone is a planning tool for option trades: it helps you choose the strike and expiry with the values that matter for your trade. Instead of hundreds of contracts in tables, it shows the whole chain as heatmaps on the price chart: probabilities, implied volatility, open interest, volume, spreads and time value. A shortlist ranks the ten contracts that best fit your goal, and a payoff graph tracks your positions up to expiry.</p>
+    <p class="lede" style="margin-bottom:14px">OptionsCone is a planning tool for option trades: it helps you choose the strike and expiry with the values that matter for your trade. Instead of hundreds of contracts in tables, it shows the whole chain as heatmaps on the price chart: probabilities, return on capital, implied volatility, open interest, volume, unusual activity and spreads. A shortlist ranks the ten contracts that best fit your goal, and a payoff graph tracks your positions up to expiry.</p>
     <p class="lede">Free for Windows. Pro adds the stock&#39;s own realized odds next to the market&#39;s, plus expected value and risk maps.</p>
     <div class="btn-row">
       <a class="btn primary" href="https://licence.optionscone.com/get/free">Free Download</a>
-      <span class="btn-note">Windows desktop app for planning option trades. No live quotes, no order buttons. Version 1.6.2</span>
+      <span class="btn-note">Windows desktop app for planning option trades. No live quotes, no order buttons. Version 1.7.0</span>
     </div>
-    <p class="btn-note scan-note"><a class="scan-badge" href="https://www.virustotal.com/gui/file/6801c93173459b353d2854e3ef54c52372a8e7db739c6a823cd88f10a7293e60/detection" target="_blank" rel="noopener nofollow"><img src="img/virustotal-clean.svg?v=3" width="186" height="24" alt="VirusTotal: clean, 0 of 67 security scanners"></a> <a href="https://www.virustotal.com/gui/file/6801c93173459b353d2854e3ef54c52372a8e7db739c6a823cd88f10a7293e60/detection" target="_blank" rel="noopener nofollow" style="white-space:nowrap">View report on virustotal.com</a></p>
+    <p class="btn-note scan-note"><a class="scan-badge" href="https://www.virustotal.com/gui/file/9bada9391e849367283abf090d2cb2c9618d672325cdbbbda28a7d12d0d236fc/detection" target="_blank" rel="noopener nofollow"><img src="img/virustotal-clean.svg?v=4" width="186" height="24" alt="VirusTotal: clean, 0 of 64 security scanners"></a> <a href="https://www.virustotal.com/gui/file/9bada9391e849367283abf090d2cb2c9618d672325cdbbbda28a7d12d0d236fc/detection" target="_blank" rel="noopener nofollow" style="white-space:nowrap">View report on virustotal.com</a></p>
     <p class="btn-note install-note">Windows may show a warning when you install, as it does for many new apps. Click <em>More info</em>, then <em>Run anyway</em>.</p>
   </div>
 
@@ -202,10 +202,10 @@
       <p>Each contract&#39;s own volatility, so skew and the term structure show at a glance. The badges above each expiry show its overall implied volatility.</p>
     </div>
     <div class="card pic-card">
-      <div class="map"><img src="img/avgo/avgo-option-time-value-per-day.png" width="550" height="840" alt="Broadcom (AVGO), Time value per remaining day, darkest near the money for short expiries."></div>
+      <div class="map"><img src="img/avgo/avgo-option-time-value-per-day.png" width="550" height="840" alt="Broadcom (AVGO), return on capital per year: darkest near the money for short expiries."></div>
       <p class="kind">Map</p>
-      <h3>Time value per day</h3>
-      <p>Each option&#39;s premium spread over the days it has left, so a seller&#39;s average daily income is visible at a glance.</p>
+      <h3>Return on capital</h3>
+      <p>The premium per year as a share of the capital the trade ties up, if the option expires worthless: the strike for a put, the shares for a covered call.</p>
     </div>
     <div class="card pic-card">
       <div class="map"><img src="img/avgo/avgo-implied-vs-realized-probability.png" width="550" height="840" alt="Broadcom (AVGO), implied minus realized touch probability: blue where the options price in more than the stock itself supports, red where less."></div>
@@ -237,11 +237,11 @@
       <button class="vid-play" type="button" hidden><span class="vid-pill"><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 1.5v17l15-8.5z"/></svg></i>Watch how it works <small>1:12</small></span></button>
     </figure>
     <ol class="steps steps-2">
-      <li><strong>Read the cone.</strong> Every dot is a listed contract on the price chart. Its color shows the map you pick: touch and expiry probabilities, implied volatility, open interest, spreads or time value, and with Pro the realized odds, expected value and risk per premium. Contour lines connect the strikes that match your probability at every expiry, one line per model: implied from the option prices, and with Pro the 10-year and adaptive realized odds, both <a href="#accuracy">tested against what actually happened</a>.</li>
-      <li><strong>Pick from the shortlist.</strong> The shortlist ranks the ten contracts that best fit a goal within your limits, such as the most premium per day for a given touch probability and days to expiry. With Pro, the goals include the highest expected value and the least risk per premium. Click a row and its tooltip shows the probabilities, implied volatility, spread and more.</li>
+      <li><strong>Read the cone.</strong> Every dot is a listed contract on the price chart. Its color shows the map you pick: touch and expiry probabilities, return on capital, implied volatility, open interest, unusual activity or spreads, and with Pro the realized odds, expected value and risk per premium. Contour lines connect the strikes that match your probability at every expiry, one line per model: implied from the option prices, and with Pro the 10-year and adaptive realized odds, both <a href="#accuracy">tested against what actually happened</a>.</li>
+      <li><strong>Pick from the shortlist.</strong> The shortlist ranks the ten contracts that best fit a goal within your limits, such as the highest return on capital or the most unusual activity, for a given touch probability and days to expiry. With Pro, the goals include the highest expected value and the least risk per premium. Click a row and its tooltip shows the probabilities, implied volatility, spread and more.</li>
     </ol>
     <figure class="shot" style="margin:26px 0 0">
-      <img src="img/options-analysis-software-aapl-put-shortlist.png" width="1555" height="928" loading="lazy" alt="OptionsCone Pro showing Apple (AAPL): the shortlist of puts with the most premium per day, the second one selected with its tooltip, the implied 30% touch contour, volatility badges, earnings stars, a moving average and the readout of a candle.">
+      <img src="img/options-analysis-software-aapl-return-on-capital-shortlist.png" width="1600" height="928" loading="lazy" alt="OptionsCone showing Apple (AAPL) on the return on capital map: the shortlist of the ten contracts with the highest return on capital, puts and calls with 20 to 45 days and a touch probability of at most 50%, the 325 put of 15 January selected with its tooltip (11.1% per year, $9.85 average theta per day, $32,500 capital used), the implied 30% touch contour, volatility badges, earnings stars, a moving average and the readout of a candle.">
     </figure>
     <div class="pos-row">
       <ol class="steps steps-3">
@@ -470,11 +470,11 @@
       <details class="faq"><summary>Can I see the numbers behind the colors?</summary>
         <p>Yes. The data table lists whatever the cone shows, strike by expiry, for the contracts that are actually listed. Switch it to delta to compare a whole chain with your broker at once. The Methods section explains what every number means.</p></details>
       <details class="faq"><summary>Is OptionsCone free?</summary>
-        <p>Yes. The probability cone, the maps for implied volatility, open interest, volume, bid-ask spread and time value, the shortlist and saved positions with a payoff graph are free. Pro adds the realized odds, implied vs realized, the expected value and risk maps for sellers, and the gamma exposure map (GEX).</p></details>
+        <p>Yes. The probability cone, the maps for return on capital, implied volatility, open interest, volume, unusual activity and bid-ask spread, the shortlist and saved positions with a payoff graph are free. Pro adds the realized odds, implied vs realized, the expected value and risk maps for sellers, and the gamma exposure map (GEX).</p></details>
       <details class="faq"><summary>Why does a chart show older data in the evening?</summary>
         <p>Option prices are only meaningful while the US market is open. Outside trading hours, the app shows your most recent download from the trading session, with its date. If a ticker has never been downloaded during trading hours, the app tells you so: download it again between 9:30 and 16:00 New York time, usually 15:30 to 22:00 in Central Europe.</p></details>
       <details class="faq"><summary>What is OptionsCone, and what is it not?</summary>
-        <p>OptionsCone is a Windows app for planning option positions. It downloads the whole option chain of a stock or ETF, checks every quote, and shows probabilities, implied volatility, premium per day and more for weekly and monthly expiries up to about six months out, with a payoff graph for your positions. It is not a trading platform or a live quote screen: there are no order buttons, each download is a snapshot of the chain, and options in their last days before expiry are left out, because with so little time left their prices no longer give reliable probabilities. It shows the odds, and the decision stays yours.</p></details>
+        <p>OptionsCone is a Windows app for planning option positions. It downloads the whole option chain of a stock or ETF, checks every quote, and shows probabilities, implied volatility, return on capital and more for weekly and monthly expiries up to about six months out, with a payoff graph for your positions. It is not a trading platform or a live quote screen: there are no order buttons, each download is a snapshot of the chain, and options in their last days before expiry are left out, because with so little time left their prices no longer give reliable probabilities. It shows the odds, and the decision stays yours.</p></details>
       <details class="faq"><summary>Why does Windows show a warning when I start it?</summary>
         <p>The executable is not code-signed, which costs money every year. SmartScreen warns about any unsigned program it has not seen often. Click <em>More info</em>, then <em>Run anyway</em>. Each release lists a SHA-256 checksum of the file in the <a href="changelog.html#checksum">changelog</a>, so you can check that it was not altered.</p></details>
       <details class="faq"><summary>Does it run on Mac or Linux?</summary>

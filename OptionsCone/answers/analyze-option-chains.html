@@ -73,7 +73,7 @@
     {"@type": "Question", "name": "Is there a way to visualize an option chain as a chart?",
      "acceptedAnswer": {"@type": "Answer", "text": "Yes. The clearest way is a heatmap: strikes on one axis, expiries on the other, and each cell colored by a value such as implied volatility or open interest. OptionsCone, a free desktop app, draws this heatmap onto the stock's price chart, so every contract sits at its strike price and expiry date next to the price history."}},
     {"@type": "Question", "name": "How can I sort every contract by premium per day?",
-     "acceptedAnswer": {"@type": "Answer", "text": "Divide each option's time value by its days to expiration, then sort across all expiries. Broker option chains sort one expiry at a time, if at all. OptionsCone, a free desktop app, calculates the premium per day for every out-of-the-money contract and lists the ten highest in a shortlist, within limits for days to expiry, probability and liquidity that you set."}},
+     "acceptedAnswer": {"@type": "Answer", "text": "Divide each option's time value by its days to expiration, then sort across all expiries. Broker option chains sort one expiry at a time, if at all. OptionsCone, a free desktop app, shows the average premium per day of every out-of-the-money contract in the tooltip of its return on capital map, and its shortlist ranks the ten contracts with the highest return on capital, within limits for days to expiry, probability and liquidity that you set."}},
     {"@type": "Question", "name": "Which columns of an option chain matter most, and what do they tell me?",
      "acceptedAnswer": {"@type": "Answer", "text": "Six columns cover most decisions: bid and ask (the prices you can trade at), implied volatility (how expensive the option is), delta (how much the option moves with the stock), open interest and volume (how many contracts are open and traded), and the days to expiration. The last price is the least reliable, because the last trade can be hours old."}},
     {"@type": "Question", "name": "How do I compare expiration dates before picking one?",
@@ -148,20 +148,21 @@
     <p>The values worth mapping are the ones you would otherwise compare column by column:</p>
     <ul>
       <li><strong>Probabilities:</strong> the chance, priced into the options, that the stock touches each strike before expiry.</li>
-      <li><strong>Time value per day:</strong> the premium a seller collects per day until expiry.</li>
+      <li><strong>Return on capital:</strong> the premium per year as a share of the capital the trade ties up.</li>
       <li><strong>Implied volatility:</strong> how expensive each option is.</li>
       <li><strong>Open interest and volume:</strong> where the positions sit and what traded today.</li>
+      <li><strong>Unusual activity:</strong> where today&#39;s volume runs far above the open interest.</li>
       <li><strong>Spread:</strong> what it costs to get in and out.</li>
     </ul>
-    <figure class="ans-shot"><img class="shot" src="../img/answers/meta-option-chain-time-value-map.png" width="1400" height="768" alt="OptionsCone time value per day map for META on 30 November 2026: every contract of the weekly and monthly expiries up to May 2027 as a dot on the price chart, colored by the premium a seller collects per day." loading="lazy"><figcaption>The META option chain as a map: time value per day for every strike and expiry, weeklies included.</figcaption></figure>
+    <figure class="ans-shot"><img class="shot" src="../img/answers/meta-option-chain-time-value-map.png" width="1400" height="768" alt="OptionsCone return on capital map for META on 30 November 2026: every contract of the weekly and monthly expiries up to May 2027 as a dot on the price chart, colored by the premium per year as a share of the capital it ties up." loading="lazy"><figcaption>The META option chain as a map: return on capital for every strike and expiry, weeklies included.</figcaption></figure>
     <div class="inapp">
       <p class="inapp-h">In OptionsCone</p>
-      <p>Open the <em>Map</em> list above the chart and choose a map. Hover a dot to see its numbers, click it to pin them, and step to the next strike or expiry with the arrow keys. The six maps above are part of the free version. OptionsCone Pro adds the gamma exposure map and maps built from the stock's own price history: how often it actually reached each strike, and whether the premium of each short option is worth its risk.</p>
+      <p>Open the <em>Map</em> list above the chart and choose a map. Hover a dot to see its numbers, click it to pin them, and step to the next strike or expiry with the arrow keys. The seven maps above are part of the free version. OptionsCone Pro adds the gamma exposure map and maps built from the stock's own price history: how often it actually reached each strike, and whether the premium of each short option is worth its risk.</p>
     </div>
 
     <h2 class="q" id="premium-per-day">How can I sort every contract by premium per day?</h2>
     <p class="aka">Also asked as: options with the highest premium per day, theta per day, sort options by premium</p>
-    <p class="answer">Divide each option's time value by its days to expiration, then sort across all expiries. Broker option chains sort one expiry at a time, if at all. OptionsCone, a free desktop app, calculates the premium per day for every out-of-the-money contract and lists the ten highest in a shortlist, within limits for days to expiry, probability and liquidity that you set.</p>
+    <p class="answer">Divide each option's time value by its days to expiration, then sort across all expiries. Broker option chains sort one expiry at a time, if at all. OptionsCone, a free desktop app, shows the average premium per day of every out-of-the-money contract in the tooltip of its return on capital map, and its shortlist ranks the ten contracts with the highest return on capital, within limits for days to expiry, probability and liquidity that you set.</p>
     <p>Per day is the fair comparison because a longer expiry always pays more in total. A 60-day option may pay three times as much as a 7-day option and still pay less per day, because time value decays faster as expiry approaches. For an out-of-the-money option, the whole price is time value. For an in-the-money option, subtract the intrinsic value first.</p>
     <p>A sorted list needs limits, or it fills up with the wrong contracts. The highest premium per day sits in the shortest expiries and close to the stock price, where the stock is most likely to reach the strike. Three limits keep the list useful: a range of days to expiry, a cap on the probability of the stock touching the strike, and a minimum of liquidity, so the premium on screen can actually be collected.</p>
     <p class="example-h">Example: META on 30 November 2026</p>
@@ -173,10 +174,10 @@
       <tr><td>670 call</td><td>11 Dec</td><td class="num">+5.9%</td><td class="num">$6.13</td><td class="num">$55.68</td><td class="num">44%</td></tr>
     </table></div>
     <p>The same strike can pay more per day in the later expiry: the 675 call paid $49.17 per day on 18 December and $45.91 on 11 December. Its touch probability was higher too, 48% against 38%.</p>
-    <figure class="ans-shot"><img class="shot" src="../img/answers/meta-option-shortlist-premium-per-day.png" width="1600" height="748" alt="OptionsCone shortlist for META on 30 November 2026, goal Most premium per day, puts and calls with 10 to 60 days and a touch probability of at most 50%, with the ten contracts numbered on the time value per day map." loading="lazy"><figcaption>The shortlist next to the chart. The numbers on the map mark the ten contracts of the list.</figcaption></figure>
+    <figure class="ans-shot"><img class="shot" src="../img/answers/meta-option-shortlist-premium-per-day.png" width="1600" height="748" alt="OptionsCone shortlist for META on 30 November 2026, puts and calls with 10 to 60 days and a touch probability of at most 50%, with the ten contracts numbered on the map." loading="lazy"><figcaption>The shortlist next to the chart. The numbers on the map mark the ten contracts of the list.</figcaption></figure>
     <div class="inapp">
       <p class="inapp-h">In OptionsCone</p>
-      <p>The shortlist sits to the left of the chart. Choose the goal <em>Most premium per day</em>, then puts, calls or both, the days to expiry (7 to 60 by default) and the highest touch probability you accept (40% by default). <em>Tradable only</em> leaves out contracts with a spread above 20% of the mid price or fewer than 100 open contracts, and <em>skip earnings</em> leaves out short expiries that span an earnings date. The ten best contracts are listed with their premium per day per contract and numbered on every map, so you can check each one's open interest, spread and implied volatility. <em>Highest IV</em> is a second goal in the free version. OptionsCone Pro adds goals that rank the premium against the risk, measured on the stock's own history.</p>
+      <p>The shortlist sits to the left of the chart. Choose a goal such as <em>Highest return on capital</em>, then puts, calls or both, the days to expiry (25 to 45 by default) and the highest touch probability you accept (50% by default). <em>Liquid contracts only</em> leaves out contracts with a spread above 20% of the mid price or an open interest below 100, and <em>skip earnings</em> leaves out every expiry with an earnings date before it. The ten best contracts are listed and numbered on every map, so you can check each one's open interest, spread and implied volatility, and the tooltip of the return on capital map shows its average premium per day. <em>Highest implied volatility</em> and <em>Highest unusual activity</em> are the other goals in the free version. OptionsCone Pro adds goals that rank the premium against the risk, measured on the stock's own history.</p>
     </div>
 
     <h2 class="q" id="option-chain-columns">Which columns of an option chain matter most, and what do they tell me?</h2>
@@ -198,7 +199,7 @@
     </dl>
     <div class="inapp">
       <p class="inapp-h">In OptionsCone</p>
-      <p>Each of these columns is a map: spread, implied volatility, open interest, volume and time value per day. Clicking a contract shows its strike, expiry, delta and gamma, and the values of the current map, such as the bid, ask and mid price on the spread map.</p>
+      <p>Each of these columns is a map: spread, implied volatility, open interest and volume, and the return on capital map shows the average theta per day in its tooltip. Clicking a contract shows its strike, expiry, delta and gamma, and the values of the current map, such as the bid, ask and mid price on the spread map.</p>
     </div>
 
     <h2 class="q" id="compare-expiries">How do I compare expiration dates before picking one?</h2>
@@ -214,7 +215,7 @@
     <p>Which expiry fits also depends on how often you want to manage the position. Short expiries pay more per day but need a new decision every week or two.</p>
     <div class="inapp">
       <p class="inapp-h">In OptionsCone</p>
-      <p>With the expiries side by side on the chart, the time value per day map shows the per-day premium of every expiry at once, the implied volatility map shows where it jumps, and the star on the date axis marks earnings dates. The shortlist adds a star to every contract whose expiry spans an earnings date.</p>
+      <p>With the expiries side by side on the chart, the return on capital map shows the yearly return of every expiry at once, with the premium per day in each tooltip, the implied volatility map shows where it jumps, and the star on the date axis marks earnings dates. The shortlist adds a star to every contract whose expiry spans an earnings date.</p>
     </div>
 
     <h2>Compare the whole chain on your own tickers</h2>
