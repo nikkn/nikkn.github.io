@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="max-image-preview:large">
+<title>0DTE options: meaning, how they work, real SPY data</title>
+<meta name="description" content="0DTE meaning: options that expire the same day. How they are priced, why they move so fast, touch vs finish odds from ten years of SPY data, and the risks.">
+<link rel="canonical" href="https://nikolai-alexander.com/OptionsCone/0dte-options.html">
+<link rel="icon" href="brand/favicon-16.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="0DTE options: what they are and what ten years of SPY and QQQ data show">
+<meta property="og:description" content="How same-day options are priced, how often a level is touched vs held to the close, and how big daily moves really are.">
+<meta property="og:url" content="https://nikolai-alexander.com/OptionsCone/0dte-options.html">
+<meta property="og:image" content="https://nikolai-alexander.com/OptionsCone/img/guides/0dte-touch-vs-close-spy-qqq.png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="2000">
+<meta property="og:site_name" content="OptionsCone">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css?v=16">
+<style>
+  .byline { font-size: 14px; color: var(--ink-3); margin: 0 0 22px; }
+  .data-note { font-size: 13.5px; color: var(--ink-3); border-left: 3px solid var(--line); padding: 2px 0 2px 12px; }
+  ul.sources { font-size: 14px; color: var(--ink-2); }
+  .num td { font-family: var(--mono); font-size: 14px; }
+  figure img { display: block; width: 100%; height: auto; }
+  .todo { border: 2px dashed #d9822b; padding: 10px 14px; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "0DTE options: meaning, how they work, real SPY and QQQ data",
+  "description": "0DTE meaning: options that expire the same day. How they are priced, why they move so fast, touch vs finish odds from ten years of SPY data, and the risks.",
+  "image": {
+    "@type": "ImageObject",
+    "contentUrl": "https://nikolai-alexander.com/OptionsCone/img/guides/0dte-touch-vs-close-spy-qqq.png",
+    "width": 2400,
+    "height": 2000,
+    "caption": "Chart of how often SPY and QQQ touched a level during the day and how often they closed beyond it, measured from the open, 2,519 sessions from December 2016 to December 2026. SPY: ±0.5% touched 68%, closed beyond 41%. ±0.75% 45% and 26%. ±1% 30% and 16%. ±1.25% 19% and 11%. ±1.5% 14% and 7%. ±2% 7% and 3%. QQQ: ±0.5% 85% and 55%. ±0.75% 65% and 39%. ±1% 49% and 28%. ±1.25% 36% and 21%. ±1.5% 26% and 14%. ±2% 13% and 7%."
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Nikolai Alexander",
+    "url": "https://nikolai-alexander.com/#about",
+    "description": "I studied business and econometrics, worked in biotech as product lead and later associate commercial director, and have done quantitative research on financial markets for more than ten years. Today I advise on data analytics and teach statistical methods up to PhD level, and I build research tools for market analysis.",
+    "sameAs": [
+      "https://x.com/nikkn_alexander"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "OptionsCone"
+  },
+  "datePublished": "2026-12-30",
+  "dateModified": "2026-12-30",
+  "about": [
+    "0DTE options",
+    "0DTE meaning",
+    "zero days to expiration",
+    "SPY 0DTE",
+    "SPX 0DTE",
+    "expected move",
+    "probability of touch"
+  ],
+  "mainEntityOfPage": "https://nikolai-alexander.com/OptionsCone/0dte-options.html"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does 0DTE stand for?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "0DTE stands for zero days to expiration. A 0DTE option expires at the end of the trading day on which it is traded. One day before, the same contract is a 1DTE option."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When do 0DTE options expire?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "At the end of the trading day. For SPX weekly options (SPXW), trading in the expiring series ends at 4:00 p.m. New York time, or 1:00 p.m. on half days, and they settle in cash on the closing prices. SPY and QQQ options settle into shares, and exercise instructions are accepted until 5:30 p.m. New York time, with earlier cutoffs at many brokers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which options have 0DTE expiries every day?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SPX and XSP (Mini-SPX) options expire every trading day, and so do SPY and QQQ options. Single stocks mostly expire on Fridays. Since early 2026, Nasdaq also lists Monday and Wednesday expirations for Alphabet, Amazon, Apple, Meta, Microsoft, Nvidia, Tesla, Broadcom and the iShares Bitcoin Trust ETF, except on dates with an earnings report after the close."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When did 0DTE trading start?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every option has a last day, but daily expirations came in 2022. Cboe added Tuesday SPX expirations from April 18, 2022 and Thursday expirations from May 11, 2022, so SPX options expire every trading day. SPY and QQQ followed with Tuesday and Thursday expirations in November 2022."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why are 0DTE options so popular?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They are cheap in dollars, the result is known the same day, and they let traders hedge or bet on a single session. In 2025, 0DTE contracts made up about 59% of all SPX option volume, and Cboe estimates that around half of that comes from retail traders."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is 0DTE gambling?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Options are a zero-sum contract between buyer and seller before costs, so every dollar one side wins the other loses. What makes 0DTE feel like a bet is the shape of the outcomes: on most days the move is small, on a few days it is large. Sellers of 0DTE premium win often and lose rarely but big, buyers the other way round. Whether either side comes out ahead depends on how the option prices compare with the moves that follow."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between 0DTE and 1DTE?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only the time left. A 1DTE option expires the next trading day, so it holds an overnight gap and a full session of time value. A 0DTE option has only the hours until today's close."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is trading 0DTE options day trading?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Opening and closing the same option on the same day is a day trade. In 2026 FINRA replaced the $25,000 pattern day trader minimum with intraday margin rules, and brokers are phasing the change in, so the exact limits depend on your broker."
+      }
+    }
+  ]
+}
+</script>
+<script data-goatcounter="https://optionscone.goatcounter.com/count" async src="count.js"></script>
+<script src="consent.js?v=1" defer></script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="./"><picture><source media="(prefers-color-scheme: dark)" srcset="brand/optionscone-wordmark-dark.svg"><img src="brand/optionscone-wordmark-light.svg" alt="OptionsCone" width="183" height="34"></picture></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="./">Home</a>
+      <a href="use-cases.html" aria-current="page">Use cases</a>
+      <a href="manual.html">Manual</a>
+      <a href="methods.html">Methods</a>
+      <a href="accuracy.html">Test results</a>
+      <a href="answers/">Answers</a>
+      <a class="btn small primary" href="https://licence.optionscone.com/get/free">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<div class="doc">
+
+  <nav class="toc" aria-label="On this page">
+    <p>On this page</p>
+    <ul>
+      <li><a href="#meaning">What 0DTE means</a></li>
+      <li><a href="#list">Which options have 0DTE</a></li>
+      <li><a href="#start">When 0DTE started</a></li>
+      <li><a href="#priced">How a 0DTE option is priced</a></li>
+      <li><a href="#example">A real example</a></li>
+      <li><a href="#touch">Touched vs closed beyond</a></li>
+      <li><a href="#moves">How big daily moves are</a></li>
+      <li><a href="#setups">Common 0DTE setups</a></li>
+      <li><a href="#risks">Risks</a></li>
+      <li><a href="#gex">0DTE and GEX</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+  </nav>
+
+  <article class="prose">
+    <h1>0DTE options: meaning, how they work, real SPY and QQQ data</h1>
+    <p class="byline">By <a href="https://nikolai-alexander.com/#about">Nikolai Alexander</a> &middot; 30 December 2026</p>
+    <p class="lede">0DTE means zero days to expiration: options that expire at the end of the day on which they are traded. They are the busiest corner of the US options market. In 2025, 0DTE contracts made up about 59% of all S&amp;P 500 index option volume, according to Cboe, the exchange that lists SPX options. This guide explains how they work and how they are priced, and checks common intuitions against ten years of SPY and QQQ prices.</p>
+
+    <p><strong>In short:</strong> a 0DTE option has only hours of time value left. Its price reflects how far the market expects the underlying to move before the close, and that range shrinks with every hour. Today's numbers for SPY and QQQ, with the expected move and the odds for each strike, are on the <a href="spy-0dte-expected-move.html">SPY 0DTE</a> and <a href="qqq-0dte-expected-move.html">QQQ 0DTE</a> pages.</p>
+
+    <h2 id="meaning">What does 0DTE mean?</h2>
+    <p>0DTE stands for zero days to expiration. Any option becomes a 0DTE option on its last trading day: a weekly SPY option listed a week ago is a 0DTE contract on the morning it expires. One day earlier, it is a 1DTE option. "0DTE calls" and "0DTE puts" are ordinary calls and puts on their last day. Where the stock or ETF stands at the close decides what they are worth.</p>
+
+    <h2 id="list">Which options have 0DTE expiries?</h2>
+    <ul>
+      <li><strong>Every trading day:</strong> SPX and XSP (Mini-SPX) index options, and SPY and QQQ options.</li>
+      <li><strong>Several days a week:</strong> since early 2026, Nasdaq lists Monday and Wednesday expirations for Alphabet, Amazon, Apple, Meta, Microsoft, Nvidia, Tesla, Broadcom and the iShares Bitcoin Trust ETF, in addition to Fridays. They are not listed on dates with an earnings report after the close.</li>
+      <li><strong>Fridays:</strong> most other stocks and ETFs with weekly options. On a Friday, their weekly options are 0DTE too.</li>
+    </ul>
+
+    <h2 id="start">When did 0DTE trading start?</h2>
+    <p>Options have always had a last day, but daily expirations are recent. SPX weeklies used to expire on Mondays, Wednesdays and Fridays. Cboe added Tuesday expirations from April 18, 2022 and Thursday expirations from May 11, 2022, so SPX options now expire every trading day. SPY and QQQ followed with Tuesday and Thursday expirations in November 2022. Volume grew with it, to the majority of SPX volume today.</p>
+
+    <h2 id="priced">How a 0DTE option is priced</h2>
+    <p>A 0DTE option is worth its intrinsic value plus the time value of the hours left. Time value melts as the close comes nearer, and it melts faster at the end: if moves grow with the square root of time, an option has 96% of the full session's move ahead at 10:00, 78% at noon, 55% at 14:00, 39% at 15:00, 28% at 15:30 and only 16% at 15:50.</p>
+    <figure>
+      <picture>
+        <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="img/guides/0dte-expected-move-through-the-day-dark-1200.webp 1200w, img/guides/0dte-expected-move-through-the-day-dark.webp 2400w" sizes="(max-width: 792px) calc(100vw - 32px), 760px">
+        <source type="image/webp" srcset="img/guides/0dte-expected-move-through-the-day-1200.webp 1200w, img/guides/0dte-expected-move-through-the-day.webp 2400w" sizes="(max-width: 792px) calc(100vw - 32px), 760px">
+        <img class="shot" src="img/guides/0dte-expected-move-through-the-day.png" width="2400" height="2000" alt="Model chart of the share of a full-session move still ahead at each time of day, with the square root of the time left: 10:00 96%, 12:00 78%, 14:00 55%, 15:00 39%, 15:30 28%, 15:50 16%, with the opening range from 9:30 to 10:00 shaded.">
+      </picture>
+      <figcaption>Model: the share of the full-session move still ahead at each time of day. Real sessions are busier right after the open and before the close.</figcaption>
+    </figure>
+    <p>The price of the at-the-money straddle, one call plus one put at the strike nearest the stock or ETF price, is the move the market expects until the close. Divided by that stock or ETF price, it gives the expected move in percent. The odds for each strike come from the prices of neighboring strikes, which is how the <a href="spy-0dte-expected-move.html">SPY 0DTE page</a> reads them every morning. It takes the option prices of just after 10:00 New York time, once the opening range has formed: in the first 30 minutes the swings and the bid-ask spreads are widest.</p>
+    <p>Two Greeks dominate on the last day. Theta, the loss of time value, is concentrated in the final hours. Gamma, the speed at which delta changes, is very high near the strike: a small move in the last hour can turn an option from nearly worthless into one that is in the money, and back.</p>
+
+    <h2 id="example">A real example</h2>
+    <p>On 28 December 2026 at 10:18 New York time, SPY stood at 737.12, taken from the option prices. The straddle of the options expiring that day cost $199.80 per contract, an expected move of ±0.27% to the close, or 735.12 to 739.12. The options gave a 61% chance that SPY would close inside that range, 20% that it would close above it and 19% that it would close below it.</p>
+    <figure>
+      <picture>
+        <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="img/0dte/spy-0dte-odds-by-strike-chart-explained-dark-1200.webp 1200w, img/0dte/spy-0dte-odds-by-strike-chart-explained-dark.webp 2400w" sizes="(max-width: 792px) calc(100vw - 32px), 760px">
+        <source type="image/webp" srcset="img/0dte/spy-0dte-odds-by-strike-chart-explained-1200.webp 1200w, img/0dte/spy-0dte-odds-by-strike-chart-explained.webp 2400w" sizes="(max-width: 792px) calc(100vw - 32px), 760px">
+        <img class="shot" src="img/0dte/spy-0dte-odds-by-strike-chart-explained.png" width="2400" height="1600" loading="lazy" alt="How to read the SPY 0DTE odds chart, with a real example from 28 December 2026 at 10:18 New York: rows of strikes at half, one, one and a half and two expected moves from the price, solid bars for the chance to close beyond each strike, light bars for the chance to touch it before the close, SPY's price of 737.12, the expected move of ±0.27% (735.12 to 739.12) with a 61% chance to close inside, and the last session's move of ±0.49%.">
+      </picture>
+      <figcaption>SPY's 0DTE odds by strike on 28 December 2026, 10:18 New York time, with notes on how to read the chart.</figcaption>
+    </figure>
+    <p>Two strikes from that morning show the difference between finishing beyond a strike and touching it. The 738 call, 0.12% above the price, had a 36% chance to finish in the money and a 65% chance to be touched during the rest of the day, for $61.50 per contract. The 735 put, 0.29% below the price, had an 18% chance to finish beyond its strike and a 32% chance to be touched, for $33.50.</p>
+    <p>SPY closed at 738.58, 0.20% above its price at 10:18 and inside the expected range. The 738 call finished in the money and the 735 put expired worthless. Someone who sold the straddle at 10:18 and held it to the close would have kept $53.80 of the $199.80 premium per contract, before fees. A single day says little about the odds. Over many sessions, a range that holds about 61% of the time is broken on about two days in five. The <a href="spy-0dte-expected-move.html">SPY 0DTE expected move</a> page shows the same figures for the current session.</p>
+
+    <h2 id="touch">Touched during the day vs closed beyond</h2>
+    <p>A level being reached during the day is far more common than a level holding until the close. Over ten years, a move of 1% from the open was touched on 30% of SPY's sessions but held to the close on only 16%. For QQQ, which moves more, the same 1% was touched on 49% of days and held on 28%.</p>
+    <figure>
+      <picture>
+        <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="img/guides/0dte-touch-vs-close-spy-qqq-dark-1200.webp 1200w, img/guides/0dte-touch-vs-close-spy-qqq-dark.webp 2400w" sizes="(max-width: 792px) calc(100vw - 32px), 760px">
+        <source type="image/webp" srcset="img/guides/0dte-touch-vs-close-spy-qqq-1200.webp 1200w, img/guides/0dte-touch-vs-close-spy-qqq.webp 2400w" sizes="(max-width: 792px) calc(100vw - 32px), 760px">
+        <img class="shot" src="img/guides/0dte-touch-vs-close-spy-qqq.png" width="2400" height="2000" loading="lazy" alt="Chart of how often SPY and QQQ touched a level during the day and how often they closed beyond it, measured from the open, 2,519 sessions from December 2016 to December 2026. SPY: ±0.5% touched 68%, closed beyond 41%. ±0.75% 45% and 26%. ±1% 30% and 16%. ±1.25% 19% and 11%. ±1.5% 14% and 7%. ±2% 7% and 3%. QQQ: ±0.5% 85% and 55%. ±0.75% 65% and 39%. ±1% 49% and 28%. ±1.25% 36% and 21%. ±1.5% 26% and 14%. ±2% 13% and 7%.">
+      </picture>
+      <figcaption>Share of sessions in which SPY and QQQ touched a level measured from the open (light) and closed beyond it (solid).</figcaption>
+    </figure>
+    <div class="table-scroll"><table class="num">
+      <tr><th>Move from the open</th><th>SPY touched</th><th>SPY closed beyond</th><th>QQQ touched</th><th>QQQ closed beyond</th></tr>
+      <tr><td>±0.5%</td><td>68.0%</td><td>41.0%</td><td>84.8%</td><td>54.7%</td></tr>
+      <tr><td>±0.75%</td><td>45.0%</td><td>26.2%</td><td>64.9%</td><td>38.8%</td></tr>
+      <tr><td>±1%</td><td>29.8%</td><td>16.3%</td><td>49.0%</td><td>28.3%</td></tr>
+      <tr><td>±1.25%</td><td>19.2%</td><td>11.0%</td><td>35.8%</td><td>20.7%</td></tr>
+      <tr><td>±1.5%</td><td>13.8%</td><td>7.1%</td><td>26.2%</td><td>14.4%</td></tr>
+      <tr><td>±2%</td><td>6.7%</td><td>3.3%</td><td>13.1%</td><td>7.4%</td></tr>
+    </table></div>
+    <p class="data-note">Data: daily open, high, low and close of SPY and QQQ, 2,519 sessions from December 2016 to December 2026. Touched: the day's high or low reached the level. Closed beyond: the close was at or beyond it.</p>
+    <p>At typical distances, touching is about 1.8 times as likely as closing beyond. For small moves the ratio is lower, around 1.6, and far out it approaches 2, the textbook value for a random walk. For a 0DTE trader this means a short strike will often be tested during the day even when it ends out of the money, and a stop placed at the strike will be hit much more often than the odds of finishing in the money suggest.</p>
+
+    <h2 id="moves">How big daily moves really are</h2>
+    <p>Most sessions are quiet. SPY moved less than 0.5% from the open to the close on 59% of days and less than 1% on 84%. Yet its average move was 0.58%, well above the typical (median) move of 0.39%, because a few large days pull the average up: 3.3% of sessions moved 2% or more. QQQ moves more, with a median of 0.57% and an average of 0.80%.</p>
+    <figure>
+      <picture>
+        <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="img/guides/0dte-daily-move-sizes-spy-qqq-dark-1200.webp 1200w, img/guides/0dte-daily-move-sizes-spy-qqq-dark.webp 2400w" sizes="(max-width: 792px) calc(100vw - 32px), 760px">
+        <source type="image/webp" srcset="img/guides/0dte-daily-move-sizes-spy-qqq-1200.webp 1200w, img/guides/0dte-daily-move-sizes-spy-qqq.webp 2400w" sizes="(max-width: 792px) calc(100vw - 32px), 760px">
+        <img class="shot" src="img/guides/0dte-daily-move-sizes-spy-qqq.png" width="2400" height="2000" loading="lazy" alt="Chart of the share of days by the size of the move from the open to the close, SPY and QQQ, 2,519 sessions from December 2016 to December 2026. SPY: 0 to 0.25% on 35.5% of days, 0.25 to 0.5% 23.6%, 0.5 to 0.75% 14.8%, 0.75 to 1% 9.9%, 1 to 1.5% 9.2%, 1.5 to 2% 3.8%, 2 to 3% 2.3%, 3% or more 1.0%. QQQ: 24.8%, 20.5%, 15.9%, 10.5%, 13.9%, 7.0%, 5.1%, 2.3%. SPY moved less than 0.5% on 59% of days, its average move was 0.58%.">
+      </picture>
+      <figcaption>Share of days by the size of the move from the open to the close, in either direction.</figcaption>
+    </figure>
+    <div class="table-scroll"><table class="num">
+      <tr><th>Move, open to close</th><th>SPY, share of days</th><th>QQQ, share of days</th></tr>
+      <tr><td>0 to 0.25%</td><td>35.5%</td><td>24.8%</td></tr>
+      <tr><td>0.25 to 0.5%</td><td>23.6%</td><td>20.5%</td></tr>
+      <tr><td>0.5 to 0.75%</td><td>14.8%</td><td>15.9%</td></tr>
+      <tr><td>0.75 to 1%</td><td>9.9%</td><td>10.5%</td></tr>
+      <tr><td>1 to 1.5%</td><td>9.2%</td><td>13.9%</td></tr>
+      <tr><td>1.5 to 2%</td><td>3.8%</td><td>7.0%</td></tr>
+      <tr><td>2 to 3%</td><td>2.3%</td><td>5.1%</td></tr>
+      <tr><td>3% or more</td><td>1.0%</td><td>2.3%</td></tr>
+    </table></div>
+    <p class="data-note">Data: the same 2,519 sessions of SPY and QQQ, December 2016 to December 2026, move from the open to the close in either direction.</p>
+    <p>This shape explains much of the 0DTE experience. Selling premium wins on many quiet days and loses on the few large ones. Buying premium loses small amounts often and pays off rarely. The <a href="spy-0dte-expected-move.html#score">daily record on the SPY 0DTE page</a> tracks how often the move the straddle priced in held to the close.</p>
+
+    <h2 id="setups">Common 0DTE setups and what they bet on</h2>
+    <ul>
+      <li><strong>Buying a call or a put:</strong> a bet that the stock or ETF moves beyond the strike plus the premium before the close. The chance to finish beyond the strike is the number to compare with the price paid.</li>
+      <li><strong>Selling a straddle or a strangle:</strong> a bet that the move stays smaller than the premium collected. The expected move and the chance to close inside it describe the odds, and the size of the rare large days describes the risk.</li>
+      <li><strong>Iron condor or iron fly:</strong> the same bet as a short strangle or straddle, with bought options further out that cap the loss.</li>
+      <li><strong>Credit spread:</strong> one side only, a bet that the stock or ETF stays above (put spread) or below (call spread) the short strike. Here the touch odds matter as much as the finish odds, because a tested strike is when most traders act.</li>
+    </ul>
+    <p>None of these is better in itself. Each one trades a probability against a payoff, and the option prices already reflect the market's view of both.</p>
+
+    <h2 id="risks">Risks specific to 0DTE</h2>
+    <ul>
+      <li><strong>Gamma in the last hour:</strong> near the strike, delta can swing from close to 0 to close to 1 within minutes, and so can the value of the position.</li>
+      <li><strong>Assignment and pin risk:</strong> SPY and QQQ options are American style and settle into shares. An option that ends at least one cent in the money is exercised automatically, and exercise instructions are accepted until 5:30 p.m. New York time, so a move after the close can turn a position that looked flat into shares the next morning. SPX and XSP options are European style and settle in cash, with no early assignment and no shares.</li>
+      <li><strong>Spreads and costs:</strong> bid-ask spreads are widest in the first minutes after the open, and commissions weigh more on small premiums.</li>
+      <li><strong>Day-trading rules:</strong> in 2026 FINRA replaced the $25,000 pattern day trader minimum with intraday margin rules. Brokers are phasing the change in, so check the limits at your own broker.</li>
+    </ul>
+
+    <h2 id="gex">0DTE and gamma exposure (GEX)</h2>
+    <p>Market makers who sell 0DTE options hedge them with the underlying, and because 0DTE gamma is so high, that hedging can matter for the day's price action. Gamma exposure (GEX) estimates how this hedging works for all open options together. The <a href="gex-gamma-exposure.html">GEX guide</a> explains the levels, and the <a href="spy-gamma-exposure.html">SPY gamma exposure</a> and <a href="qqq-gamma-exposure.html">QQQ gamma exposure</a> pages show the call wall, put wall and gamma flip of each session. The 0DTE pages set the day's expected range against these levels.</p>
+
+    <h2 id="faq">0DTE FAQ</h2>
+    <h3>What does 0DTE stand for?</h3>
+    <p>0DTE stands for zero days to expiration. A 0DTE option expires at the end of the trading day on which it is traded. One day before, the same contract is a 1DTE option.</p>
+    <h3>When do 0DTE options expire?</h3>
+    <p>At the end of the trading day. For SPX weekly options (SPXW), trading in the expiring series ends at 4:00 p.m. New York time, or 1:00 p.m. on half days, and they settle in cash on the closing prices. SPY and QQQ options settle into shares, and exercise instructions are accepted until 5:30 p.m. New York time, with earlier cutoffs at many brokers.</p>
+    <h3>Which options have 0DTE expiries every day?</h3>
+    <p>SPX and XSP (Mini-SPX) options expire every trading day, and so do SPY and QQQ options. Single stocks mostly expire on Fridays. Since early 2026, Nasdaq also lists Monday and Wednesday expirations for Alphabet, Amazon, Apple, Meta, Microsoft, Nvidia, Tesla, Broadcom and the iShares Bitcoin Trust ETF, except on dates with an earnings report after the close.</p>
+    <h3>When did 0DTE trading start?</h3>
+    <p>Every option has a last day, but daily expirations came in 2022. Cboe added Tuesday SPX expirations from April 18, 2022 and Thursday expirations from May 11, 2022, so SPX options expire every trading day. SPY and QQQ followed with Tuesday and Thursday expirations in November 2022.</p>
+    <h3>Why are 0DTE options so popular?</h3>
+    <p>They are cheap in dollars, the result is known the same day, and they let traders hedge or bet on a single session. In 2025, 0DTE contracts made up about 59% of all SPX option volume, and Cboe estimates that around half of that comes from retail traders.</p>
+    <h3>Is 0DTE gambling?</h3>
+    <p>Options are a zero-sum contract between buyer and seller before costs, so every dollar one side wins the other loses. What makes 0DTE feel like a bet is the shape of the outcomes: on most days the move is small, on a few days it is large. Sellers of 0DTE premium win often and lose rarely but big, buyers the other way round. Whether either side comes out ahead depends on how the option prices compare with the moves that follow.</p>
+    <h3>What is the difference between 0DTE and 1DTE?</h3>
+    <p>Only the time left. A 1DTE option expires the next trading day, so it holds an overnight gap and a full session of time value. A 0DTE option has only the hours until today's close.</p>
+    <h3>Is trading 0DTE options day trading?</h3>
+    <p>Opening and closing the same option on the same day is a day trade. In 2026 FINRA replaced the $25,000 pattern day trader minimum with intraday margin rules, and brokers are phasing the change in, so the exact limits depend on your broker.</p>
+
+    <h2>Today's 0DTE numbers</h2>
+    <ul>
+      <li><a href="spy-0dte-expected-move.html">SPY 0DTE today</a> and <a href="qqq-0dte-expected-move.html">QQQ 0DTE today</a>: the expected move, the chance to finish beyond or touch each strike, the premium, and the daily record.</li>
+      <li><a href="options-probability-calculator.html">Options probability calculator</a>: the chance to finish beyond or touch any strike, for any expiry.</li>
+      <li><a href="expected-move-calculator.html">Expected move calculator</a>: the range from implied volatility or from a straddle price.</li>
+    </ul>
+    <h2 id="sources">Sources</h2>
+    <ul class="sources">
+      <li>Cboe Global Markets, trading volume report for December and full-year 2025 (January 2026): 0DTE share of SPX option volume.</li>
+      <li>Cboe, "Cboe to Add Tuesday and Thursday Expirations for SPX Weeklys Options" (April 13, 2022).</li>
+      <li>Cboe Options, notice on Tuesday and Thursday expiring weekly options for SPY and QQQ (November 2022).</li>
+      <li>Nasdaq, "Nasdaq Lists New Options Expiries: What It Means and Why It Matters" (2026).</li>
+      <li>Touch, close and move-size figures: own count from daily SPY and QQQ prices, December 2016 to December 2026.</li>
+    </ul>
+    <p class="fine" style="margin-top:44px">Nothing on this page is a recommendation to buy or sell any option. 0DTE options can lose their whole value within hours.</p>
+  </article>
+
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <p><a href="/OptionsCone/legal.html" rel="nofollow">Legal notice</a> &middot; <a href="https://billing.stripe.com/p/login/eVqbJ14of3vwabb4NSbII00" rel="nofollow">Cancel subscription here</a></p>
+      <p>Not financial advice.</p>
+    </div>
+    <div>
+      <p><a href="./">Home</a> &middot; <a href="manual.html">Manual</a> &middot; <a href="methods.html">Methods</a> &middot; <a href="changelog.html">What&#39;s new</a> &middot; <a href="mailto:research@nikolai-alexander.com">Report a problem</a></p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

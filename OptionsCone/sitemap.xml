@@ -107,4 +107,11 @@
     <image:image><image:loc>https://dl.optionscone.com/site/em/qqq-weekly-expected-move-odds-by-strike.png</image:loc></image:image>
     <image:image><image:loc>https://dl.optionscone.com/site/em/qqq-monthly-expected-move-odds-by-strike.png</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://nikolai-alexander.com/OptionsCone/0dte-options.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <image:image><image:loc>https://nikolai-alexander.com/OptionsCone/img/guides/0dte-expected-move-through-the-day.png</image:loc></image:image>
+    <image:image><image:loc>https://nikolai-alexander.com/OptionsCone/img/guides/0dte-touch-vs-close-spy-qqq.png</image:loc></image:image>
+    <image:image><image:loc>https://nikolai-alexander.com/OptionsCone/img/guides/0dte-daily-move-sizes-spy-qqq.png</image:loc></image:image>
+  </url>
 </urlset>
