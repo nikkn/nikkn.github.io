@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="max-image-preview:large">
+<title>QQQ expected move this week and month: odds by strike</title>
+<meta name="description" content="QQQ weekly and monthly expected move from option prices, updated every trading day, with the odds for each strike and a record of how often the move held.">
+<link rel="canonical" href="https://nikolai-alexander.com/OptionsCone/qqq-expected-move.html">
+<link rel="icon" href="brand/favicon-16.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="QQQ expected move: ±1.12% this week, ±3.01% to Jan 15, 29 December 2026">
+<meta property="og:description" content="Chance to finish beyond and to touch the strikes around QQQ's price, from QQQ's weekly and monthly options.">
+<meta property="og:url" content="https://nikolai-alexander.com/OptionsCone/qqq-expected-move.html">
+<meta property="og:image" content="https://nikolai-alexander.com/OptionsCone/img/em/qqq-weekly-expected-move-chart-explained.png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1600">
+<meta property="og:site_name" content="OptionsCone">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css?v=16">
+<style>
+  .byline { font-size: 14px; color: var(--ink-3); margin: 0 0 22px; }
+  .levels td:nth-child(2) { font: 600 16px var(--mono); }
+  .ladder td, .hist td { font-family: var(--mono); font-size: 14px; }
+  .ladder tr.call td { background: rgba(37,106,191,.13); }
+  .ladder tr.put td { background: rgba(192,57,43,.11); }
+  .ladder tr.call td, .ladder tr.put td { border-bottom: 3px solid var(--bg); }
+  .ladder tr.call td:first-child, .ladder tr.put td:first-child { padding-left: 10px; }
+  @media (prefers-color-scheme: dark) {
+    .ladder tr.call td { background: rgba(91,154,230,.16); }
+    .ladder tr.put td { background: rgba(240,113,103,.14); }
+  }
+  figure img { display: block; width: 100%; height: auto; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "QQQ expected move this week and month: odds by strike",
+  "description": "QQQ weekly and monthly expected move from option prices, updated every trading day, with the odds for each strike and a record of how often the move held.",
+  "image": [
+    {
+      "@type": "ImageObject",
+      "contentUrl": "https://nikolai-alexander.com/OptionsCone/img/em/qqq-weekly-expected-move-chart-explained.png",
+      "width": 2400,
+      "height": 1600,
+      "caption": "How to read the QQQ weekly expected move chart, with a real example from 28 December 2026 at 10:18 New York for the options expiring 31 December 2026: rows of strikes at half, one, one and a half and two expected moves from the price, solid bars for the chance to close beyond each strike at expiry, light bars for the chance to touch it before expiry, QQQ's price of 676.60, the expected move of \u00b11.40% (667.15 to 686.04) with a 62% chance to close inside, and last week's move of \u00b10.14%."
+    },
+    {
+      "@type": "ImageObject",
+      "contentUrl": "https://dl.optionscone.com/site/em/qqq-weekly-expected-move-odds-by-strike.png",
+      "width": 2400,
+      "height": 2000,
+      "caption": "Chart of QQQ's weekly expected move by strike, options expiring Thursday, December 31, prices of 29 December 2026 at 10:02 New York, price 678.57: expected move \u00b11.12% (670.99 to 686.14), 59% chance to close inside. Last week (Dec 21 to Dec 24): +0.14% open to close. Chance to finish beyond and to touch: 694 call (+2.27%): 4% to finish beyond, 7% to touch. 690 call (+1.69%): 9% to finish beyond, 18% to touch. 686 call (+1.10%): 21% to finish beyond, 39% to touch. 682 call (+0.51%): 38% to finish beyond, 73% to touch. 675 put (\u22120.53%): 31% to finish beyond, 58% to touch. 671 put (\u22121.11%): 20% to finish beyond, 38% to touch. 667 put (\u22121.70%): 12% to finish beyond, 22% to touch. 663 put (\u22122.29%): 6% to finish beyond, 11% to touch."
+    },
+    {
+      "@type": "ImageObject",
+      "contentUrl": "https://dl.optionscone.com/site/em/qqq-monthly-expected-move-odds-by-strike.png",
+      "width": 2400,
+      "height": 2000,
+      "caption": "Chart of QQQ's monthly expected move by strike, options expiring Friday, January 15, prices of 29 December 2026 at 10:02 New York, price 679.68: expected move \u00b13.01% (659.23 to 700.14), 64% chance to close inside. Last monthly cycle (Nov 23 to Dec 18): +3.34% open to close. Chance to finish beyond and to touch: 721 call (+6.08%): 2% to finish beyond, 5% to touch. 710 call (+4.46%): 8% to finish beyond, 16% to touch. 700 call (+2.99%): 21% to finish beyond, 40% to touch. 690 call (+1.52%): 34% to finish beyond, 65% to touch. 669 put (\u22121.57%): 24% to finish beyond, 46% to touch. 659 put (\u22123.04%): 15% to finish beyond, 28% to touch. 649 put (\u22124.51%): 10% to finish beyond, 20% to touch. 639 put (\u22125.99%): 6% to finish beyond, 12% to touch."
+    }
+  ],
+  "author": {
+    "@type": "Person",
+    "name": "Nikolai Alexander",
+    "url": "https://nikolai-alexander.com/#about",
+    "sameAs": [
+      "https://x.com/nikkn_alexander"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "OptionsCone"
+  },
+  "datePublished": "2026-12-28",
+  "dateModified": "2026-12-29",
+  "about": [
+    "QQQ expected move",
+    "QQQ weekly expected move",
+    "QQQ monthly expected move",
+    "probability of touch"
+  ],
+  "mainEntityOfPage": "https://nikolai-alexander.com/OptionsCone/qqq-expected-move.html"
+}
+</script>
+<script data-goatcounter="https://optionscone.goatcounter.com/count" async src="count.js"></script>
+<script src="consent.js?v=1" defer></script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="./"><picture><source media="(prefers-color-scheme: dark)" srcset="brand/optionscone-wordmark-dark.svg"><img src="brand/optionscone-wordmark-light.svg" alt="OptionsCone" width="183" height="34"></picture></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="./">Home</a>
+      <a href="use-cases.html" aria-current="page">Use cases</a>
+      <a href="manual.html">Manual</a>
+      <a href="methods.html">Methods</a>
+      <a href="accuracy.html">Test results</a>
+      <a href="answers/">Answers</a>
+      <a class="btn small primary" href="https://licence.optionscone.com/get/free">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<div class="doc">
+
+  <nav class="toc" aria-label="On this page">
+    <p>On this page</p>
+    <ul>
+      <li><a href="#week">This week</a></li>
+      <li><a href="#month">This month</a></li>
+      <li><a href="#week-record">Weekly record</a></li>
+      <li><a href="#month-record">Monthly record</a></li>
+      <li><a href="#read">How to read them</a></li>
+    </ul>
+  </nav>
+
+  <article class="prose">
+    <h1>QQQ expected move this week and month: odds by strike</h1>
+    <p class="byline">By <a href="https://nikolai-alexander.com/#about">Nikolai Alexander</a> &middot; 29 December 2026, option prices of 10:02 New York time</p>
+    <p class="lede">How far the option market expects QQQ (Nasdaq-100 ETF) to move by the end of this week and by the next monthly expiry, and the chance to finish beyond or touch each strike around QQQ's price. The weekly figures come from the QQQ options that expire on Thursday, December 31, the monthly ones from the options that expire on Friday, January 15. The page is updated once each trading day, with the option prices of just after 10:00 New York time, once the swings of the first half hour have settled. For today's session alone, see <a href="qqq-0dte-expected-move.html">QQQ 0DTE today</a>.</p>
+
+    <h2 id="week">QQQ expected move this week</h2>
+    <div class="table-scroll"><table class="levels">
+      <tr><th>Options expiring Thursday, December 31</th><th>QQQ</th></tr>
+      <tr><td>QQQ price at 10:02, Dec 29</td><td>678.57</td></tr>
+      <tr><td>Trading sessions to expiry, including today</td><td>3</td></tr>
+      <tr><td>Expected move to the expiry close</td><td>±1.12% (±$7.57)</td></tr>
+      <tr><td>Expected range</td><td>670.99 to 686.14</td></tr>
+      <tr><td>Chance to close inside the range</td><td>59%</td></tr>
+      <tr><td>Chance to close above it / below it</td><td>21% / 20%</td></tr>
+      <tr><td>Straddle at QQQ's price, per contract</td><td>$757</td></tr>
+      <tr><td>Last week (Dec 21 to Dec 24), open to close</td><td>+0.14%</td></tr>
+    </table></div>
+    <p><strong>Read it as:</strong> The options priced a move of about ±1.12% by Thursday, December 31, a range from 670.99 to 686.14, and a 59% chance that QQQ closes inside it. The 686 call, one expected move above, had a 21% chance of finishing in the money and about 39% of being touched before expiry. The 671 put, one expected move below, had 20% and about 38%.</p>
+    <figure>
+      <picture>
+        <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="img/em/qqq-weekly-expected-move-chart-explained-dark-1200.webp 1200w, img/em/qqq-weekly-expected-move-chart-explained-dark.webp 2400w" sizes="(max-width: 792px) calc(100vw - 32px), 760px">
+        <source type="image/webp" srcset="img/em/qqq-weekly-expected-move-chart-explained-1200.webp 1200w, img/em/qqq-weekly-expected-move-chart-explained.webp 2400w" sizes="(max-width: 792px) calc(100vw - 32px), 760px">
+        <img class="shot" src="img/em/qqq-weekly-expected-move-chart-explained.png" width="2400" height="1600" alt="How to read the QQQ weekly expected move chart, with a real example from 28 December 2026 at 10:18 New York for the options expiring 31 December 2026: rows of strikes at half, one, one and a half and two expected moves from the price, solid bars for the chance to close beyond each strike at expiry, light bars for the chance to touch it before expiry, QQQ&#x27;s price of 676.60, the expected move of ±1.40% (667.15 to 686.04) with a 62% chance to close inside, and last week&#x27;s move of ±0.14%.">
+      </picture>
+      <figcaption>How to read the charts below, with a real example from 28 December 2026, 10:18 New York time.</figcaption>
+    </figure>
+    <figure>
+      <picture>
+        <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="https://dl.optionscone.com/site/em/qqq-weekly-expected-move-odds-by-strike-dark-1200.webp 1200w, https://dl.optionscone.com/site/em/qqq-weekly-expected-move-odds-by-strike-dark.webp 2400w" sizes="(max-width: 792px) calc(100vw - 32px), 760px">
+        <source type="image/webp" srcset="https://dl.optionscone.com/site/em/qqq-weekly-expected-move-odds-by-strike-1200.webp 1200w, https://dl.optionscone.com/site/em/qqq-weekly-expected-move-odds-by-strike.webp 2400w" sizes="(max-width: 792px) calc(100vw - 32px), 760px">
+        <img class="shot" src="https://dl.optionscone.com/site/em/qqq-weekly-expected-move-odds-by-strike.png" width="2400" height="2000" loading="lazy" alt="Chart of QQQ&#x27;s weekly expected move by strike, options expiring Thursday, December 31, prices of 29 December 2026 at 10:02 New York, price 678.57: expected move ±1.12% (670.99 to 686.14), 59% chance to close inside. Last week (Dec 21 to Dec 24): +0.14% open to close. Chance to finish beyond and to touch: 694 call (+2.27%): 4% to finish beyond, 7% to touch. 690 call (+1.69%): 9% to finish beyond, 18% to touch. 686 call (+1.10%): 21% to finish beyond, 39% to touch. 682 call (+0.51%): 38% to finish beyond, 73% to touch. 675 put (−0.53%): 31% to finish beyond, 58% to touch. 671 put (−1.11%): 20% to finish beyond, 38% to touch. 667 put (−1.70%): 12% to finish beyond, 22% to touch. 663 put (−2.29%): 6% to finish beyond, 11% to touch.">
+      </picture>
+      <figcaption>Strikes at half, one, one and a half and two expected moves from QQQ's price, options expiring Thursday, December 31, prices of 29 December 2026, 10:02 New York time.</figcaption>
+    </figure>
+    <div class="table-scroll"><table class="ladder">
+      <tr><th>Strike</th><th>Distance</th><th>Expected moves</th><th>Finish beyond</th><th>Touch before expiry</th><th>Premium per contract</th></tr>
+      <tr class="call"><td>694 call</td><td>+2.27%</td><td>+2</td><td>4%</td><td>7%</td><td>$16</td></tr>
+      <tr class="call"><td>690 call</td><td>+1.69%</td><td>+1.5</td><td>9%</td><td>18%</td><td>$38</td></tr>
+      <tr class="call"><td>686 call</td><td>+1.10%</td><td>+1</td><td>21%</td><td>39%</td><td>$96</td></tr>
+      <tr class="call"><td>682 call</td><td>+0.51%</td><td>+0.5</td><td>38%</td><td>73%</td><td>$216</td></tr>
+      <tr class="put"><td>675 put</td><td>−0.53%</td><td>−0.5</td><td>31%</td><td>58%</td><td>$243</td></tr>
+      <tr class="put"><td>671 put</td><td>−1.11%</td><td>−1</td><td>20%</td><td>38%</td><td>$144</td></tr>
+      <tr class="put"><td>667 put</td><td>−1.70%</td><td>−1.5</td><td>12%</td><td>22%</td><td>$84</td></tr>
+      <tr class="put"><td>663 put</td><td>−2.29%</td><td>−2</td><td>6%</td><td>11%</td><td>$50</td></tr>
+    </table></div>
+
+    <h2 id="month">QQQ expected move this month</h2>
+    <div class="table-scroll"><table class="levels">
+      <tr><th>Monthly options expiring Friday, January 15</th><th>QQQ</th></tr>
+      <tr><td>QQQ price at 10:02, Dec 29</td><td>678.57</td></tr>
+      <tr><td>Trading sessions to expiry, including today</td><td>13</td></tr>
+      <tr><td>Expected move to the expiry close</td><td>±3.01% (±$20.46)</td></tr>
+      <tr><td>Expected range</td><td>659.23 to 700.14</td></tr>
+      <tr><td>Chance to close inside the range</td><td>64%</td></tr>
+      <tr><td>Chance to close above it / below it</td><td>21% / 15%</td></tr>
+      <tr><td>Straddle at QQQ's price, per contract</td><td>$2046</td></tr>
+      <tr><td>Last monthly cycle (Nov 23 to Dec 18), open to close</td><td>+3.34%</td></tr>
+    </table></div>
+    <p><strong>Read it as:</strong> The options priced a move of about ±3.01% by Friday, January 15, a range from 659.23 to 700.14, and a 64% chance that QQQ closes inside it. The 700 call, one expected move above, had a 21% chance of finishing in the money and about 40% of being touched before expiry. The 659 put, one expected move below, had 15% and about 28%.</p>
+    <figure>
+      <picture>
+        <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="https://dl.optionscone.com/site/em/qqq-monthly-expected-move-odds-by-strike-dark-1200.webp 1200w, https://dl.optionscone.com/site/em/qqq-monthly-expected-move-odds-by-strike-dark.webp 2400w" sizes="(max-width: 792px) calc(100vw - 32px), 760px">
+        <source type="image/webp" srcset="https://dl.optionscone.com/site/em/qqq-monthly-expected-move-odds-by-strike-1200.webp 1200w, https://dl.optionscone.com/site/em/qqq-monthly-expected-move-odds-by-strike.webp 2400w" sizes="(max-width: 792px) calc(100vw - 32px), 760px">
+        <img class="shot" src="https://dl.optionscone.com/site/em/qqq-monthly-expected-move-odds-by-strike.png" width="2400" height="2000" loading="lazy" alt="Chart of QQQ&#x27;s monthly expected move by strike, options expiring Friday, January 15, prices of 29 December 2026 at 10:02 New York, price 679.68: expected move ±3.01% (659.23 to 700.14), 64% chance to close inside. Last monthly cycle (Nov 23 to Dec 18): +3.34% open to close. Chance to finish beyond and to touch: 721 call (+6.08%): 2% to finish beyond, 5% to touch. 710 call (+4.46%): 8% to finish beyond, 16% to touch. 700 call (+2.99%): 21% to finish beyond, 40% to touch. 690 call (+1.52%): 34% to finish beyond, 65% to touch. 669 put (−1.57%): 24% to finish beyond, 46% to touch. 659 put (−3.04%): 15% to finish beyond, 28% to touch. 649 put (−4.51%): 10% to finish beyond, 20% to touch. 639 put (−5.99%): 6% to finish beyond, 12% to touch.">
+      </picture>
+      <figcaption>Strikes at half, one, one and a half and two expected moves from QQQ's price, monthly options expiring Friday, January 15, prices of 29 December 2026, 10:02 New York time.</figcaption>
+    </figure>
+    <div class="table-scroll"><table class="ladder">
+      <tr><th>Strike</th><th>Distance</th><th>Expected moves</th><th>Finish beyond</th><th>Touch before expiry</th><th>Premium per contract</th></tr>
+      <tr class="call"><td>721 call</td><td>+6.08%</td><td>+2</td><td>2%</td><td>5%</td><td>$32</td></tr>
+      <tr class="call"><td>710 call</td><td>+4.46%</td><td>+1.5</td><td>8%</td><td>16%</td><td>$88</td></tr>
+      <tr class="call"><td>700 call</td><td>+2.99%</td><td>+1</td><td>21%</td><td>40%</td><td>$234</td></tr>
+      <tr class="call"><td>690 call</td><td>+1.52%</td><td>+0.5</td><td>34%</td><td>65%</td><td>$528</td></tr>
+      <tr class="put"><td>669 put</td><td>−1.57%</td><td>−0.5</td><td>24%</td><td>46%</td><td>$642</td></tr>
+      <tr class="put"><td>659 put</td><td>−3.04%</td><td>−1</td><td>15%</td><td>28%</td><td>$418</td></tr>
+      <tr class="put"><td>649 put</td><td>−4.51%</td><td>−1.5</td><td>10%</td><td>20%</td><td>$279</td></tr>
+      <tr class="put"><td>639 put</td><td>−5.99%</td><td>−2</td><td>6%</td><td>12%</td><td>$192</td></tr>
+    </table></div>
+    <p>The monthly options run 13 trading sessions including today, the weekly ones 3, 4.3 times as long. Yet the monthly expected move is only 2.7 times the weekly one. Moves grow roughly with the square root of time, and the square root of 4.3 is 2.1.</p>
+
+    <h2 id="week-record">Does the weekly expected move hold? A weekly record</h2>
+    <p>Each week's implied move is taken from the first update of the week, on its first trading day, and set against QQQ's close on the day the weekly options expire. These start values stay fixed. While a week is still open, its row shows how far QQQ has moved since then, at the newest update.</p>
+    <p>The chart appears once 5 weeks have finished. So far none has.</p>
+    <div class="table-scroll"><table class="hist">
+      <tr><th>Expiry</th><th>Priced on</th><th>Implied move</th><th>Move to the expiry close</th><th>Straddle premium</th><th>Kept by the seller</th><th>Result</th></tr>
+      <tr><td>Dec 31</td><td>Dec 28, 10:02</td><td>±1.45%</td><td>so far +0.45% (Dec 29, 10:02), inside the ±1.45% priced in, open until Dec 31</td><td>$980</td><td></td><td>open</td></tr>
+    </table></div>
+    <p>Per contract of 100 shares, at mid prices, without fees or slippage, held to expiry. Over a few weeks the record says little. It shows what happened, not what to trade.</p>
+
+    <h2 id="month-record">Does the monthly expected move hold? A monthly record</h2>
+    <p>Each monthly cycle starts with the first update after the previous monthly expiry and ends with QQQ's close on the day the monthly options expire. The first cycle, which ends on January 15, 2027, starts from option prices taken in the afternoon of December 21, 2026, the only snapshot of that day. As with the weeks, the start values stay fixed and an open cycle shows the move so far.</p>
+    <p>The chart appears once 3 monthly cycles have finished. So far none has.</p>
+    <div class="table-scroll"><table class="hist">
+      <tr><th>Expiry</th><th>Priced on</th><th>Implied move</th><th>Move to the expiry close</th><th>Straddle premium</th><th>Kept by the seller</th><th>Result</th></tr>
+      <tr><td>Jan 15</td><td>Dec 21, 15:12</td><td>±3.96%</td><td>so far −0.11% (Dec 29, 10:02), inside the ±3.96% priced in, open until Jan 15</td><td>$2690</td><td></td><td>open</td></tr>
+    </table></div>
+    <p>Per contract of 100 shares, at mid prices, without fees or slippage, held to expiry. Over a few monthly cycles the record says little. It shows what happened, not what to trade.</p>
+
+    <h2 id="read">How to read these numbers</h2>
+    <ul>
+      <li><strong>Expected move:</strong> the price of the straddle at QQQ's current price, one call plus one put, in % of QQQ's price. It is the move the option market prices in until the options expire, not a forecast of the direction.</li>
+      <li><strong>Finish beyond:</strong> the chance that QQQ closes beyond the strike on the expiry day, read from the option prices of the neighboring strikes.</li>
+      <li><strong>Touch before expiry:</strong> the chance that QQQ trades at the strike at some point before the options expire. It is about 1.9 times the chance of finishing beyond. We measured the ratio on 523 QQQ weeks and 120 monthly cycles from December 2016 to December 2026: a move of 2.08% in one direction, about an average week, was touched in 35.8% of the weeks and held to the week's last close in 19.3%. Across distances the ratio was 1.85 for weeks and also 1.85 for monthly cycles.</li>
+      <li><strong>Last week and last monthly cycle:</strong> how far QQQ moved from the first open to the last close of the week before, and of the last finished monthly cycle, shown as the orange lines. A wider expected move than that means the options price in a busier stretch than the last one, a narrower one a calmer one.</li>
+      <li><strong>Premium:</strong> the middle of the bid and the ask of the put (below QQQ's price) or the call (above it), for one contract of 100 shares. Fills can be worse, and prices change by the minute.</li>
+    </ul>
+    <p>For other expiries, up to about six months out, the free <a href="./">OptionsCone</a> app shows the same chances for every strike. The <a href="expected-move-calculator.html">expected move calculator</a> turns any straddle price or implied volatility into a range. The same figures for SPY: <a href="spy-expected-move.html">SPY expected move</a>. For the options that expire today: <a href="qqq-0dte-expected-move.html">QQQ 0DTE expected move</a>.</p>
+
+    <p class="fine" style="margin-top:44px">Nothing on this page is a recommendation to buy or sell QQQ or any options on it.</p>
+  </article>
+
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <p><a href="/OptionsCone/legal.html" rel="nofollow">Legal notice</a> &middot; <a href="https://billing.stripe.com/p/login/eVqbJ14of3vwabb4NSbII00" rel="nofollow">Cancel subscription here</a></p>
+      <p>Not financial advice.</p>
+    </div>
+    <div>
+      <p><a href="./">Home</a> &middot; <a href="manual.html">Manual</a> &middot; <a href="methods.html">Methods</a> &middot; <a href="changelog.html">What&#39;s new</a> &middot; <a href="mailto:research@nikolai-alexander.com">Report a problem</a></p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

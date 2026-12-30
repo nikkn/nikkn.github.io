@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="max-image-preview:large">
+<title>SPY expected move this week and month: odds by strike</title>
+<meta name="description" content="SPY weekly and monthly expected move from option prices, updated every trading day, with the odds for each strike and a record of how often the move held.">
+<link rel="canonical" href="https://nikolai-alexander.com/OptionsCone/spy-expected-move.html">
+<link rel="icon" href="brand/favicon-16.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SPY expected move: ±0.75% this week, ±2.06% to Jan 15, 29 December 2026">
+<meta property="og:description" content="Chance to finish beyond and to touch the strikes around SPY's price, from SPY's weekly and monthly options.">
+<meta property="og:url" content="https://nikolai-alexander.com/OptionsCone/spy-expected-move.html">
+<meta property="og:image" content="https://nikolai-alexander.com/OptionsCone/img/em/spy-weekly-expected-move-chart-explained.png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1600">
+<meta property="og:site_name" content="OptionsCone">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css?v=16">
+<style>
+  .byline { font-size: 14px; color: var(--ink-3); margin: 0 0 22px; }
+  .levels td:nth-child(2) { font: 600 16px var(--mono); }
+  .ladder td, .hist td { font-family: var(--mono); font-size: 14px; }
+  .ladder tr.call td { background: rgba(37,106,191,.13); }
+  .ladder tr.put td { background: rgba(192,57,43,.11); }
+  .ladder tr.call td, .ladder tr.put td { border-bottom: 3px solid var(--bg); }
+  .ladder tr.call td:first-child, .ladder tr.put td:first-child { padding-left: 10px; }
+  @media (prefers-color-scheme: dark) {
+    .ladder tr.call td { background: rgba(91,154,230,.16); }
+    .ladder tr.put td { background: rgba(240,113,103,.14); }
+  }
+  figure img { display: block; width: 100%; height: auto; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "SPY expected move this week and month: odds by strike",
+  "description": "SPY weekly and monthly expected move from option prices, updated every trading day, with the odds for each strike and a record of how often the move held.",
+  "image": [
+    {
+      "@type": "ImageObject",
+      "contentUrl": "https://nikolai-alexander.com/OptionsCone/img/em/spy-weekly-expected-move-chart-explained.png",
+      "width": 2400,
+      "height": 1600,
+      "caption": "How to read the SPY weekly expected move chart, with a real example from 28 December 2026 at 10:18 New York for the options expiring 31 December 2026: rows of strikes at half, one, one and a half and two expected moves from the price, solid bars for the chance to close beyond each strike at expiry, light bars for the chance to touch it before expiry, SPY's price of 737.65, the expected move of \u00b10.98% (730.44 to 744.87) with a 62% chance to close inside, and last week's move of \u00b11.22%."
+    },
+    {
+      "@type": "ImageObject",
+      "contentUrl": "https://dl.optionscone.com/site/em/spy-weekly-expected-move-odds-by-strike.png",
+      "width": 2400,
+      "height": 2000,
+      "caption": "Chart of SPY's weekly expected move by strike, options expiring Thursday, December 31, prices of 29 December 2026 at 10:02 New York, price 738.59: expected move \u00b10.75% (733.01 to 744.16), 62% chance to close inside. Last week (Dec 21 to Dec 24): +1.22% open to close. Chance to finish beyond and to touch: 750 call (+1.55%): 3% to finish beyond, 7% to touch. 747 call (+1.14%): 9% to finish beyond, 18% to touch. 744 call (+0.73%): 22% to finish beyond, 41% to touch. 741 call (+0.33%): 39% to finish beyond, 74% to touch. 736 put (\u22120.35%): 32% to finish beyond, 61% to touch. 733 put (\u22120.76%): 17% to finish beyond, 33% to touch. 730 put (\u22121.16%): 10% to finish beyond, 19% to touch. 727 put (\u22121.57%): 5% to finish beyond, 9% to touch."
+    },
+    {
+      "@type": "ImageObject",
+      "contentUrl": "https://dl.optionscone.com/site/em/spy-monthly-expected-move-odds-by-strike.png",
+      "width": 2400,
+      "height": 2000,
+      "caption": "Chart of SPY's monthly expected move by strike, options expiring Friday, January 15, prices of 29 December 2026 at 10:02 New York, price 739.91: expected move \u00b12.06% (724.67 to 755.15), 63% chance to close inside. Last monthly cycle (Nov 23 to Dec 18): +0.42% open to close. Chance to finish beyond and to touch: 770 call (+4.07%): 2% to finish beyond, 4% to touch. 763 call (+3.12%): 8% to finish beyond, 15% to touch. 755 call (+2.04%): 21% to finish beyond, 39% to touch. 748 call (+1.09%): 38% to finish beyond, 72% to touch. 732 put (\u22121.07%): 26% to finish beyond, 50% to touch. 725 put (\u22122.02%): 17% to finish beyond, 33% to touch. 717 put (\u22123.10%): 10% to finish beyond, 19% to touch. 709 put (\u22124.18%): 7% to finish beyond, 13% to touch."
+    }
+  ],
+  "author": {
+    "@type": "Person",
+    "name": "Nikolai Alexander",
+    "url": "https://nikolai-alexander.com/#about",
+    "sameAs": [
+      "https://x.com/nikkn_alexander"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "OptionsCone"
+  },
+  "datePublished": "2026-12-28",
+  "dateModified": "2026-12-29",
+  "about": [
+    "SPY expected move",
+    "SPY weekly expected move",
+    "SPY monthly expected move",
+    "probability of touch"
+  ],
+  "mainEntityOfPage": "https://nikolai-alexander.com/OptionsCone/spy-expected-move.html"
+}
+</script>
+<script data-goatcounter="https://optionscone.goatcounter.com/count" async src="count.js"></script>
+<script src="consent.js?v=1" defer></script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="./"><picture><source media="(prefers-color-scheme: dark)" srcset="brand/optionscone-wordmark-dark.svg"><img src="brand/optionscone-wordmark-light.svg" alt="OptionsCone" width="183" height="34"></picture></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="./">Home</a>
+      <a href="use-cases.html" aria-current="page">Use cases</a>
+      <a href="manual.html">Manual</a>
+      <a href="methods.html">Methods</a>
+      <a href="accuracy.html">Test results</a>
+      <a href="answers/">Answers</a>
+      <a class="btn small primary" href="https://licence.optionscone.com/get/free">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<div class="doc">
+
+  <nav class="toc" aria-label="On this page">
+    <p>On this page</p>
+    <ul>
+      <li><a href="#week">This week</a></li>
+      <li><a href="#month">This month</a></li>
+      <li><a href="#week-record">Weekly record</a></li>
+      <li><a href="#month-record">Monthly record</a></li>
+      <li><a href="#read">How to read them</a></li>
+    </ul>
+  </nav>
+
+  <article class="prose">
+    <h1>SPY expected move this week and month: odds by strike</h1>
+    <p class="byline">By <a href="https://nikolai-alexander.com/#about">Nikolai Alexander</a> &middot; 29 December 2026, option prices of 10:02 New York time</p>
+    <p class="lede">How far the option market expects SPY (S&P 500 ETF) to move by the end of this week and by the next monthly expiry, and the chance to finish beyond or touch each strike around SPY's price. The weekly figures come from the SPY options that expire on Thursday, December 31, the monthly ones from the options that expire on Friday, January 15. The page is updated once each trading day, with the option prices of just after 10:00 New York time, once the swings of the first half hour have settled. For today's session alone, see <a href="spy-0dte-expected-move.html">SPY 0DTE today</a>.</p>
+
+    <h2 id="week">SPY expected move this week</h2>
+    <div class="table-scroll"><table class="levels">
+      <tr><th>Options expiring Thursday, December 31</th><th>SPY</th></tr>
+      <tr><td>SPY price at 10:02, Dec 29</td><td>738.59</td></tr>
+      <tr><td>Trading sessions to expiry, including today</td><td>3</td></tr>
+      <tr><td>Expected move to the expiry close</td><td>±0.75% (±$5.57)</td></tr>
+      <tr><td>Expected range</td><td>733.01 to 744.16</td></tr>
+      <tr><td>Chance to close inside the range</td><td>62%</td></tr>
+      <tr><td>Chance to close above it / below it</td><td>21% / 18%</td></tr>
+      <tr><td>Straddle at SPY's price, per contract</td><td>$557</td></tr>
+      <tr><td>Last week (Dec 21 to Dec 24), open to close</td><td>+1.22%</td></tr>
+    </table></div>
+    <p><strong>Read it as:</strong> The options priced a move of about ±0.75% by Thursday, December 31, a range from 733.01 to 744.16, and a 62% chance that SPY closes inside it. The 744 call, one expected move above, had a 22% chance of finishing in the money and about 41% of being touched before expiry. The 733 put, one expected move below, had 17% and about 33%.</p>
+    <figure>
+      <picture>
+        <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="img/em/spy-weekly-expected-move-chart-explained-dark-1200.webp 1200w, img/em/spy-weekly-expected-move-chart-explained-dark.webp 2400w" sizes="(max-width: 792px) calc(100vw - 32px), 760px">
+        <source type="image/webp" srcset="img/em/spy-weekly-expected-move-chart-explained-1200.webp 1200w, img/em/spy-weekly-expected-move-chart-explained.webp 2400w" sizes="(max-width: 792px) calc(100vw - 32px), 760px">
+        <img class="shot" src="img/em/spy-weekly-expected-move-chart-explained.png" width="2400" height="1600" alt="How to read the SPY weekly expected move chart, with a real example from 28 December 2026 at 10:18 New York for the options expiring 31 December 2026: rows of strikes at half, one, one and a half and two expected moves from the price, solid bars for the chance to close beyond each strike at expiry, light bars for the chance to touch it before expiry, SPY&#x27;s price of 737.65, the expected move of ±0.98% (730.44 to 744.87) with a 62% chance to close inside, and last week&#x27;s move of ±1.22%.">
+      </picture>
+      <figcaption>How to read the charts below, with a real example from 28 December 2026, 10:18 New York time.</figcaption>
+    </figure>
+    <figure>
+      <picture>
+        <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="https://dl.optionscone.com/site/em/spy-weekly-expected-move-odds-by-strike-dark-1200.webp 1200w, https://dl.optionscone.com/site/em/spy-weekly-expected-move-odds-by-strike-dark.webp 2400w" sizes="(max-width: 792px) calc(100vw - 32px), 760px">
+        <source type="image/webp" srcset="https://dl.optionscone.com/site/em/spy-weekly-expected-move-odds-by-strike-1200.webp 1200w, https://dl.optionscone.com/site/em/spy-weekly-expected-move-odds-by-strike.webp 2400w" sizes="(max-width: 792px) calc(100vw - 32px), 760px">
+        <img class="shot" src="https://dl.optionscone.com/site/em/spy-weekly-expected-move-odds-by-strike.png" width="2400" height="2000" loading="lazy" alt="Chart of SPY&#x27;s weekly expected move by strike, options expiring Thursday, December 31, prices of 29 December 2026 at 10:02 New York, price 738.59: expected move ±0.75% (733.01 to 744.16), 62% chance to close inside. Last week (Dec 21 to Dec 24): +1.22% open to close. Chance to finish beyond and to touch: 750 call (+1.55%): 3% to finish beyond, 7% to touch. 747 call (+1.14%): 9% to finish beyond, 18% to touch. 744 call (+0.73%): 22% to finish beyond, 41% to touch. 741 call (+0.33%): 39% to finish beyond, 74% to touch. 736 put (−0.35%): 32% to finish beyond, 61% to touch. 733 put (−0.76%): 17% to finish beyond, 33% to touch. 730 put (−1.16%): 10% to finish beyond, 19% to touch. 727 put (−1.57%): 5% to finish beyond, 9% to touch.">
+      </picture>
+      <figcaption>Strikes at half, one, one and a half and two expected moves from SPY's price, options expiring Thursday, December 31, prices of 29 December 2026, 10:02 New York time.</figcaption>
+    </figure>
+    <div class="table-scroll"><table class="ladder">
+      <tr><th>Strike</th><th>Distance</th><th>Expected moves</th><th>Finish beyond</th><th>Touch before expiry</th><th>Premium per contract</th></tr>
+      <tr class="call"><td>750 call</td><td>+1.55%</td><td>+2</td><td>3%</td><td>7%</td><td>$14</td></tr>
+      <tr class="call"><td>747 call</td><td>+1.14%</td><td>+1.5</td><td>9%</td><td>18%</td><td>$30</td></tr>
+      <tr class="call"><td>744 call</td><td>+0.73%</td><td>+1</td><td>22%</td><td>41%</td><td>$76</td></tr>
+      <tr class="call"><td>741 call</td><td>+0.33%</td><td>+0.5</td><td>39%</td><td>74%</td><td>$165</td></tr>
+      <tr class="put"><td>736 put</td><td>−0.35%</td><td>−0.5</td><td>32%</td><td>61%</td><td>$181</td></tr>
+      <tr class="put"><td>733 put</td><td>−0.76%</td><td>−1</td><td>17%</td><td>33%</td><td>$108</td></tr>
+      <tr class="put"><td>730 put</td><td>−1.16%</td><td>−1.5</td><td>10%</td><td>19%</td><td>$66</td></tr>
+      <tr class="put"><td>727 put</td><td>−1.57%</td><td>−2</td><td>5%</td><td>9%</td><td>$44</td></tr>
+    </table></div>
+
+    <h2 id="month">SPY expected move this month</h2>
+    <div class="table-scroll"><table class="levels">
+      <tr><th>Monthly options expiring Friday, January 15</th><th>SPY</th></tr>
+      <tr><td>SPY price at 10:02, Dec 29</td><td>738.59</td></tr>
+      <tr><td>Trading sessions to expiry, including today</td><td>13</td></tr>
+      <tr><td>Expected move to the expiry close</td><td>±2.06% (±$15.24)</td></tr>
+      <tr><td>Expected range</td><td>724.67 to 755.15</td></tr>
+      <tr><td>Chance to close inside the range</td><td>63%</td></tr>
+      <tr><td>Chance to close above it / below it</td><td>20% / 17%</td></tr>
+      <tr><td>Straddle at SPY's price, per contract</td><td>$1524</td></tr>
+      <tr><td>Last monthly cycle (Nov 23 to Dec 18), open to close</td><td>+0.42%</td></tr>
+    </table></div>
+    <p><strong>Read it as:</strong> The options priced a move of about ±2.06% by Friday, January 15, a range from 724.67 to 755.15, and a 63% chance that SPY closes inside it. The 755 call, one expected move above, had a 21% chance of finishing in the money and about 39% of being touched before expiry. The 725 put, one expected move below, had 17% and about 33%.</p>
+    <figure>
+      <picture>
+        <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="https://dl.optionscone.com/site/em/spy-monthly-expected-move-odds-by-strike-dark-1200.webp 1200w, https://dl.optionscone.com/site/em/spy-monthly-expected-move-odds-by-strike-dark.webp 2400w" sizes="(max-width: 792px) calc(100vw - 32px), 760px">
+        <source type="image/webp" srcset="https://dl.optionscone.com/site/em/spy-monthly-expected-move-odds-by-strike-1200.webp 1200w, https://dl.optionscone.com/site/em/spy-monthly-expected-move-odds-by-strike.webp 2400w" sizes="(max-width: 792px) calc(100vw - 32px), 760px">
+        <img class="shot" src="https://dl.optionscone.com/site/em/spy-monthly-expected-move-odds-by-strike.png" width="2400" height="2000" loading="lazy" alt="Chart of SPY&#x27;s monthly expected move by strike, options expiring Friday, January 15, prices of 29 December 2026 at 10:02 New York, price 739.91: expected move ±2.06% (724.67 to 755.15), 63% chance to close inside. Last monthly cycle (Nov 23 to Dec 18): +0.42% open to close. Chance to finish beyond and to touch: 770 call (+4.07%): 2% to finish beyond, 4% to touch. 763 call (+3.12%): 8% to finish beyond, 15% to touch. 755 call (+2.04%): 21% to finish beyond, 39% to touch. 748 call (+1.09%): 38% to finish beyond, 72% to touch. 732 put (−1.07%): 26% to finish beyond, 50% to touch. 725 put (−2.02%): 17% to finish beyond, 33% to touch. 717 put (−3.10%): 10% to finish beyond, 19% to touch. 709 put (−4.18%): 7% to finish beyond, 13% to touch.">
+      </picture>
+      <figcaption>Strikes at half, one, one and a half and two expected moves from SPY's price, monthly options expiring Friday, January 15, prices of 29 December 2026, 10:02 New York time.</figcaption>
+    </figure>
+    <div class="table-scroll"><table class="ladder">
+      <tr><th>Strike</th><th>Distance</th><th>Expected moves</th><th>Finish beyond</th><th>Touch before expiry</th><th>Premium per contract</th></tr>
+      <tr class="call"><td>770 call</td><td>+4.07%</td><td>+2</td><td>2%</td><td>4%</td><td>$24</td></tr>
+      <tr class="call"><td>763 call</td><td>+3.12%</td><td>+1.5</td><td>8%</td><td>15%</td><td>$59</td></tr>
+      <tr class="call"><td>755 call</td><td>+2.04%</td><td>+1</td><td>21%</td><td>39%</td><td>$169</td></tr>
+      <tr class="call"><td>748 call</td><td>+1.09%</td><td>+0.5</td><td>38%</td><td>72%</td><td>$370</td></tr>
+      <tr class="put"><td>732 put</td><td>−1.07%</td><td>−0.5</td><td>26%</td><td>50%</td><td>$490</td></tr>
+      <tr class="put"><td>725 put</td><td>−2.02%</td><td>−1</td><td>17%</td><td>33%</td><td>$336</td></tr>
+      <tr class="put"><td>717 put</td><td>−3.10%</td><td>−1.5</td><td>10%</td><td>19%</td><td>$225</td></tr>
+      <tr class="put"><td>709 put</td><td>−4.18%</td><td>−2</td><td>7%</td><td>13%</td><td>$156</td></tr>
+    </table></div>
+    <p>The monthly options run 13 trading sessions including today, the weekly ones 3, 4.3 times as long. Yet the monthly expected move is only 2.7 times the weekly one. Moves grow roughly with the square root of time, and the square root of 4.3 is 2.1.</p>
+
+    <h2 id="week-record">Does the weekly expected move hold? A weekly record</h2>
+    <p>Each week's implied move is taken from the first update of the week, on its first trading day, and set against SPY's close on the day the weekly options expire. These start values stay fixed. While a week is still open, its row shows how far SPY has moved since then, at the newest update.</p>
+    <p>The chart appears once 5 weeks have finished. So far none has.</p>
+    <div class="table-scroll"><table class="hist">
+      <tr><th>Expiry</th><th>Priced on</th><th>Implied move</th><th>Move to the expiry close</th><th>Straddle premium</th><th>Kept by the seller</th><th>Result</th></tr>
+      <tr><td>Dec 31</td><td>Dec 28, 10:02</td><td>±1.00%</td><td>so far +0.28% (Dec 29, 10:02), inside the ±1.00% priced in, open until Dec 31</td><td>$740</td><td></td><td>open</td></tr>
+    </table></div>
+    <p>Per contract of 100 shares, at mid prices, without fees or slippage, held to expiry. Over a few weeks the record says little. It shows what happened, not what to trade.</p>
+
+    <h2 id="month-record">Does the monthly expected move hold? A monthly record</h2>
+    <p>Each monthly cycle starts with the first update after the previous monthly expiry and ends with SPY's close on the day the monthly options expire. The first cycle, which ends on January 15, 2027, starts from option prices taken in the afternoon of December 21, 2026, the only snapshot of that day. As with the weeks, the start values stay fixed and an open cycle shows the move so far.</p>
+    <p>The chart appears once 3 monthly cycles have finished. So far none has.</p>
+    <div class="table-scroll"><table class="hist">
+      <tr><th>Expiry</th><th>Priced on</th><th>Implied move</th><th>Move to the expiry close</th><th>Straddle premium</th><th>Kept by the seller</th><th>Result</th></tr>
+      <tr><td>Jan 15</td><td>Dec 21, 15:10</td><td>±2.76%</td><td>so far +0.66% (Dec 29, 10:02), inside the ±2.76% priced in, open until Jan 15</td><td>$2024</td><td></td><td>open</td></tr>
+    </table></div>
+    <p>Per contract of 100 shares, at mid prices, without fees or slippage, held to expiry. Over a few monthly cycles the record says little. It shows what happened, not what to trade.</p>
+
+    <h2 id="read">How to read these numbers</h2>
+    <ul>
+      <li><strong>Expected move:</strong> the price of the straddle at SPY's current price, one call plus one put, in % of SPY's price. It is the move the option market prices in until the options expire, not a forecast of the direction.</li>
+      <li><strong>Finish beyond:</strong> the chance that SPY closes beyond the strike on the expiry day, read from the option prices of the neighboring strikes.</li>
+      <li><strong>Touch before expiry:</strong> the chance that SPY trades at the strike at some point before the options expire. It is about 1.9 times the chance of finishing beyond. We measured the ratio on 523 SPY weeks and 120 monthly cycles from December 2016 to December 2026: a move of 1.56% in one direction, about an average week, was touched in 34.2% of the weeks and held to the week's last close in 18.1%. Across distances the ratio was 1.86 for weeks and 1.97 for monthly cycles.</li>
+      <li><strong>Last week and last monthly cycle:</strong> how far SPY moved from the first open to the last close of the week before, and of the last finished monthly cycle, shown as the orange lines. A wider expected move than that means the options price in a busier stretch than the last one, a narrower one a calmer one.</li>
+      <li><strong>Premium:</strong> the middle of the bid and the ask of the put (below SPY's price) or the call (above it), for one contract of 100 shares. Fills can be worse, and prices change by the minute.</li>
+    </ul>
+    <p>For other expiries, up to about six months out, the free <a href="./">OptionsCone</a> app shows the same chances for every strike. The <a href="expected-move-calculator.html">expected move calculator</a> turns any straddle price or implied volatility into a range. The same figures for QQQ: <a href="qqq-expected-move.html">QQQ expected move</a>. For the options that expire today: <a href="spy-0dte-expected-move.html">SPY 0DTE expected move</a>.</p>
+
+    <p class="fine" style="margin-top:44px">Nothing on this page is a recommendation to buy or sell SPY or any options on it.</p>
+  </article>
+
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <p><a href="/OptionsCone/legal.html" rel="nofollow">Legal notice</a> &middot; <a href="https://billing.stripe.com/p/login/eVqbJ14of3vwabb4NSbII00" rel="nofollow">Cancel subscription here</a></p>
+      <p>Not financial advice.</p>
+    </div>
+    <div>
+      <p><a href="./">Home</a> &middot; <a href="manual.html">Manual</a> &middot; <a href="methods.html">Methods</a> &middot; <a href="changelog.html">What&#39;s new</a> &middot; <a href="mailto:research@nikolai-alexander.com">Report a problem</a></p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
