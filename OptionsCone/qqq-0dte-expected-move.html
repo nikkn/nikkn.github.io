@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="max-image-preview:large">
+<title>QQQ 0DTE today: expected move, odds and premium by strike</title>
+<meta name="description" content="QQQ 0DTE today: the expected move for the session, the chance to finish beyond or touch each strike, the premium, and implied vs actual moves.">
+<link rel="canonical" href="https://nikolai-alexander.com/OptionsCone/qqq-0dte-expected-move.html">
+<link rel="icon" href="brand/favicon-16.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="QQQ 0DTE expected move: ±0.36% at 10:02 New York, 29 December 2026">
+<meta property="og:description" content="Chance to finish beyond and to touch the strikes around QQQ's price, from QQQ's 0DTE options.">
+<meta property="og:url" content="https://nikolai-alexander.com/OptionsCone/qqq-0dte-expected-move.html">
+<meta property="og:image" content="https://nikolai-alexander.com/OptionsCone/img/0dte/qqq-0dte-odds-by-strike-chart-explained.png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1600">
+<meta property="og:site_name" content="OptionsCone">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css?v=16">
+<style>
+  .byline { font-size: 14px; color: var(--ink-3); margin: 0 0 22px; }
+  .levels td:nth-child(2) { font: 600 16px var(--mono); }
+  .ladder td, .hist td { font-family: var(--mono); font-size: 14px; }
+  .ladder tr.call td { background: rgba(37,106,191,.13); }
+  .ladder tr.put td { background: rgba(192,57,43,.11); }
+  .ladder tr.call td, .ladder tr.put td { border-bottom: 3px solid var(--bg); }
+  .ladder tr.call td:first-child, .ladder tr.put td:first-child { padding-left: 10px; }
+  @media (prefers-color-scheme: dark) {
+    .ladder tr.call td { background: rgba(91,154,230,.16); }
+    .ladder tr.put td { background: rgba(240,113,103,.14); }
+  }
+  figure img { display: block; width: 100%; height: auto; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "QQQ 0DTE today: expected move, odds and premium by strike",
+  "description": "QQQ 0DTE today: the expected move for the session, the chance to finish beyond or touch each strike, the premium, and implied vs actual moves.",
+  "image": {
+    "@type": "ImageObject",
+    "contentUrl": "https://nikolai-alexander.com/OptionsCone/img/0dte/qqq-0dte-odds-by-strike-chart-explained.png",
+    "width": 2400,
+    "height": 1600,
+    "caption": "How to read the QQQ 0DTE odds chart, with a real example from 28 December 2026 at 10:18 New York: rows of strikes at half, one, one and a half and two expected moves from the price, solid bars for the chance to close beyond each strike, light bars for the chance to touch it before the close, QQQ's price of 676.14, the expected move of \u00b10.39% (673.48 to 678.81) with a 58% chance to close inside, and the last session's move of \u00b10.26%."
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Nikolai Alexander",
+    "url": "https://nikolai-alexander.com/#about",
+    "sameAs": [
+      "https://x.com/nikkn_alexander"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "OptionsCone"
+  },
+  "datePublished": "2026-12-28",
+  "dateModified": "2026-12-29",
+  "about": [
+    "QQQ 0DTE",
+    "QQQ expected move",
+    "0DTE options",
+    "probability of touch"
+  ],
+  "mainEntityOfPage": "https://nikolai-alexander.com/OptionsCone/qqq-0dte-expected-move.html"
+}
+</script>
+<script data-goatcounter="https://optionscone.goatcounter.com/count" async src="count.js"></script>
+<script src="consent.js?v=1" defer></script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="./"><picture><source media="(prefers-color-scheme: dark)" srcset="brand/optionscone-wordmark-dark.svg"><img src="brand/optionscone-wordmark-light.svg" alt="OptionsCone" width="183" height="34"></picture></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="./">Home</a>
+      <a href="use-cases.html" aria-current="page">Use cases</a>
+      <a href="manual.html">Manual</a>
+      <a href="methods.html">Methods</a>
+      <a href="accuracy.html">Test results</a>
+      <a href="answers/">Answers</a>
+      <a class="btn small primary" href="https://licence.optionscone.com/get/free">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<div class="doc">
+
+  <nav class="toc" aria-label="On this page">
+    <p>On this page</p>
+    <ul>
+      <li><a href="#move">Today's expected move</a></li>
+      <li><a href="#odds">Odds by strike</a></li>
+      <li><a href="#gex">The GEX levels</a></li>
+      <li><a href="#score">Does the straddle hold?</a></li>
+      <li><a href="#read">How to read them</a></li>
+    </ul>
+  </nav>
+
+  <article class="prose">
+    <h1>QQQ 0DTE today: expected move, odds and premium by strike</h1>
+    <p class="byline">By <a href="https://nikolai-alexander.com/#about">Nikolai Alexander</a> &middot; 29 December 2026, option prices of 10:02 New York time</p>
+    <p class="lede">How far the QQQ (Nasdaq-100 ETF) option market expects QQQ to move by today's close, and the chance to finish beyond or touch each strike around QQQ's price. All figures come from the QQQ options that expire today (0DTE). The page is updated once each trading day, with the option prices of just after 10:00 New York time. That timing is deliberate. The first 30 minutes after the open, whose high and low traders call the opening range, bring the widest swings and the widest option spreads. By 10:00 prices have usually settled, so the numbers describe the session better than quotes from the opening bell.</p>
+
+    <h2 id="move">Today's QQQ 0DTE expected move</h2>
+    <div class="table-scroll"><table class="levels">
+      <tr><th>Dec 29, 10:02 New York</th><th>QQQ</th></tr>
+      <tr><td>QQQ price at 10:02</td><td>677.93</td></tr>
+      <tr><td>Expected move to the close</td><td>±0.36%</td></tr>
+      <tr><td>Expected range</td><td>675.48 to 680.38</td></tr>
+      <tr><td>Chance to close inside the range</td><td>62%</td></tr>
+      <tr><td>Chance to close above it / below it</td><td>18% / 21%</td></tr>
+      <tr><td>Straddle at QQQ's price, per contract</td><td>$245</td></tr>
+      <tr><td>Last session (Dec 28), open to close</td><td>+0.37%</td></tr>
+    </table></div>
+    <p><strong>Read it as:</strong> At 10:02 New York time the 0DTE straddle priced a move of about ±0.36% to the close, a range from 675.48 to 680.38. The option prices gave a 62% chance that QQQ closes inside it. The 680 call, one expected move above, had a 23% chance of finishing in the money and about 41% of being touched before the close. The 675 put, one expected move below, had 16% and about 29%.</p>
+
+    <h2 id="odds">QQQ 0DTE odds and premium by strike</h2>
+    <figure>
+      <picture>
+        <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="img/0dte/qqq-0dte-odds-by-strike-chart-explained-dark-1200.webp 1200w, img/0dte/qqq-0dte-odds-by-strike-chart-explained-dark.webp 2400w" sizes="(max-width: 792px) calc(100vw - 32px), 760px">
+        <source type="image/webp" srcset="img/0dte/qqq-0dte-odds-by-strike-chart-explained-1200.webp 1200w, img/0dte/qqq-0dte-odds-by-strike-chart-explained.webp 2400w" sizes="(max-width: 792px) calc(100vw - 32px), 760px">
+        <img class="shot" src="img/0dte/qqq-0dte-odds-by-strike-chart-explained.png" width="2400" height="1600" alt="How to read the QQQ 0DTE odds chart, with a real example from 28 December 2026 at 10:18 New York: rows of strikes at half, one, one and a half and two expected moves from the price, solid bars for the chance to close beyond each strike, light bars for the chance to touch it before the close, QQQ&#x27;s price of 676.14, the expected move of ±0.39% (673.48 to 678.81) with a 58% chance to close inside, and the last session&#x27;s move of ±0.26%.">
+      </picture>
+      <figcaption>How to read the chart below, with a real example from 28 December 2026, 10:18 New York time.</figcaption>
+    </figure>
+    <figure>
+      <picture>
+        <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="https://dl.optionscone.com/site/0dte/qqq-0dte-odds-by-strike-dark-1200.webp 1200w, https://dl.optionscone.com/site/0dte/qqq-0dte-odds-by-strike-dark.webp 2400w" sizes="(max-width: 792px) calc(100vw - 32px), 760px">
+        <source type="image/webp" srcset="https://dl.optionscone.com/site/0dte/qqq-0dte-odds-by-strike-1200.webp 1200w, https://dl.optionscone.com/site/0dte/qqq-0dte-odds-by-strike.webp 2400w" sizes="(max-width: 792px) calc(100vw - 32px), 760px">
+        <img class="shot" src="https://dl.optionscone.com/site/0dte/qqq-0dte-odds-by-strike.png" width="2400" height="2000" loading="lazy" alt="Chart of QQQ&#x27;s 0DTE odds by strike on 29 December 2026 at 10:02 New York, price 677.93: expected move ±0.36% (675.48 to 680.38), 62% chance to close inside. Last session (Dec 28): +0.37% open to close. Chance to finish beyond and to touch: 683 call (+0.75%): 5% to finish beyond, 9% to touch. 682 call (+0.60%): 9% to finish beyond, 15% to touch. 680 call (+0.31%): 23% to finish beyond, 41% to touch. 679 call (+0.16%): 37% to finish beyond, 67% to touch. 677 put (−0.14%): 36% to finish beyond, 66% to touch. 675 put (−0.43%): 16% to finish beyond, 29% to touch. 674 put (−0.58%): 9% to finish beyond, 16% to touch. 673 put (−0.73%): 6% to finish beyond, 10% to touch.">
+      </picture>
+      <figcaption>Strikes at half, one, one and a half and two expected moves from QQQ's price, 29 December 2026, 10:02 New York time.</figcaption>
+    </figure>
+    <div class="table-scroll"><table class="ladder">
+      <tr><th>Strike</th><th>Distance</th><th>Expected moves</th><th>Finish beyond</th><th>Touch before the close</th><th>Premium per contract</th></tr>
+      <tr class="call"><td>683 call</td><td>+0.75%</td><td>+2</td><td>5%</td><td>9%</td><td>$12</td></tr>
+      <tr class="call"><td>682 call</td><td>+0.60%</td><td>+1.5</td><td>9%</td><td>15%</td><td>$18</td></tr>
+      <tr class="call"><td>680 call</td><td>+0.31%</td><td>+1</td><td>23%</td><td>41%</td><td>$44</td></tr>
+      <tr class="call"><td>679 call</td><td>+0.16%</td><td>+0.5</td><td>37%</td><td>67%</td><td>$74</td></tr>
+      <tr class="put"><td>677 put</td><td>−0.14%</td><td>−0.5</td><td>36%</td><td>66%</td><td>$82</td></tr>
+      <tr class="put"><td>675 put</td><td>−0.43%</td><td>−1</td><td>16%</td><td>29%</td><td>$32</td></tr>
+      <tr class="put"><td>674 put</td><td>−0.58%</td><td>−1.5</td><td>9%</td><td>16%</td><td>$20</td></tr>
+      <tr class="put"><td>673 put</td><td>−0.73%</td><td>−2</td><td>6%</td><td>10%</td><td>$14</td></tr>
+    </table></div>
+
+
+    <h2 id="gex">Today's expected range and the GEX levels</h2>
+    <p>Today's expected range runs from 675.48 to 680.38. The call wall at 680 (+0.31%) lies inside it. The put wall at 670 (−1.17%) and the gamma flip at 674.32 (−0.53%) lie outside it. The call wall is within reach of an ordinary day's move, a level where dealer hedging may slow the price down. The levels and their history are on the <a href="qqq-gamma-exposure.html">QQQ gamma exposure</a> page.</p>
+
+    <h2 id="score">Does the 0DTE straddle hold? A daily record</h2>
+    <p>This page is a daily research snapshot. The numbers are taken once a day, from the option prices of just after 10:00 New York time, after the opening range, and stay until the next trading day. They show the levels the options price in for the session, which you can compare with your own trades. Below, each session's implied move is set against what QQQ then did by the close.</p>
+    <p>In the last 1 session, QQQ closed inside the implied move on 0. Someone who sold the straddle at that time and held it to the close would have kept part of the premium on those days and lost on the other 1, on average −$85 per contract per session.</p>
+    <p>The chart appears once 5 sessions have finished. So far 1 has.</p>
+    <div class="table-scroll"><table class="hist">
+      <tr><th>Session</th><th>Time</th><th>Implied move</th><th>Move from that time to the close</th><th>Straddle premium</th><th>Kept by the seller</th><th>Result</th></tr>
+      <tr><td>Dec 29</td><td>10:02</td><td>±0.36%</td><td>after the close</td><td>$245</td><td></td><td></td></tr>
+      <tr><td>Dec 28</td><td>10:02</td><td>±0.43%</td><td>+0.55%</td><td>$289</td><td>−$85</td><td>outside</td></tr>
+    </table></div>
+    <p>Per contract of 100 shares, at mid prices, without fees or slippage, held to the close. Over a few sessions the record says little. It grows by one session each trading day. It shows what happened, not what to trade.</p>
+
+    <h2 id="read">How to read these numbers</h2>
+    <ul>
+      <li><strong>Expected move:</strong> the price of the 0DTE straddle at QQQ's current price, in % of QQQ's price. It is the move the option market prices in for the rest of the session, not a forecast of the direction.</li>
+      <li><strong>Finish beyond:</strong> the chance that QQQ closes beyond the strike today, read from the option prices of the neighboring strikes.</li>
+      <li><strong>Touch before the close:</strong> the chance that QQQ trades at the strike at some point before the close. It is about 1.8 times the chance of finishing beyond. We measured it on 2,519 QQQ sessions from December 2016 to December 2026: a 1% move from the open was touched on 49.0% of the days and closed beyond it on 28.3% (ratio 1.73), a 1.5% move on 26.2% and 14.4% (ratio 1.82).</li>
+      <li><strong>Last session:</strong> how far QQQ moved from the open to the close in the session before, shown as the orange line on both sides of QQQ's price. A wider expected move than the last session's move means the options price in a busier session than the day before, a narrower one a calmer one.</li>
+      <li><strong>Premium:</strong> the middle of the bid and the ask of the put (below QQQ's price) or the call (above it), for one contract of 100 shares. Fills can be worse, and prices change by the minute.</li>
+    </ul>
+    <p>How these numbers relate across expiries is explained in the <a href="expected-move-calculator.html">expected move calculator</a> and the <a href="options-probability-calculator.html">options probability calculator</a>. The same figures for SPY: <a href="spy-0dte-expected-move.html">SPY 0DTE expected move</a>.</p>
+
+    <p class="fine" style="margin-top:44px">Nothing on this page is a recommendation to buy or sell QQQ or any options on it.</p>
+  </article>
+
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <p><a href="/OptionsCone/legal.html" rel="nofollow">Legal notice</a> &middot; <a href="https://billing.stripe.com/p/login/eVqbJ14of3vwabb4NSbII00" rel="nofollow">Cancel subscription here</a></p>
+      <p>Not financial advice.</p>
+    </div>
+    <div>
+      <p><a href="./">Home</a> &middot; <a href="manual.html">Manual</a> &middot; <a href="methods.html">Methods</a> &middot; <a href="changelog.html">What&#39;s new</a> &middot; <a href="mailto:research@nikolai-alexander.com">Report a problem</a></p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
