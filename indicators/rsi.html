@@ -55,6 +55,46 @@
    "mainEntity": [
     {
      "@type": "Question",
+     "name": "What is the RSI indicator, and how does it work?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The Relative Strength Index compares how much an index or stock rose on its up days with how much it fell on its down days, usually over 14 trading days. The result is a number between 0 and 100. After a long run of gains it is high, after a run of losses it is low. J. Welles Wilder introduced it in 1978, and it is still one of the most widely used indicators."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does the RSI work?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "On the S&P 500, an RSI below 30 did better than random timing over the last 20 years: the index rose 3.01% on average in the following month, compared with 0.80% after an average day. That beat 99 of 100 random timings. On the Nasdaq-100, the same signal beat only 9. An RSI above 70 was not a reliable warning on the S&P 500. Over the full history since 1950, the result for RSI below 30 on the S&P 500 is weaker and beats 86 of 100 random timings."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is the RSI still reliable, or has it faded?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It has not faded, at least not for RSI below 30 on the S&P 500: the signals did better in recent decades than before. Of 100 random timings, one month later, the signals beat 19 in the 1950s, 58 in the 1960s, 35 in the 1970s, 77 in the 1980s, 42 in the 1990s (fewer than 20 signals), 97 in the 2000s and 96 in the 2010s. In the 2020s, which are not finished yet, they beat 72 so far."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What RSI level is oversold? Are 30 and 70 special?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "By convention, oversold means an RSI below 30 and overbought above 70. The neighboring levels show how much depends on the exact line: on the S&P 500 over the last 20 years, one month later, signals below 30, 35 and 40 beat 99, 94 and 75 of 100 random timings, and signals above 65, 70 and 75 beat 17, 61 and 52."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does the RSI work better in an uptrend or a downtrend?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Most signals came in a downtrend. In the last 20 years, 34 of 45 signals of RSI below 30 on the S&P 500 came when the index was below its 200-day average. One month later, it had changed by +3.62% on average, against +0.83% after an average day in a downtrend. In an uptrend there were only 11 signals, too few to judge."
+     }
+    },
+    {
+     "@type": "Question",
      "name": "What happens when the RSI falls below 30?",
      "acceptedAnswer": {
       "@type": "Answer",
@@ -79,14 +119,6 @@
     },
     {
      "@type": "Question",
-     "name": "Does the RSI work?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "On the S&P 500, an RSI below 30 did better than random timing over the last 20 years: the index rose 3.01% on average in the following month, compared with 0.80% after an average day. That beat 99 of 100 random timings. On the Nasdaq-100, the same signal beat only 9. An RSI above 70 was not a reliable warning on the S&P 500. Over the full history since 1950, the result for RSI below 30 on the S&P 500 is weaker and beats 86 of 100 random timings."
-     }
-    },
-    {
-     "@type": "Question",
      "name": "How long can the RSI stay below 30 or above 70?",
      "acceptedAnswer": {
       "@type": "Answer",
@@ -106,7 +138,39 @@
      "name": "Which RSI setting is used here?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "This page uses 14 trading days, which is the setting Wilder suggested and the default in most charting software. A shorter setting moves faster and reaches 30 and 70 more often. The 2-day RSI in detail"
+      "text": "This page uses 14 trading days, which is the setting Wilder suggested and the default in most charting software. A shorter setting moves faster and reaches 30 and 70 more often."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why is everything tested against random timing?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The S&P 500 was higher one month after 65% of all days in the last 20 years, so many indicators look good on their own. For a fair test, the signals of each indicator are moved to other dates, again and again. If the real signals beat 90 of 100 random timings, only ten did as well or better, so luck is a less likely explanation. At 50, random dates would have done just as well."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "RSI vs MACD: how do they compare?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It depends on the market. On the S&P 500, one month after the signal over the last 20 years, RSI below 30 beat 99 and the MACD crossover beat 35 of 100 random timings. On the Nasdaq-100, the same two beat 9 and 12, and on small caps 78 and 59."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "RSI vs stochastic: how do they compare?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It depends on the market. On the S&P 500, one month after the signal over the last 20 years, RSI below 30 beat 99 and the stochastic below 20 beat 73 of 100 random timings. On the Nasdaq-100, the same two beat 9 and 98, and on small caps 78 and 86."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "RSI vs 2-day RSI: how do they compare?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It depends on the market. On the S&P 500, one month after the signal over the last 20 years, RSI below 30 beat 99 and the 2-day RSI below 10 beat 91 of 100 random timings. On the Nasdaq-100, the same two beat 9 and 94, and on small caps 78 and 90."
      }
     }
    ]
@@ -235,7 +299,6 @@
     <li><strong>An RSI above 70 was not a reliable warning on the S&amp;P 500:</strong> the index rose 0.96% on average in the following month, compared with 0.80% after an average day (119 signals).</li>
   </ul><p class="small" style="font:400 14px var(--sans);text-transform:none;letter-spacing:0;margin:12px 0 0">This page covers 144 combinations of RSI level, market, time span and period. Choose yours below and see how the result changes.</p></div>
 
-  <p style="margin-top:26px"><strong>Why is everything tested against random timing?</strong> The S&amp;P 500 was higher one month after 65% of all days in the last 20 years, so many indicators look good on their own. For a fair test, the signals of each indicator are moved to other dates, again and again. If the real signals beat 90 of 100 random timings, only ten did as well or better, so luck is a less likely explanation. At 50, random dates would have done just as well.</p>
 
   <h2>RSI today: S&amp;P 500, Nasdaq-100 and small caps</h2>
   <p>The 14-day RSI at the close of 31 December 2026.</p>
@@ -248,10 +311,10 @@
   <figure class="viz" id="v-rsi"><div class="viz-tip"></div><div class="plot"></div>
     <figcaption class="small">RSI of the <span class="mk">S&amp;P 500</span> over the last 12 months, with the usual levels 30 and 70.</figcaption></figure>
 
-  <h2>What is the RSI?</h2>
+  <h2>What is the RSI indicator, and how does it work?</h2>
   <p>The Relative Strength Index compares how much an index or stock rose on its up days with how much it fell on its down days, usually over 14 trading days. The result is a number between 0 and 100. After a long run of gains it is high, after a run of losses it is low. J. Welles Wilder introduced it in 1978, and it is still one of the most widely used indicators.</p>
   <p class="formula">RSI = 100 &minus; 100 / (1 + average gain / average loss)</p>
-  <h3>Typical RSI levels</h3>
+  <h3>Oversold and overbought: typical RSI levels</h3>
   <div class="table-scroll"><table class="levels"><thead><tr><th>RSI</th><th>Usual name</th><th>What it describes</th></tr></thead><tbody>
     <tr><td>Above 80</td><td>Strongly overbought</td><td class="wrapok">Almost only gains in recent weeks. The stricter version of 70.</td></tr>
     <tr><td>Above 70</td><td>Overbought</td><td class="wrapok">Gains were much larger than losses.</td></tr>
@@ -261,9 +324,9 @@
   </tbody></table></div>
   <p>The names &ldquo;oversold&rdquo; and &ldquo;overbought&rdquo; describe what prices have done. Whether prices turn afterwards is a separate question, and the rest of this page is about that.</p>
 
-  <h2>Did the RSI work better than random timing?</h2>
+  <h2>Does the RSI work?</h2>
+  <p>On the S&amp;P 500, an RSI below 30 did better than random timing over the last 20 years: the index rose 3.01% on average in the following month, compared with 0.80% after an average day. That beat 99 of 100 random timings. On the Nasdaq-100, the same signal beat only 9. An RSI above 70 was not a reliable warning on the S&amp;P 500. Over the full history since 1950, the result for RSI below 30 on the S&amp;P 500 is weaker and beats 86 of 100 random timings.</p>
   <p>Each number shows how many of 100 random timings the real signals beat. <strong>50 means no different from chance.</strong> From 80, the signals did better than most random dates, and from 90 the result is even clearer.</p>
-  <p>Example for the last 20 years: one month after the RSI of the S&amp;P 500 had fallen below 30, the index had changed by +3.01% on average, against +0.80% after an average day. That beat 99 of 100 random timings.</p>
   <div class="seg period-seg" role="group" aria-label="Period" data-k="per"><button type="button" data-v="y10" aria-pressed="false">Last 10 years</button><button type="button" data-v="y20" aria-pressed="true">Last 20 years</button><button type="button" data-v="full" aria-pressed="false">Full history</button></div>
   <figure class="viz">
     <div class="viz-legend"><span><i class="k1"></i>below 10</span><span><i class="k2"></i>10 to 19</span><span><i class="k3"></i>20 to 79: like random</span><span><i class="k4"></i>80 to 89</span><span><i class="k5"></i>90 and more</span></div>
@@ -273,20 +336,26 @@
   <p>A number below 20 is interesting too, because the signal did worse than most random dates. Some traders use such a signal the other way round, as a contrarian signal. Prices can still rise after it, only less than usual.</p>
   <p>RSI above 70 and above 80 are often read as a warning. There, a low number would mean that the warning was right, and a high number that prices rose more than usual.</p>
 
+  <h2>Win rate and average return of each RSI level</h2>
+  <p>The table below shows the win rate, the average return, the payoff ratio and the profit factor after RSI below 20, below 30, above 70 and above 80, for each market, time span and period, always next to the average day.</p>
+  <p><strong>RSI below 30.</strong> In the last 20 years, the S&amp;P 500 was higher one month after its 14-day RSI fell below 30 in 69% of 45 cases. After an average day it was 65%. The average change was +3.01%, against +0.80% after an average day. The signals beat 99 of 100 random timings, where 50 means chance. Over the full history since 1950, they beat 86. Data through 17 December 2026.</p>
+  <p><strong>RSI above 70.</strong> In the last 20 years, the S&amp;P 500 was higher one month after its 14-day RSI rose above 70 in 71% of 119 cases. After an average day it was 65%. The average change was +0.96%, against +0.80% after an average day. The signals beat 61 of 100 random timings, where 50 means chance. Over the full history since 1950, they beat 57. Data through 17 December 2026.</p>
+
   <div class="spanbar"><div class="seg" role="group" aria-label="Market" data-k="market"><button type="button" data-v="sp500" aria-pressed="true">S&amp;P 500</button><button type="button" data-v="nasdaq100" aria-pressed="false">Nasdaq-100</button><button type="button" data-v="smallcaps" aria-pressed="false">Small caps</button></div><div class="seg" role="group" aria-label="RSI level" data-k="level"><button type="button" data-v="below_20" aria-pressed="false">&lt; 20</button><button type="button" data-v="below_30" aria-pressed="true">&lt; 30</button><button type="button" data-v="above_70" aria-pressed="false">&gt; 70</button><button type="button" data-v="above_80" aria-pressed="false">&gt; 80</button></div><div class="seg" role="group" aria-label="Result after" data-k="span"><button type="button" data-v="w1" aria-pressed="false">1 week</button><button type="button" data-v="w2" aria-pressed="false">2 weeks</button><button type="button" data-v="m1" aria-pressed="true">1 month</button><button type="button" data-v="m3" aria-pressed="false">3 months</button></div><div class="seg" role="group" aria-label="Period" data-k="per"><button type="button" data-v="y10" aria-pressed="false">10 years</button><button type="button" data-v="y20" aria-pressed="true">20 years</button><button type="button" data-v="full" aria-pressed="false">Full history</button></div></div>
 
-  <h2>The stats: signals against the average day</h2>
+  <h3>Signals against the average day</h3>
   <p class="small"><span class="lv">RSI below 30</span> on the <span class="mk">S&amp;P 500</span>, <span class="sp">1 month</span> later, signals since <span id="since">18 December 2006</span>. A signal is the first day the RSI crosses the level. The average day is the result over all trading days.</p>
   <div class="viz-legend"><span><i style="background:var(--sig)"></i><span class="lv">RSI below 30</span></span><span><i style="background:var(--oth)"></i>Average day</span></div>
   <p class="small" id="hint" hidden></p>
   <div class="sheet" id="sheet"></div>
   <p class="small">Read payoff ratio and profit factor against the gray bar, not against 1. The index rose over time, so even ordinary days have a profit factor above 1. Recent years are closer to today&rsquo;s market, the full history has more signals.</p>
 
-  <h2>Which decades made the difference?</h2>
+  <h2>Is the RSI still reliable, or has it faded?</h2>
+  <p>It has not faded, at least not for RSI below 30 on the S&amp;P 500: the signals did better in recent decades than before. Of 100 random timings, one month later, the signals beat 19 in the 1950s, 58 in the 1960s, 35 in the 1970s, 77 in the 1980s, 42 in the 1990s (fewer than 20 signals), 97 in the 2000s and 96 in the 2010s. In the 2020s, which are not finished yet, they beat 72 so far.</p>
   <figure class="viz">
     <div class="viz-tip"></div>
     <div class="table-scroll"><table class="heatmap"><thead><tr><th scope="col"><span class="l">Result after</span><span class="s">After</span></th><th scope="col"><span class="l">1950s</span><span class="s">’50s</span></th><th scope="col"><span class="l">1960s</span><span class="s">’60s</span></th><th scope="col"><span class="l">1970s</span><span class="s">’70s</span></th><th scope="col"><span class="l">1980s</span><span class="s">’80s</span></th><th scope="col"><span class="l">1990s</span><span class="s">’90s</span></th><th scope="col"><span class="l">2000s</span><span class="s">’00s</span></th><th scope="col"><span class="l">2010s</span><span class="s">’10s</span></th><th scope="col"><span class="l">2020s</span><span class="s">’20s</span></th><th scope="col" class="total"><span class="l">Full history</span><span class="s">All</span></th></tr></thead><tbody><tr><th scope="row">1 week</th><td class="k3 " data-h="w1|d1950s">20</td><td class="k5 " data-h="w1|d1960s">91</td><td class="k3 " data-h="w1|d1970s">57</td><td class="k3 " data-h="w1|d1980s">64</td><td class="k5 " data-h="w1|d1990s">95*</td><td class="k1 " data-h="w1|d2000s">9</td><td class="k5 " data-h="w1|d2010s">98</td><td class="k2 " data-h="w1|d2020s">13*</td><td class="k3 total" data-h="w1|full">65</td></tr><tr><th scope="row">2 weeks</th><td class="k2 " data-h="w2|d1950s">10</td><td class="k3 " data-h="w2|d1960s">37</td><td class="k3 " data-h="w2|d1970s">61</td><td class="k3 " data-h="w2|d1980s">78</td><td class="k3 " data-h="w2|d1990s">72*</td><td class="k3 " data-h="w2|d2000s">36</td><td class="k5 " data-h="w2|d2010s">96</td><td class="k2 " data-h="w2|d2020s">12*</td><td class="k3 total" data-h="w2|full">44</td></tr><tr><th scope="row">1 month</th><td class="k2 " data-h="m1|d1950s">19</td><td class="k3 " data-h="m1|d1960s">58</td><td class="k3 " data-h="m1|d1970s">35</td><td class="k3 " data-h="m1|d1980s">77</td><td class="k3 " data-h="m1|d1990s">42*</td><td class="k5 " data-h="m1|d2000s">97</td><td class="k5 " data-h="m1|d2010s">96</td><td class="k3 " data-h="m1|d2020s">72*</td><td class="k4 total" data-h="m1|full">86</td></tr><tr><th scope="row">3 months</th><td class="k2 " data-h="m3|d1950s">18</td><td class="k4 " data-h="m3|d1960s">81</td><td class="k3 " data-h="m3|d1970s">34</td><td class="k5 " data-h="m3|d1980s">99</td><td class="k5 " data-h="m3|d1990s">94*</td><td class="k4 " data-h="m3|d2000s">83</td><td class="k5 " data-h="m3|d2010s">97</td><td class="k5 " data-h="m3|d2020s">99*</td><td class="k5 total" data-h="m3|full">96</td></tr></tbody><tfoot><tr><th scope="row">Signals</th><td data-h="n|d1950s">32</td><td data-h="n|d1960s">48</td><td data-h="n|d1970s">47</td><td data-h="n|d1980s">24</td><td data-h="n|d1990s">14</td><td data-h="n|d2000s">31</td><td data-h="n|d2010s">21</td><td data-h="n|d2020s">14</td><td class="total" data-h="n|full">231</td></tr></tfoot></table></div>
-    <figcaption class="small"><span class="lv">RSI below 30</span> on the <span class="mk">S&amp;P 500</span>: how many of 100 random timings the signals beat, by decade. A star means fewer than 20 signals, so the result says little. A dash means fewer than 10, too few for a result, and an empty field means no data. The current decade is not finished.</figcaption></figure>
+    <figcaption class="small"><span class="lv">RSI below 30</span> on the <span class="mk">S&amp;P 500</span>: how many of 100 random timings the signals beat, by decade. A star means fewer than 20 signals, so the result says little. A dash means fewer than 10, too few for a result. An empty field means no data. The current decade is not finished.</figcaption></figure>
   <p>About one in ten fields reaches 90 by luck alone. A result is more convincing when several fields in the same row or column are high.</p>
   <figure class="viz" id="v-dec">
     <div class="viz-legend"><span><i style="background:var(--sig)"></i><span class="lv">RSI below 30</span></span><span><i style="background:var(--oth)"></i>Average day</span></div>
@@ -294,38 +363,43 @@
     <figcaption class="small">Average change of the <span class="mk">S&amp;P 500</span>, <span class="sp">1 month</span> later. Pale bars: fewer than 20 signals. Where there are fewer than 10, only their number is shown (n).</figcaption></figure>
   <details><summary>Show the numbers</summary><div class="table-scroll" id="t-dec"></div></details>
 
-  <h2>What happened at every RSI level?</h2>
+  <h2>What RSI level is oversold? Are 30 and 70 special?</h2>
+  <p>By convention, oversold means an RSI below 30 and overbought above 70. The neighboring levels show how much depends on the exact line: on the S&amp;P 500 over the last 20 years, one month later, signals below 30, 35 and 40 beat 99, 94 and 75 of 100 random timings, and signals above 65, 70 and 75 beat 17, 61 and 52.</p>
   <p>This chart counts days, not signals: every trading day falls into exactly one of these zones. So it shows whether low or high RSI values were special at all.</p>
   <figure class="viz" id="v-zone"><div class="viz-legend"><span><i style="background:var(--sig)"></i><span class="lz">RSI below 30</span></span><span><i style="background:var(--oth)"></i>All other days</span><span><i style="background:var(--ink);height:2px;width:18px"></i>Average of all days</span></div>
     <div class="viz-tip"></div><div class="plot"></div>
     <figcaption class="small">Average change of the <span class="mk">S&amp;P 500</span>, <span class="sp">1 month</span> later, by RSI at the close. <span class="prc">Last 20 years</span>.</figcaption></figure>
   <details><summary>Show the numbers</summary><div class="table-scroll" id="t-zone"></div></details>
-
-  <h2>Are 30 and 70 special levels?</h2>
   <p>The levels 30 and 70 are conventions. If they marked something real, the levels next to them should give similar results, with no sudden jump.</p>
   <div class="table-scroll" id="t-thr"></div>
   <p class="small"><span class="mk">S&amp;P 500</span>, <span class="sp">1 month</span> later, <span class="pr">last 20 years</span>.</p>
 
-  <h2>Uptrend or downtrend?</h2>
+  <h2>Does the RSI work better in an uptrend or a downtrend?</h2>
+  <p>Most signals came in a downtrend. In the last 20 years, 34 of 45 signals of RSI below 30 on the S&amp;P 500 came when the index was below its 200-day average. One month later, it had changed by +3.62% on average, against +0.83% after an average day in a downtrend. In an uptrend there were only 11 signals, too few to judge.</p>
   <p>A low RSI is more common when the market is already falling, a high RSI when it is rising. Here the signals are compared only with the average day in the same trend: above or below the average price of the last 200 days.</p>
   <div class="table-scroll" id="t-trend"></div>
   <p class="small"><span class="lv">RSI below 30</span> on the <span class="mk">S&amp;P 500</span>, <span class="sp">1 month</span> later, <span class="pr">last 20 years</span>.</p>
 
   <h2>Questions about the RSI</h2>
-  <h3>What happens when the RSI falls below 30?</h3>
-  <p class="answer">In the last 20 years, the S&amp;P 500 was higher one month after its 14-day RSI fell below 30 in 69% of 45 cases. After an average day it was 65%. The average change was +3.01%, against +0.80% after an average day. The signals beat 99 of 100 random timings, where 50 means chance. Over the full history since 1950, they beat 86. Data through 17 December 2026.</p>
-  <h3>What happens when the RSI rises above 70?</h3>
-  <p class="answer">In the last 20 years, the S&amp;P 500 was higher one month after its 14-day RSI rose above 70 in 71% of 119 cases. After an average day it was 65%. The average change was +0.96%, against +0.80% after an average day. The signals beat 61 of 100 random timings, where 50 means chance. Over the full history since 1950, they beat 57. Data through 17 December 2026.</p>
   <h3>What happens when the RSI rises above 80?</h3>
-  <p class="answer">An RSI above 80 is rare: the S&amp;P 500 had 8 such signals in the last 20 years, too few to judge. Since 1950, it was higher one month after its 14-day RSI rose above 80 in 57% of 65 cases. After an average day it was 62%. The average change was +0.23%, against +0.75% after an average day. The signals beat 20 of 100 random timings, where 50 means chance. Data through 17 December 2026.</p>
-  <h3>Does the RSI work?</h3>
-  <p class="answer">On the S&amp;P 500, an RSI below 30 did better than random timing over the last 20 years: the index rose 3.01% on average in the following month, compared with 0.80% after an average day. That beat 99 of 100 random timings. On the Nasdaq-100, the same signal beat only 9. An RSI above 70 was not a reliable warning on the S&amp;P 500. Over the full history since 1950, the result for RSI below 30 on the S&amp;P 500 is weaker and beats 86 of 100 random timings.</p>
+  <p>An RSI above 80 is rare: the S&amp;P 500 had 8 such signals in the last 20 years, too few to judge. Since 1950, it was higher one month after its 14-day RSI rose above 80 in 57% of 65 cases. After an average day it was 62%. The average change was +0.23%, against +0.75% after an average day. The signals beat 20 of 100 random timings, where 50 means chance. Data through 17 December 2026.</p>
   <h3>How long can the RSI stay below 30 or above 70?</h3>
-  <p class="answer">There is no fixed limit, and the longest stretch on the S&amp;P 500 since 1950 was 26 trading days below 30 and 32 trading days above 70. Half of all stretches were over after 2 days or fewer below 30, and after 3 days or fewer above 70.</p>
+  <p>There is no fixed limit, and the longest stretch on the S&amp;P 500 since 1950 was 26 trading days below 30 and 32 trading days above 70. Half of all stretches were over after 2 days or fewer below 30, and after 3 days or fewer above 70.</p>
   <h3>How often is the S&amp;P 500 oversold or overbought?</h3>
-  <p class="answer">In the last 20 years, the 14-day RSI of the S&amp;P 500 was below 30 on 1.8% of all trading days and above 70 on 7.3%. Since 1950, it was 3.4% and 10.7%. As of 17 December 2026, it was last below 30 on 20 November 2026 and last above 70 on 2 June 2026.</p>
+  <p>In the last 20 years, the 14-day RSI of the S&amp;P 500 was below 30 on 1.8% of all trading days and above 70 on 7.3%. Since 1950, it was 3.4% and 10.7%. As of 17 December 2026, it was last below 30 on 20 November 2026 and last above 70 on 2 June 2026.</p>
   <h3>Which RSI setting is used here?</h3>
-  <p>This page uses 14 trading days, which is the setting Wilder suggested and the default in most charting software. A shorter setting moves faster and reaches 30 and 70 more often. <a href="rsi-2.html">The 2-day RSI in detail</a></p>
+  <p>This page uses 14 trading days, which is the setting Wilder suggested and the default in most charting software. A shorter setting moves faster and reaches 30 and 70 more often.</p>
+  <h3 id="why-random-timing">Why is everything tested against random timing?</h3>
+  <p>The S&amp;P 500 was higher one month after 65% of all days in the last 20 years, so many indicators look good on their own. For a fair test, the signals of each indicator are moved to other dates, again and again. If the real signals beat 90 of 100 random timings, only ten did as well or better, so luck is a less likely explanation. At 50, random dates would have done just as well.</p>
+  <h3>RSI vs MACD: how do they compare?</h3>
+  <p>It depends on the market. On the S&amp;P 500, one month after the signal over the last 20 years, RSI below 30 beat 99 and the MACD crossover beat 35 of 100 random timings. On the Nasdaq-100, the same two beat 9 and 12, and on small caps 78 and 59.</p>
+  <p>More on <a href="macd.html">MACD</a>.</p>
+  <h3>RSI vs stochastic: how do they compare?</h3>
+  <p>It depends on the market. On the S&amp;P 500, one month after the signal over the last 20 years, RSI below 30 beat 99 and the stochastic below 20 beat 73 of 100 random timings. On the Nasdaq-100, the same two beat 9 and 98, and on small caps 78 and 86.</p>
+  <p>More on <a href="stochastic.html">stochastic</a>.</p>
+  <h3>RSI vs 2-day RSI: how do they compare?</h3>
+  <p>It depends on the market. On the S&amp;P 500, one month after the signal over the last 20 years, RSI below 30 beat 99 and the 2-day RSI below 10 beat 91 of 100 random timings. On the Nasdaq-100, the same two beat 9 and 94, and on small caps 78 and 90.</p>
+  <p>More on <a href="rsi-2.html">2-day RSI</a>.</p>
 
   <h2>How this was tested</h2>
   <ul class="small">
